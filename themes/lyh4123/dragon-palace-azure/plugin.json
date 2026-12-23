@@ -1,0 +1,120 @@
+{
+  "name": "dragon-palace-azure",
+  "displayName": "Dragon Palace Azure",
+  "description": "Sunlit jade eaves and moonlit abyss frame a serene undersea dragon palace while a chubby chibi azure dragon naps with a pearl and soars whenever you start working.",
+  "version": "1.0.0",
+  "author": {
+    "name": "YoungRhine",
+    "url": "https://github.com/lyh4123"
+  },
+  "tags": [
+    "dual",
+    "light",
+    "dark",
+    "palace",
+    "underwater",
+    "dragon",
+    "azure",
+    "pixel-art",
+    "cozy",
+    "animated"
+  ],
+  "i18n": {
+    "en": {
+      "displayName": "Dragon Palace Azure",
+      "description": "Sunlit jade eaves and moonlit abyss frame a serene undersea dragon palace while a chubby chibi azure dragon naps with a pearl and soars whenever you start working.",
+      "labels": {
+        "dark": "Dragon Palace Azure",
+        "light": "Dragon Palace Azure"
+      }
+    },
+    "zh-CN": {
+      "displayName": "龙宫小青龙",
+      "description": "晨光碧瓦与月夜深澜映照海底龙宫，一只圆滚滚的 Q 版小青龙抱珠打盹，开工时晃着小尾巴腾云踏浪。",
+      "labels": {
+        "dark": "龙宫小青龙",
+        "light": "龙宫小青龙"
+      }
+    }
+  },
+  "composerPet": {
+    "version": 1,
+    "name": "Azure Dragon",
+    "sprite": "assets/azure-dragon.png",
+    "sheetLayout": "single-4x8",
+    "rendering": "pixelated",
+    "displaySize": 48,
+    "narrowSize": 36,
+    "facing": "left",
+    "groundOffsetY": 9,
+    "palette": {
+      "light": {
+        "water": "#18809c",
+        "glint": "#b87a14",
+        "paper": "#f4fbfa",
+        "ink": "#102830"
+      },
+      "dark": {
+        "water": "#52d1e0",
+        "glint": "#ffd966",
+        "paper": "#14262b",
+        "ink": "#e6fbff"
+      }
+    },
+    "effects": {
+      "ripple": true,
+      "bubbles": false,
+      "subagentSquad": true
+    },
+    "captions": {
+      "zh-CN": {
+        "sleep": "抱珠盘卧打盹…",
+        "typing": "龙吟？要腾云啦？",
+        "thinking": "捻须思索中…",
+        "deepThinking": "潜渊深想 · {sec}s",
+        "idea": "灵光一现，游龙去",
+        "replying": "吐珠成文…",
+        "replySpeed": "踏浪吐字 · {tps}",
+        "replyTurbo": "龙游疾驰 · {tps}",
+        "waitConfirm": "请点个确认呀",
+        "compacting": "收束龙珠，压下记忆…",
+        "switching": "换座龙宫继续躺…",
+        "switched": "龙宫已稳，续游…",
+        "toolFallback": "抬爪戏珠中…",
+        "working": "巡海行云中…",
+        "retrying": "回风再试一次…",
+        "errQuota": "灵石耗尽啦",
+        "errRate": "游太急，歇会儿 (429)",
+        "errCtx": "龙脑装太满啦",
+        "errAuth": "龙令找不着了",
+        "errBusy": "龙宫也在打盹呢",
+        "errNet": "海流信号断了",
+        "errGeneric": "哎呀，岔气了"
+      },
+      "en": {
+        "sleep": "Coiled up napping…",
+        "typing": "Ready to soar?",
+        "thinking": "Pondering pearls…",
+        "deepThinking": "Deep coil-think · {sec}s",
+        "idea": "Spark lit, soaring!",
+        "replying": "Breathing out words…",
+        "replySpeed": "Soaring · {tps}",
+        "replyTurbo": "Dragon rush · {tps}",
+        "waitConfirm": "Awaiting your nod",
+        "compacting": "Gathering memory…",
+        "switching": "Shifting cloud lair…",
+        "switched": "Settled, soaring on…",
+        "toolFallback": "Casting a claw…",
+        "working": "Weaving clouds…",
+        "retrying": "Circling back…",
+        "errQuota": "Out of spirit gems",
+        "errRate": "Too fast, rest (429)",
+        "errCtx": "Scroll too full",
+        "errAuth": "Lost the dragon seal",
+        "errBusy": "Clouds are napping",
+        "errNet": "Cloud link dropped",
+        "errGeneric": "Oops, lost the draft"
+      }
+    }
+  }
+}

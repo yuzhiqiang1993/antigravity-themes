@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+<title>Dragon Palace · Calm Abyss Chat</title>
+<style>
+.aL{animation:br 11s ease-in-out infinite alternate}
+.aR{animation:br 13s ease-in-out -4s infinite alternate}
+.b1{animation:rise 17s linear infinite}
+.b2{animation:rise 21s linear -6s infinite}
+.b3{animation:rise 19s linear -11s infinite}
+.b4{animation:rise 22s linear -3s infinite}
+@keyframes br{0%{opacity:.20}100%{opacity:.46}}
+@keyframes rise{0%{transform:translateY(40px);opacity:0}20%{opacity:.48}80%{opacity:.24}100%{transform:translateY(-340px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="bgD" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#172c35"/>
+<stop offset="45%" stop-color="#132026"/>
+<stop offset="100%" stop-color="#132026"/>
+</linearGradient>
+<radialGradient id="edgeLantern" cx="50%" cy="50%" r="50%">
+<stop offset="0%" stop-color="#eab85c" stop-opacity=".24"/>
+<stop offset="100%" stop-color="#eab85c" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="edgeMoon" cx="50%" cy="50%" r="50%">
+<stop offset="0%" stop-color="#69bfd0" stop-opacity=".24"/>
+<stop offset="100%" stop-color="#69bfd0" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect width="1280" height="720" fill="url(#bgD)"/>
+<circle class="aL" cx="96" cy="210" r="240" fill="url(#edgeLantern)"/>
+<circle class="aR" cx="1184" cy="180" r="250" fill="url(#edgeMoon)"/>
+<g fill="none" stroke="#8fd2e0" stroke-width="1.3">
+<circle class="b1" cx="72" cy="560" r="3.6"/>
+<circle class="b2" cx="118" cy="460" r="2.6"/>
+<circle class="b3" cx="1206" cy="550" r="3.4"/>
+<circle class="b4" cx="1158" cy="450" r="2.6"/>
+</g>
+</svg>

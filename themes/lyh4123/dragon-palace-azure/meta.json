@@ -1,0 +1,32 @@
+{
+  "i18n": {
+    "en": {
+      "displayName": "Dragon Palace Azure",
+      "description": "Sunlit jade eaves and moonlit abyss frame a serene undersea dragon palace while a chubby chibi azure dragon naps with a pearl and soars whenever you start working.",
+      "labels": {
+        "dark": "Dragon Palace Azure",
+        "light": "Dragon Palace Azure"
+      }
+    },
+    "zh-CN": {
+      "displayName": "龙宫小青龙",
+      "description": "晨光碧瓦与月夜深澜映照海底龙宫，一只圆滚滚的 Q 版小青龙抱珠打盹，开工时晃着小尾巴腾云踏浪。",
+      "labels": {
+        "dark": "龙宫小青龙",
+        "light": "龙宫小青龙"
+      }
+    }
+  },
+  "tags": [
+    "dual",
+    "light",
+    "dark",
+    "palace",
+    "underwater",
+    "dragon",
+    "azure",
+    "pixel-art",
+    "cozy",
+    "animated"
+  ]
+}

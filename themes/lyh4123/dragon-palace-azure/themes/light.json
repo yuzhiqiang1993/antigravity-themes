@@ -1,0 +1,57 @@
+{
+  "id": "dragon-palace-azure-light",
+  "label": "Dragon Palace Azure",
+  "mode": "light",
+  "seeds": {
+    "background": "#eff4ee",
+    "foreground": "#1e3030",
+    "primary": "#1d6f72",
+    "primaryForeground": "#f7fbfa",
+    "codeForeground": "#176366",
+    "sidebar": "#e2ece7ee",
+    "card": "#f8fcf9f2",
+    "homeGlow": "#ecc67034",
+    "border": "#88a9a16e",
+    "cardBorder": "#90b0a88e",
+    "link": "#14627c",
+    "success": "#1f6e52",
+    "warning": "#9c5c0c",
+    "error": "#b03246",
+    "sidebarStrong": "#d5e4ddf5",
+    "cardStrong": "#eff6f1",
+    "borderStrong": "#698d85a8",
+    "cardBorderStrong": "#70948cbb"
+  },
+  "syntax": {
+    "comment": "#58706a",
+    "punctuation": "#4b605c",
+    "property": "#14627c",
+    "deleted": "#b03246",
+    "inserted": "#1f6e52",
+    "tag": "#a83450",
+    "constant": "#64479b",
+    "number": "#64479b",
+    "string": "#1d6b4d",
+    "attrName": "#14627c",
+    "builtin": "#176675",
+    "operator": "#a83450",
+    "variable": "#1e3030",
+    "attrValue": "#1d6b4d",
+    "keyword": "#a83450",
+    "function": "#1d6f72",
+    "className": "#96580b",
+    "regex": "#96580b"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-light.jpg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-light.svg",
+      "rendering": "auto",
+      "opacity": 0.9
+    }
+  }
+}
