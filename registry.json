@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-25T12:53:30.624Z",
+  "generated_at": "2026-12-25T15:28:20.154Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -46,10 +46,10 @@
       "url": "https://github.com/msynannan",
       "avatar_url": "https://avatars.githubusercontent.com/msynannan?s=64",
       "theme_count": 3,
-      "downloads": 19,
+      "downloads": 21,
       "likes": 8,
       "favorites": 1,
-      "score": 525,
+      "score": 527,
       "themes": [
         "celestial-moon-gate-74595d18",
         "forest-calico-c9be0801",
@@ -59,6 +59,25 @@
     {
       "rank": 3,
       "community_rank": 2,
+      "is_official": false,
+      "id": "dellanio",
+      "name": "Dellanio",
+      "github": "dellanio",
+      "url": "https://github.com/dellanio",
+      "avatar_url": "https://avatars.githubusercontent.com/dellanio?s=64",
+      "theme_count": 2,
+      "downloads": 4,
+      "likes": 0,
+      "favorites": 0,
+      "score": 254,
+      "themes": [
+        "jellyfish-blue-23c16ec4",
+        "spacetime-d98e96ec"
+      ]
+    },
+    {
+      "rank": 4,
+      "community_rank": 3,
       "is_official": false,
       "id": "lyh4123",
       "name": "YoungRhine",
@@ -72,24 +91,6 @@
       "score": 172,
       "themes": [
         "dragon-palace-azure-629003d8"
-      ]
-    },
-    {
-      "rank": 4,
-      "community_rank": 3,
-      "is_official": false,
-      "id": "dellanio",
-      "name": "Dellanio",
-      "github": "dellanio",
-      "url": "https://github.com/dellanio",
-      "avatar_url": "https://avatars.githubusercontent.com/dellanio?s=64",
-      "theme_count": 1,
-      "downloads": 4,
-      "likes": 0,
-      "favorites": 0,
-      "score": 129,
-      "themes": [
-        "spacetime-d98e96ec"
       ]
     },
     {
@@ -1156,6 +1157,99 @@
       ]
     },
     {
+      "id": "jellyfish-blue-23c16ec4",
+      "uid": "dellanio/jellyfish-blue",
+      "slug": "jellyfish-blue",
+      "author_key": "dellanio",
+      "source_path": "themes/dellanio/jellyfish-blue",
+      "name": "jellyfish-blue-23c16ec4",
+      "display_name": "Jellyfish Blue",
+      "display_name_zh": "蓝色水母 Jellyfish Blue",
+      "description": "Dark animated deep-sea theme: glowing blue jellyfish that pulse, drift and trail their tentacles under moving shafts of light, as animated SVG wallpapers, with reduced-motion support.",
+      "description_zh": "深色动态深海主题：发光的蓝色水母在摇曳的光束下搏动、漂游，触手随之摆动，动画 SVG 壁纸，支持减少动态效果。",
+      "i18n": {
+        "en": {
+          "displayName": "Jellyfish Blue",
+          "description": "Dark animated deep-sea theme: glowing blue jellyfish that pulse, drift and trail their tentacles under moving shafts of light, as animated SVG wallpapers, with reduced-motion support.",
+          "labels": {
+            "dark": "Jellyfish Blue",
+            "light": "Jellyfish Blue"
+          }
+        },
+        "zh-CN": {
+          "displayName": "蓝色水母 Jellyfish Blue",
+          "description": "深色动态深海主题：发光的蓝色水母在摇曳的光束下搏动、漂游，触手随之摆动，动画 SVG 壁纸，支持减少动态效果。",
+          "labels": {
+            "dark": "蓝色水母 Jellyfish Blue",
+            "light": "蓝色水母 Jellyfish Blue"
+          }
+        }
+      },
+      "version": "1.0.0",
+      "author": {
+        "name": "Dellanio",
+        "url": "https://github.com/dellanio",
+        "github": "dellanio",
+        "avatar": "https://avatars.githubusercontent.com/dellanio?s=64"
+      },
+      "homepage": "https://github.com/dellanio/antigravity-jellyfish-blue",
+      "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
+      "tags": [
+        "dark",
+        "ocean",
+        "jellyfish",
+        "animated",
+        "wallpaper"
+      ],
+      "has_light": true,
+      "has_dark": true,
+      "has_wallpaper": true,
+      "has_composer_pet": false,
+      "cover_path": "themes/dellanio/jellyfish-blue/assets/home-jellyfish.svg",
+      "cover_rendering": "auto",
+      "cover_background": "#ecf6fc",
+      "cover_light_path": "themes/dellanio/jellyfish-blue/assets/home-jellyfish.svg",
+      "cover_light_background": "#ecf6fc",
+      "cover_dark_path": "themes/dellanio/jellyfish-blue/assets/home-jellyfish.svg",
+      "cover_dark_background": "#03101f",
+      "archive_path": "dist/jellyfish-blue-23c16ec4.agtheme",
+      "sha256": "2cefecc129b96745d5134bc80c9586b62ffab0a98097ed2f93fda27859f0c1f8",
+      "size_bytes": 349534,
+      "downloads": 0,
+      "published_at": "2026-12-25T15:27:03.000Z",
+      "updated_at": "2026-12-25T15:27:03.000Z",
+      "variants": [
+        {
+          "id": "jellyfish-blue-dark-23c16ec4",
+          "label": "Jellyfish Blue",
+          "label_zh": "蓝色水母 Jellyfish Blue",
+          "mode": "dark",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#03101f",
+            "surface": "#0a2340",
+            "sidebar": "#04142a",
+            "primary": "#6fdcff",
+            "foreground": "#e9f6ff"
+          }
+        },
+        {
+          "id": "jellyfish-blue-light-23c16ec4",
+          "label": "Jellyfish Blue",
+          "label_zh": "蓝色水母 Jellyfish Blue",
+          "mode": "light",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#ecf6fc",
+            "surface": "#ffffff",
+            "sidebar": "#e0eff8",
+            "primary": "#04628f",
+            "foreground": "#0b2036"
+          }
+        }
+      ]
+    },
+    {
       "id": "spacetime-d98e96ec",
       "uid": "dellanio/spacetime",
       "slug": "spacetime",
@@ -1505,8 +1599,8 @@
       "archive_path": "dist/celestial-moon-gate-74595d18.agtheme",
       "sha256": "5760693d5d83459832f7aab52166f131f893bf3687e460b498ee4e0776edd292",
       "size_bytes": 1135437,
-      "downloads": 1,
-      "recent_downloads": 1,
+      "downloads": 2,
+      "recent_downloads": 2,
       "published_at": "2026-12-25T09:24:56.000Z",
       "updated_at": "2026-12-25T09:24:56.000Z",
       "variants": [
@@ -1701,8 +1795,8 @@
       "archive_path": "dist/neon-night-city-8b53c14a.agtheme",
       "sha256": "a92905fc6a438a61be1140c0efd0b12b7e39d14a17d573aa6a91876a5bb1d6c4",
       "size_bytes": 635301,
-      "downloads": 3,
-      "recent_downloads": 3,
+      "downloads": 4,
+      "recent_downloads": 4,
       "published_at": "2026-12-24T03:44:58.000Z",
       "updated_at": "2026-12-25T09:24:56.000Z",
       "variants": [

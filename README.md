@@ -129,15 +129,15 @@ Read AGENTS.md in https://github.com/yuzhiqiang1993/antigravity-themes and insta
 ## Theme gallery
 
 <!-- AUTO:GALLERY_EN:START -->
-Featuring 6 of **19** dual-mode themes · **[Browse, filter & live-preview all 19 themes →](https://yuzhiqiang1993.github.io/antigravity-themes/)**
+Featuring 6 of **20** dual-mode themes · **[Browse, filter & live-preview all 20 themes →](https://yuzhiqiang1993.github.io/antigravity-themes/)**
 
 <table>
   <tr>
     <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution"><img src="themes/yuzhiqiang1993/dev-evolution/assets/home-light.en.svg" width="420" alt="Dev Evolution"/></a><br/><strong><a href="themes/yuzhiqiang1993/dev-evolution">Dev Evolution</a></strong> · Light & Dark · Sprite<br/>The PM changes the specs on your left. QA files bugs on your right. From rookie to pro, you gain skills and lose hair.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution">Live preview</a> · <a href="dist/dev-evolution-972f8faf.agtheme">Download v1.0.11</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/celestial-moon-gate"><img src="themes/msynannan/celestial-moon-gate/assets/home-light.svg" width="420" alt="Celestial Moon Gate"/></a><br/><strong><a href="themes/msynannan/celestial-moon-gate">Celestial Moon Gate</a></strong> · Light & Dark · Sprite<br/>Sunlit Southern Heavenly Gate by day and starry Guanghan Moon Palace with drifting golden osmanthus by night, featuring dual 3-stage evolving celestial sprites (Heavenly Soldier → King Zengzhang → Pagoda King Li Jing; Moon Bunny → Jade Rabbit → Goddess Chang'e).<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/celestial-moon-gate">Live preview</a> · <a href="dist/celestial-moon-gate-74595d18.agtheme">Download v1.0.0</a> · <a href="https://github.com/msynannan">@msynannan</a></td>
+    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#dellanio/jellyfish-blue"><img src="themes/dellanio/jellyfish-blue/assets/home-jellyfish.svg" width="420" alt="Jellyfish Blue"/></a><br/><strong><a href="themes/dellanio/jellyfish-blue">Jellyfish Blue</a></strong> · Light & Dark<br/>Dark animated deep-sea theme: glowing blue jellyfish that pulse, drift and trail their tentacles under moving shafts of light, as animated SVG wallpapers, with reduced-motion support.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#dellanio/jellyfish-blue">Live preview</a> · <a href="dist/jellyfish-blue-23c16ec4.agtheme">Download v1.0.0</a> · <a href="https://github.com/dellanio">@dellanio</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/neon-night-city"><img src="themes/msynannan/neon-night-city/assets/home-light.svg" width="420" alt="Neon Night City"/></a><br/><strong><a href="themes/msynannan/neon-night-city">Neon Night City</a></strong> · Light & Dark · Sprite<br/>Unofficial cyberpunk tribute: rainy neon rooftops, lunar cliffs, and a 3-stage pixel crew—gunner, netrunner &amp; sprinter.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/neon-night-city">Live preview</a> · <a href="dist/neon-night-city-8b53c14a.agtheme">Download v1.0.1</a> · <a href="https://github.com/msynannan">@msynannan</a></td>
+    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/celestial-moon-gate"><img src="themes/msynannan/celestial-moon-gate/assets/home-light.svg" width="420" alt="Celestial Moon Gate"/></a><br/><strong><a href="themes/msynannan/celestial-moon-gate">Celestial Moon Gate</a></strong> · Light & Dark · Sprite<br/>Sunlit Southern Heavenly Gate by day and starry Guanghan Moon Palace with drifting golden osmanthus by night, featuring dual 3-stage evolving celestial sprites (Heavenly Soldier → King Zengzhang → Pagoda King Li Jing; Moon Bunny → Jade Rabbit → Goddess Chang'e).<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/celestial-moon-gate">Live preview</a> · <a href="dist/celestial-moon-gate-74595d18.agtheme">Download v1.0.0</a> · <a href="https://github.com/msynannan">@msynannan</a></td>
     <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/forest-calico"><img src="themes/msynannan/forest-calico/assets/home-light.svg" width="420" alt="Forest Calico"/></a><br/><strong><a href="themes/msynannan/forest-calico">Forest Calico</a></strong> · Light & Dark · Sprite<br/>Morning sun and moonlight drift across a mossy bridge with a 3-stage pixel calico—evolving from a sprout-topped kitten to a chubby belly-rolling cat and a cloaked lantern elder who leads kitten subagents and resets after compacting.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/forest-calico">Live preview</a> · <a href="dist/forest-calico-c9be0801.agtheme">Download v1.1.2</a> · <a href="https://github.com/msynannan">@msynannan</a></td>
   </tr>
   <tr>
@@ -146,7 +146,7 @@ Featuring 6 of **19** dual-mode themes · **[Browse, filter & live-preview all 1
   </tr>
 </table>
 
-<p align="center"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/"><strong>Explore 13 more themes on the interactive Theme Showcase →</strong></a></p>
+<p align="center"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/"><strong>Explore 14 more themes on the interactive Theme Showcase →</strong></a></p>
 <!-- AUTO:GALLERY_EN:END -->
 
 <a name="share-a-theme"></a>
@@ -186,18 +186,18 @@ Issue submissions skip automated CI checks and preview cards. Only if you cannot
 <!-- AUTO:CREATORS_EN:START -->
 <table>
   <tr>
-    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 525 pts</sub></td>
-    <td align="center" width="150"><a href="https://github.com/lyh4123"><img src="https://avatars.githubusercontent.com/lyh4123?s=128" width="58" height="58" alt="@lyh4123"/><br/><sub><b>@lyh4123</b></sub></a><br/><sub>🥈 #2 · 172 pts</sub></td>
-    <td align="center" width="150"><a href="https://github.com/dellanio"><img src="https://avatars.githubusercontent.com/dellanio?s=128" width="58" height="58" alt="@dellanio"/><br/><sub><b>@dellanio</b></sub></a><br/><sub>🥉 #3 · 129 pts</sub></td>
+    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 527 pts</sub></td>
+    <td align="center" width="150"><a href="https://github.com/dellanio"><img src="https://avatars.githubusercontent.com/dellanio?s=128" width="58" height="58" alt="@dellanio"/><br/><sub><b>@dellanio</b></sub></a><br/><sub>🥈 #2 · 254 pts</sub></td>
+    <td align="center" width="150"><a href="https://github.com/lyh4123"><img src="https://avatars.githubusercontent.com/lyh4123?s=128" width="58" height="58" alt="@lyh4123"/><br/><sub><b>@lyh4123</b></sub></a><br/><sub>🥉 #3 · 172 pts</sub></td>
     <td align="center" width="150"><a href="https://github.com/kkenny0"><img src="https://avatars.githubusercontent.com/kkenny0?s=128" width="58" height="58" alt="@kkenny0"/><br/><sub><b>@kkenny0</b></sub></a><br/><sub>#4 · 127 pts</sub></td>
   </tr>
 </table>
 
 | Rank | Creator | Themes | Installs | Likes | Score | Highlights |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| 1 | [@msynannan](https://github.com/msynannan) | 3 | 19 | 8 | 525 | `celestial-moon-gate`, `forest-calico`, `neon-night-city` |
-| 2 | [@lyh4123](https://github.com/lyh4123) | 1 | 3 | 3 | 172 | `dragon-palace-azure` |
-| 3 | [@dellanio](https://github.com/dellanio) | 1 | 4 | 0 | 129 | `spacetime` |
+| 1 | [@msynannan](https://github.com/msynannan) | 3 | 21 | 8 | 527 | `celestial-moon-gate`, `forest-calico`, `neon-night-city` |
+| 2 | [@dellanio](https://github.com/dellanio) | 2 | 4 | 0 | 254 | `jellyfish-blue`, `spacetime` |
+| 3 | [@lyh4123](https://github.com/lyh4123) | 1 | 3 | 3 | 172 | `dragon-palace-azure` |
 | 4 | [@kkenny0](https://github.com/kkenny0) | 1 | 2 | 0 | 127 | `kami-theme` |
 
 ### Maintainers
