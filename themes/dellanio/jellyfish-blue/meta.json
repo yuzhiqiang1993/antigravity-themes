@@ -1,0 +1,27 @@
+{
+  "tags": [
+    "dark",
+    "ocean",
+    "jellyfish",
+    "animated",
+    "wallpaper"
+  ],
+  "i18n": {
+    "en": {
+      "displayName": "Jellyfish Blue",
+      "description": "Dark animated deep-sea theme: glowing blue jellyfish that pulse, drift and trail their tentacles under moving shafts of light, as animated SVG wallpapers, with reduced-motion support.",
+      "labels": {
+        "light": "Jellyfish Blue",
+        "dark": "Jellyfish Blue"
+      }
+    },
+    "zh-CN": {
+      "displayName": "蓝色水母 Jellyfish Blue",
+      "description": "深色动态深海主题：发光的蓝色水母在摇曳的光束下搏动、漂游，触手随之摆动，动画 SVG 壁纸，支持减少动态效果。",
+      "labels": {
+        "light": "蓝色水母 Jellyfish Blue",
+        "dark": "蓝色水母 Jellyfish Blue"
+      }
+    }
+  }
+}

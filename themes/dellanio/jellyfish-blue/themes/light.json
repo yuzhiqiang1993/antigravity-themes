@@ -1,0 +1,57 @@
+{
+  "id": "jellyfish-blue-light",
+  "label": "Jellyfish Blue",
+  "mode": "light",
+  "seeds": {
+    "background": "#ecf6fc",
+    "foreground": "#0b2036",
+    "primary": "#04628f",
+    "primaryForeground": "#ffffff",
+    "codeForeground": "#075578",
+    "sidebar": "#e0eff8",
+    "card": "#ffffff",
+    "homeGlow": "#38bdf833",
+    "border": "#7cc4e666",
+    "cardBorder": "#8fc8e666",
+    "link": "#04628f",
+    "success": "#04694c",
+    "warning": "#8a4a06",
+    "error": "#b01038",
+    "sidebarStrong": "#d3e8f4",
+    "cardStrong": "#f4fafe",
+    "borderStrong": "#3fa9d899",
+    "cardBorderStrong": "#8a86e099"
+  },
+  "syntax": {
+    "comment": "#506a82",
+    "punctuation": "#41586e",
+    "property": "#04628f",
+    "deleted": "#b01038",
+    "inserted": "#04694c",
+    "tag": "#a81560",
+    "constant": "#5a3fc0",
+    "number": "#8a4a06",
+    "string": "#0b6660",
+    "attrName": "#5a3fc0",
+    "builtin": "#0568a0",
+    "operator": "#04628f",
+    "variable": "#17304a",
+    "attrValue": "#04694c",
+    "keyword": "#5a3fc0",
+    "function": "#04628f",
+    "className": "#7d4708",
+    "regex": "#a81560"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-jellyfish.svg",
+      "rendering": "auto",
+      "opacity": 0.25
+    },
+    "chat": {
+      "src": "assets/chat-jellyfish.svg",
+      "rendering": "auto",
+      "opacity": 0.18
+    }
+  }
+}

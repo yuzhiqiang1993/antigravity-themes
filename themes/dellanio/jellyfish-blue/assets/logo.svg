@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bell" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9f6ff"/><stop offset=".5" stop-color="#6fdcff"/><stop offset="1" stop-color="#8f8cff"/></linearGradient>
+    <linearGradient id="arm" gradientUnits="userSpaceOnUse" x1="0" y1="130" x2="0" y2="238"><stop stop-color="#9be8ff"/><stop offset="1" stop-color="#4a7dff" stop-opacity=".25"/></linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#arm)" stroke-linecap="round">
+    <path stroke-width="13" d="M112 130c-18 34 16 48 0 92M146 130c-18 34 16 52-4 100"/>
+    <path stroke-width="6" d="M70 132c-14 28 8 44-8 76M186 132c14 28-8 44 8 76"/>
+  </g>
+  <path fill="url(#bell)" d="M36 124C36 62 78 22 128 22s92 40 92 102c0 12-14 20-23 9-7 14-25 14-32 1-8 14-29 14-37 0-8 14-29 14-37 0-7 13-25 13-32-1-9 11-23 3-23-9Z"/>
+  <g fill="none" stroke="#fff" stroke-width="6"><ellipse cx="102" cy="78" rx="17" ry="11"/><ellipse cx="154" cy="78" rx="17" ry="11"/></g>
+</svg>
