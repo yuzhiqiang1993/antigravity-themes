@@ -12,9 +12,10 @@
 
 Antigravity App 开源社区主题库。一套纯静态 `.agtheme` 原生包，直接换上日夜配色、18 色代码高亮、流式自适应 SVG 壁纸和零 JS 输入框互动精灵。
 
-[English](README.md) · **简体中文**
+**简体中文** · [繁體中文](README.zh-TW.md) · [English](README.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
+[Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Русский](README.ru.md)
 
-[**在线试玩「码农进化论」**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [30 秒安装](#安装) · [全部 18 套主题](#主题画廊) · [投稿 PR](#投稿)
+[**在线试玩「码农进化论」**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [30 秒安装](#安装) · [主题画廊](#主题画廊) · [投稿 PR](#投稿)
 
 </div>
 
@@ -72,7 +73,7 @@ https://github.com/user-attachments/assets/94f94724-3ab0-49b6-a300-ab9844996e55
 | `40% – 69%` | **Lv.2 独当一面**（三根毛 + 冰美式） | 「还得靠我兜底」；派发子代理时 1:1 刷出迷你分身一起干活 |
 | `70%+` | **Lv.3 技术老炮**（格子衫 + 保温杯） | 「起开，我来」；接口报错直接**原地弹飞假发**，冒出一句 `……别动，我扶下假发` |
 
-主题自带中英双语本土化文案（英文版换成硅谷 Jira / PagerDuty 语境），也支持按 BCP 47 扩展到 10 种语言；Home 书架里还藏了 Antigravity Studio 紫色小章鱼等小彩蛋。
+主题自带中英双语本土化文案（英文版换成硅谷 Jira / PagerDuty 语境），主题包可使用 12 个 BCP 47 语言标签；Home 书架里还藏了 Antigravity Studio 紫色小章鱼等小彩蛋。
 
 [**去在线展台现场试玩 →**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [查看主题源码](themes/yuzhiqiang1993/dev-evolution) · [互动精灵规范](docs/COMPOSER_PET_SPEC.md)
 
@@ -212,6 +213,8 @@ Issue 投稿不触发自动校验与预览卡，且后续升级版本较麻烦�
 <!-- AUTO:CREATORS_ZH:END -->
 
 ## 配套工具：Antigravity Studio
+
+Studio 的主窗口、托盘与 Composer HUD 支持 10 种界面语言。主题包还可提供法语和德语资源。名称、说明、壁纸和精灵台词按主题作者提供的译文显示，缺少对应内容时逐项回退。
 
 同作者维护的本地桌面端工具 **[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio)**（支持 macOS / Windows / Linux）：
 

@@ -12,9 +12,10 @@
 
 Open-source community theme registry for Antigravity App. One declarative `.agtheme` pack installs Light &amp; Dark UI palettes, 18 syntax tokens, responsive fluid SVG wallpapers, and zero-JS interactive Composer Sprites.
 
-**English** · [简体中文](README.zh-CN.md)
+[简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · **English** · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
+[Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Русский](README.ru.md)
 
-[**Play Dev Evolution Live**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [Install in 30s](#install) · [All 18 Themes](#theme-gallery) · [Contribute](#contribute)
+[**Play Dev Evolution Live**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [Install in 30s](#install) · [Theme gallery](#theme-gallery) · [Contribute](#contribute)
 
 </div>
 
@@ -72,7 +73,7 @@ The live Composer Sprite runs with zero JavaScript and evolves with your active 
 | `40% – 69%` | **Lv.2 Mid** (3 strands + iced coffee) | *“Carrying again”*; spawns 1:1 mini clones whenever background subagents run |
 | `70%+` | **Lv.3 Senior** (plaid shirt + thermos) | *“Move, I've got it”*; **pops his wig off on API error** with *“…Freeze, catch my wig”* |
 
-Ships with localized Chinese and native US-English workplace copy out of the box (extensible to 10 BCP 47 locales), plus hidden project Easter eggs on the Home desk shelves.
+Ships with localized Chinese and native US-English workplace copy out of the box (theme packs accept 12 BCP 47 language tags), plus hidden project Easter eggs on the Home desk shelves.
 
 [**Play Dev Evolution Live →**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [Read the source](themes/yuzhiqiang1993/dev-evolution) · [Composer Sprite Spec](docs/COMPOSER_PET_SPEC.en.md)
 
@@ -208,6 +209,8 @@ Issue submissions skip automated CI checks and preview cards. Only if you cannot
 <!-- AUTO:CREATORS_EN:END -->
 
 ## Companion App: Antigravity Studio
+
+Studio offers 10 interface languages across its main window, tray, and Composer HUD. Theme packs can also include French and German. Names, descriptions, wallpapers, and sprite captions use the translations supplied with each pack and fall back individually when a translation is missing.
 
 Local desktop companion by the same author **[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.en.md)** (macOS / Windows / Linux):
 
