@@ -1,0 +1,31 @@
+{
+  "name": "pink-shoal",
+  "displayName": "Pink Shoal",
+  "description": "Dark animated ocean theme: a living pink shoal of about 1,500 fish that swims in dense blocks under a bright magenta sun, as animated SVG wallpapers, with reduced-motion support.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Dellanio",
+    "url": "https://github.com/dellanio"
+  },
+  "homepage": "https://github.com/dellanio/antigravity-pink-shoal",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "i18n": {
+    "en": {
+      "displayName": "Pink Shoal",
+      "description": "Dark animated ocean theme: a living pink shoal of about 1,500 fish that swims in dense blocks under a bright magenta sun, as animated SVG wallpapers, with reduced-motion support.",
+      "labels": {
+        "light": "Pink Shoal",
+        "dark": "Pink Shoal"
+      }
+    },
+    "zh-CN": {
+      "displayName": "粉色鱼群 Pink Shoal",
+      "description": "深色动态海洋主题：约 1500 条鱼组成的粉色鱼群，在明亮的洋红色阳光下成群游动，动画 SVG 壁纸，支持减少动态效果。",
+      "labels": {
+        "light": "粉色鱼群 Pink Shoal",
+        "dark": "粉色鱼群 Pink Shoal"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="sea" cx=".28" cy=".12" r="1.05"><stop stop-color="#fff"/><stop offset=".25" stop-color="#ffb3d3"/><stop offset=".55" stop-color="#d81f78"/><stop offset="1" stop-color="#22052e"/></radialGradient>
+    <linearGradient id="fish" x2="0" y2="1"><stop stop-color="#4a0430"/><stop offset=".45" stop-color="#8f0b4a"/><stop offset="1" stop-color="#2a0326"/></linearGradient>
+    <path id="f" d="M46 0C36-12 14-17-8-12-20-9-28-4-34-2L-50-15Q-45 0-50 15L-34 3C-24 7-12 12 4 12 24 12 38 8 46 0Z"/>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#sea)"/>
+  <g fill="url(#fish)">
+    <use href="#f" transform="translate(78 104) rotate(28)"/>
+    <use href="#f" transform="translate(134 152) rotate(6) scale(1.15)"/>
+    <use href="#f" transform="translate(192 104) rotate(-34) scale(.85)"/>
+    <use href="#f" transform="translate(66 168) rotate(24) scale(.72)"/>
+    <use href="#f" transform="translate(142 82) rotate(8) scale(.55)"/>
+  </g>
+  <use href="#f" transform="translate(196 186) rotate(-20) scale(.72)" fill="#ffc4dc"/>
+</svg>
