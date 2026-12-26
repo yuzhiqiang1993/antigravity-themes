@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { LOCALE_LABELS, mergeLocaleEntry, normalizeCaptionLocales, normalizeLocaleTag } from './theme-locales.mjs';
 import {
   OFFICIAL_AUTHOR_KEYS,
   buildPrPreviewMarkdown,
@@ -31,18 +32,7 @@ const README_PATH = path.join(REPO_ROOT, 'README.md');
 const README_ZH_PATH = path.join(REPO_ROOT, 'README.zh-CN.md');
 // 标准多语言白名单（BCP 47 规范标签）：en 始终为基准语言；其余语种按需贡献并按回退链解析。
 // 主索引 registry.json 仅内联高频双语（en + zh-CN），其他语种自动拆分到 i18n/<locale>.json 按需拉取。
-const ALLOWED_LOCALES = new Set([
-  'en',
-  'zh-CN',
-  'zh-TW',
-  'ja',
-  'ko',
-  'fr',
-  'de',
-  'es',
-  'pt-BR',
-  'ru',
-]);
+const ALLOWED_LOCALES = Object.keys(LOCALE_LABELS);
 const INLINE_REGISTRY_LOCALES = new Set(['en', 'zh-CN']);
 const WALLPAPER_SLOTS = ['home', 'chat', 'chatColumn'];
 const REPO_SLUG = 'yuzhiqiang1993/antigravity-themes';
@@ -204,48 +194,6 @@ function isOpaqueHex(v) {
   return typeof v === 'string' && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v.trim());
 }
 
-/**
- * 规范化主题语言键为受支持的 BCP 47 标准标签（10 种主流语种白名单）。
- * 示例：zh / zh-CN / zh-Hans -> "zh-CN"；zh-TW / zh-HK / zh-Hant -> "zh-TW"；
- * en / en-US / en-GB -> "en"；ja / ja-JP -> "ja"；pt / pt-BR -> "pt-BR"；未列入白名单的语种返回空串。
- */
-function normalizeLocaleTag(raw) {
-  const cleaned = String(raw || '')
-    .trim()
-    .replace(/[.@:].*$/, '')
-    .replaceAll('_', '-')
-    .toLowerCase();
-  if (!cleaned) return '';
-  const parts = cleaned.split('-').filter(Boolean);
-  const primary = parts[0] || '';
-  const subtags = parts.slice(1);
-  switch (primary) {
-    case 'en':
-      return 'en';
-    case 'zh':
-      if (subtags.some((t) => ['tw', 'hk', 'mo', 'hant'].includes(t))) {
-        return 'zh-TW';
-      }
-      return 'zh-CN';
-    case 'ja':
-      return 'ja';
-    case 'ko':
-      return 'ko';
-    case 'fr':
-      return 'fr';
-    case 'de':
-      return 'de';
-    case 'es':
-      return 'es';
-    case 'pt':
-      return 'pt-BR';
-    case 'ru':
-      return 'ru';
-    default:
-      return '';
-  }
-}
-
 function sanitizeLocaleWallpapers(rawWallpapers, packDir, fieldPrefix, errors) {
   if (rawWallpapers === undefined || rawWallpapers === null) return null;
   if (typeof rawWallpapers !== 'object' || Array.isArray(rawWallpapers)) {
@@ -310,36 +258,16 @@ function sanitizeLocaleEntry(raw, packDir = '', fieldPrefix = 'i18n', errors = n
   return Object.keys(out).length > 0 ? out : null;
 }
 
-function mergeLocaleEntry(base, overlay) {
-  const out = { ...(base || {}) };
-  if (overlay?.displayName) out.displayName = overlay.displayName;
-  if (overlay?.description) out.description = overlay.description;
-  if (overlay?.labels && Object.keys(overlay.labels).length > 0) {
-    out.labels = { ...(base?.labels || {}), ...overlay.labels };
-  }
-  if (overlay?.wallpapers && Object.keys(overlay.wallpapers).length > 0) {
-    const mergedWps = {};
-    for (const [k, slots] of Object.entries(base?.wallpapers || {})) {
-      mergedWps[k] = { ...slots };
-    }
-    for (const [k, slots] of Object.entries(overlay.wallpapers)) {
-      mergedWps[k] = { ...(mergedWps[k] || {}), ...slots };
-    }
-    out.wallpapers = mergedWps;
-  }
-  return out;
-}
-
 /**
  * 合并 manifest.i18n、meta.i18n 与旧版 meta.json 扁平字段（display_name_en/zh、description_en/zh、label_zh），
  * 生成规范化 BCP 47 i18n 字典（含可选的多语言壁纸路径映射），确保写入 .agtheme/plugin.json 后全语种离线可用。
  */
 function buildNormalizedPackI18n(manifest, meta, variants, slug, packDir, errors) {
   const merged = {};
-  const allowedList = Array.from(ALLOWED_LOCALES).join(', ');
+  const allowedList = ALLOWED_LOCALES.join(', ');
   const addEntry = (rawLocale, rawEntry, sourceLabel = 'i18n') => {
     const tag = normalizeLocaleTag(rawLocale);
-    if (!tag || !ALLOWED_LOCALES.has(tag)) {
+    if (!tag) {
       errors.push(`Unsupported locale key in ${sourceLabel}: "${rawLocale}" (allowed: ${allowedList})`);
       return;
     }
@@ -615,10 +543,10 @@ function validatePetCaptionsObject(rawCaptions, fieldLabel, errors) {
     errors.push(`${fieldLabel} must be an object keyed by supported BCP 47 locales`);
     return;
   }
-  const allowedList = Array.from(ALLOWED_LOCALES).join(', ');
+  const allowedList = ALLOWED_LOCALES.join(', ');
   for (const [loc, dict] of Object.entries(rawCaptions)) {
     const norm = normalizeLocaleTag(loc);
-    if (!norm || !ALLOWED_LOCALES.has(norm)) {
+    if (!norm) {
       errors.push(`${fieldLabel}: unsupported locale "${loc}" (allowed: ${allowedList})`);
       continue;
     }
@@ -1650,6 +1578,7 @@ function finalizeThemePack(parsed) {
     tags: Array.isArray(meta.tags) ? meta.tags : Array.isArray(manifest.tags) ? manifest.tags : [],
     i18n,
   };
+  normalizeCaptionLocales(packagedManifest.composerPet);
   const overrides = new Map();
   overrides.set('plugin.json', Buffer.from(`${JSON.stringify(packagedManifest, null, 2)}\n`, 'utf8'));
   for (const vd of variantDocs) {

@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'scripts/theme-locales.mjs'
       - 'registry.json'
       - 'themes/**'
       - 'dist/**'
@@ -34,7 +35,7 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site
-          cp site/index.html _site/index.html
+          cp site/index.html scripts/theme-locales.mjs _site/
           cp registry.json _site/registry.json
           cp -R themes dist i18n _site/
           touch _site/.nojekyll

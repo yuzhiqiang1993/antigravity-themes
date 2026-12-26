@@ -25,6 +25,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LOCALE_LABELS, localizedEntries, normalizeCaptionLocales } from './theme-locales.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -128,6 +129,8 @@ function loadThemeBundle(relPath) {
 
   const manifest = readJsonSafe(path.join(absDir, 'plugin.json')) || {};
   const meta = readJsonSafe(path.join(absDir, 'meta.json')) || {};
+  manifest.i18n = localizedEntries(manifest.i18n, meta.i18n);
+  normalizeCaptionLocales(manifest.composerPet);
   const variants = { light: null, dark: null };
   const tDir = path.join(absDir, 'themes');
   if (fs.existsSync(tDir)) {
@@ -290,6 +293,7 @@ function renderHtml(initialPack) {
     .badge.warn { background: rgba(251,191,36,0.16); color: #fcd34d; }
     .top-controls {
       display: flex;
+      max-width: 100%;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
@@ -320,6 +324,8 @@ function renderHtml(initialPack) {
       padding: 2px;
       gap: 2px;
     }
+    #packSelect { max-width: 100%; }
+    #langSeg { flex-wrap: wrap; max-width: 100%; }
     .seg button {
       border: none;
       background: transparent;
@@ -1237,41 +1243,13 @@ function renderHtml(initialPack) {
       return urls;
     }
 
-    const LOCALE_LABELS = {
-      'zh-CN': '中文',
-      en: 'EN',
-      'zh-TW': '繁中',
-      ja: '日本語',
-      ko: '한국어',
-      fr: 'FR',
-      de: 'DE',
-      es: 'ES',
-      'pt-BR': 'PT',
-      ru: 'RU',
-    };
+    const LOCALE_LABELS = ${JSON.stringify(LOCALE_LABELS)};
 
     function localeFallbackChain(loc) {
       if (loc === 'zh-TW') return ['zh-TW', 'zh-CN', 'en'];
       if (loc === 'zh-CN') return ['zh-CN', 'en'];
       if (loc && loc !== 'en') return [loc, 'en'];
       return ['en'];
-    }
-
-    function mergedBundleI18n(b) {
-      const out = {};
-      for (const src of [b?.manifest?.i18n, b?.meta?.i18n]) {
-        if (!src || typeof src !== 'object') continue;
-        for (const [k, v] of Object.entries(src)) {
-          if (!v || typeof v !== 'object') continue;
-          out[k] = {
-            ...(out[k] || {}),
-            ...v,
-            labels: { ...(out[k]?.labels || {}), ...(v.labels || {}) },
-            wallpapers: { ...(out[k]?.wallpapers || {}), ...(v.wallpapers || {}) },
-          };
-        }
-      }
-      return out;
     }
 
     function resolveBundleWallpaper(i18n, variantId, mode, slot, fallbackSrc, lang) {
@@ -1295,7 +1273,6 @@ function renderHtml(initialPack) {
         }
       };
       addKeys(b?.manifest?.i18n);
-      addKeys(b?.meta?.i18n);
       addKeys(b?.manifest?.composerPet?.captions);
       if (Array.isArray(b?.manifest?.composerPet?.stages)) {
         for (const st of b.manifest.composerPet.stages) addKeys(st?.captions);
@@ -1419,7 +1396,7 @@ function renderHtml(initialPack) {
       stage.style.setProperty('--ag-card', seeds.card || seeds.background || (isDark ? '#211b2c' : '#ffffff'));
       stage.style.setProperty('--ag-border', seeds.border || (isDark ? 'rgba(255,255,255,0.14)' : 'rgba(15,23,42,0.14)'));
 
-      const i18n = mergedBundleI18n(b);
+      const i18n = b.manifest.i18n;
       renderLangSwitcher(b);
       const chain = localeFallbackChain(app.lang);
       const displayName = chain.map((l) => i18n[l]?.displayName).find(Boolean) || b.manifest.displayName || b.relPath;

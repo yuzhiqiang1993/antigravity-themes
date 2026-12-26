@@ -119,7 +119,7 @@ themes/<your-github-handle>/<theme-slug>/
 }
 ```
 
-> 多语言键支持 10 种标准 BCP 47 标签（`en`、`zh-CN`、`zh-TW`、`ja`、`ko`、`fr`、`de`、`es`、`pt-BR`、`ru`），仅 `en` 为基准必选，其余语种与 `wallpapers` 均为可选并按字段独立回退至 `en`（`zh-TW` 先回退 `zh-CN`）。构建时会自动把规范化的 `i18n` 写入 `.agtheme` 内的 `plugin.json`，并在 Studio 与主题广场中按语言自动切换名称、预设名与壁纸。
+> 多语言键支持 12 种标准 BCP 47 标签（`en`、`zh-CN`、`zh-TW`、`ja`、`ko`、`fr`、`de`、`es`、`pt-BR`、`ru`、`id`、`vi`），仅 `en` 为基准必选，其余语种与 `wallpapers` 均为可选并按字段独立回退至 `en`（`zh-TW` 先回退 `zh-CN`）。构建时会自动把规范化的 `i18n` 写入 `.agtheme` 内的 `plugin.json`，并在 Studio 与主题广场中按语言自动切换名称、预设名与壁纸。
 
 ---
 

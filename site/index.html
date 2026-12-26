@@ -1001,7 +1001,8 @@
       flex-wrap: wrap;
     }
 
-    .modal-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .modal-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; max-width: 100%; }
+    #modalLocaleBar { flex-wrap: wrap; max-width: 100%; }
     .modal-pos { font-size: var(--text-sm); color: var(--muted); padding: 0 4px; }
 
     .app-frame {
@@ -1738,7 +1739,9 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script>
+  <script type="module">
+    import { LOCALE_LABELS, localizedEntries, normalizeCaptionLocales } from './theme-locales.mjs';
+
     const OFFICIAL_KEYS = new Set(['yuzhiqiang1993']);
     const NOISE_TAGS = new Set(['dual', 'light', 'dark']);
     const PAGE_SIZE = 24;
@@ -1918,19 +1921,6 @@
       packCache: new Map(),
     };
 
-    const LOCALE_LABELS = {
-      en: 'EN',
-      'zh-CN': '简中',
-      'zh-TW': '繁中',
-      ja: '日本語',
-      ko: '한국어',
-      fr: 'FR',
-      de: 'DE',
-      es: 'ES',
-      'pt-BR': 'PT',
-      ru: 'RU',
-    };
-
     function localeFallbackChain(rawLocale) {
       const loc = String(rawLocale || '').trim();
       if (loc === 'zh-TW') return ['zh-TW', 'zh-CN', 'en'];
@@ -1961,7 +1951,7 @@
       return '';
     }
 
-    function collectThemeLocales(theme, manifest) {
+    function collectThemeLocales(manifest) {
       const set = new Set();
       const addKeys = (obj) => {
         if (!obj || typeof obj !== 'object') return;
@@ -1969,7 +1959,6 @@
           if (LOCALE_LABELS[k]) set.add(k);
         }
       };
-      addKeys(theme?.i18n);
       addKeys(manifest?.i18n);
       addKeys(manifest?.composerPet?.captions);
       if (Array.isArray(manifest?.composerPet?.stages)) {
@@ -2380,12 +2369,15 @@
       const cached = state.packCache.get(theme.uid);
       if (cached && cached.light && cached.dark) return cached;
       const base = `./${theme.source_path}`;
-      const [manifest, lightDoc, darkDoc] = await Promise.all([
+      const [manifest, meta, lightDoc, darkDoc] = await Promise.all([
         fetchJsonc(`${base}/plugin.json`).catch(() => null),
+        fetchJsonc(`${base}/meta.json`).catch(() => null),
         fetchJsonc(`${base}/themes/light.json`).catch(() => null),
         fetchJsonc(`${base}/themes/dark.json`).catch(() => null),
       ]);
-      const data = { manifest: manifest || {}, light: lightDoc, dark: darkDoc };
+      const i18n = localizedEntries(theme.i18n, manifest?.i18n, meta?.i18n);
+      normalizeCaptionLocales(manifest?.composerPet);
+      const data = { manifest: { ...manifest, i18n }, light: lightDoc, dark: darkDoc };
       if (manifest && lightDoc && darkDoc) {
         state.packCache.set(theme.uid, data);
       }
@@ -2661,15 +2653,16 @@
       const syn = doc?.syntax || {};
       const wp = doc?.wallpapers || {};
 
-      const mergedI18n = { ...(theme.i18n || {}), ...(pack.manifest?.i18n || {}) };
-      const packLocales = collectThemeLocales(theme, pack.manifest);
+      const mergedI18n = pack.manifest.i18n;
+      const packLocales = collectThemeLocales(pack.manifest);
       const preferredLoc = state.lang === 'zh' ? 'zh-CN' : 'en';
       if (!state.modalLocale || !packLocales.includes(state.modalLocale)) {
         state.modalLocale = packLocales.includes(preferredLoc) ? preferredLoc : (packLocales[0] || preferredLoc);
       }
       const hasLocaleWallpapers = packLocales.some((loc) => Boolean(mergedI18n[loc]?.wallpapers));
+      const hasOtherLanguages = packLocales.some((loc) => loc !== 'en' && loc !== 'zh-CN');
       const localeBar = $('modalLocaleBar');
-      if (packLocales.length > 1 && (hasLocaleWallpapers || packLocales.length > 2)) {
+      if (packLocales.length > 1 && (hasLocaleWallpapers || hasOtherLanguages)) {
         localeBar.hidden = false;
         localeBar.innerHTML = packLocales
           .map((loc) => `<button type="button" data-mloc="${escapeHtml(loc)}" aria-pressed="${state.modalLocale === loc}">${escapeHtml(LOCALE_LABELS[loc] || loc)}</button>`)

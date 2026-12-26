@@ -105,7 +105,7 @@ themes/<your-github-handle>/<theme-slug>/
 }
 ```
 
-> CI accepts 10 standard BCP 47 locale keys (`en`, `zh-CN`, `zh-TW`, `ja`, `ko`, `fr`, `de`, `es`, `pt-BR`, `ru`). Only `en` is required; all other locales and `wallpapers` overrides are optional and fall back per field (`zh-TW` → `zh-CN` → `en`; others → `en`).
+> CI accepts 12 standard BCP 47 locale keys (`en`, `zh-CN`, `zh-TW`, `ja`, `ko`, `fr`, `de`, `es`, `pt-BR`, `ru`, `id`, `vi`). Only `en` is required; all other locales and `wallpapers` overrides are optional and fall back per field (`zh-TW` → `zh-CN` → `en`; others → `en`).
 
 ---
 

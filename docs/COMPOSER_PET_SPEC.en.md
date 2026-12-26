@@ -109,7 +109,7 @@ Row 3 Mood  │ Sleep │ Error │ Thk 0 │ Thk 1 │ Thk 2 │ Thk 3 │ Thk 
 | `effects.bubbles` | `boolean` | No | `true` | Trailing bubbles while moving (set `false` for land sprites) |
 | `effects.subagentSquad` | `boolean` | No | `true` | Spawn 1:1 mini-clones behind the sprite when subagents run |
 | `stationaryPoses` | `string[]` | No | `[]` | Optional pose whitelist (`"think"`, `"walk"`, `"reply"`, `"tool"`, `"subagent"`): pauses horizontal patrol, disables vertical bobbing, and hides travel bubbles. Also supported per stage inside `stages[]` (omit to inherit top-level, or pass `[]` to make that stage fully mobile) |
-| `captions` | `object` | No | Studio defaults | Supports the 10-locale BCP 47 allowlist (`en`, `zh-CN`, `zh-TW`, `ja`, `ko`, `fr`, `de`, `es`, `pt-BR`, `ru`) with per-key fallback to `en`; plain text, `<= 36` chars each |
+| `captions` | `object` | No | Studio defaults | Supports the 12-locale BCP 47 allowlist (`en`, `zh-CN`, `zh-TW`, `ja`, `ko`, `fr`, `de`, `es`, `pt-BR`, `ru`, `id`, `vi`) with per-key fallback to `en`; plain text, `<= 36` chars each |
 | `stages` | `array` | No | `[]` | Optional evolution stages (up to 4): auto-switch sprite & captions by conversation turns (`minTurns`) or context usage (`minContextPct`), plus optional `stageUp` toast; resets on new chat |
 
 ---
