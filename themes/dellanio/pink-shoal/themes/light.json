@@ -1,0 +1,57 @@
+{
+  "id": "pink-shoal-light",
+  "label": "Pink Shoal",
+  "mode": "light",
+  "seeds": {
+    "background": "#fdf1f7",
+    "foreground": "#33091f",
+    "primary": "#a8135c",
+    "primaryForeground": "#ffffff",
+    "codeForeground": "#8c1150",
+    "sidebar": "#f8e4ee",
+    "card": "#ffffff",
+    "homeGlow": "#ff6fae33",
+    "border": "#e08fb866",
+    "cardBorder": "#e6a0c466",
+    "link": "#a8135c",
+    "success": "#04694c",
+    "warning": "#8a4a06",
+    "error": "#b3141f",
+    "sidebarStrong": "#f2d3e2",
+    "cardStrong": "#fff7fb",
+    "borderStrong": "#d0609a99",
+    "cardBorderStrong": "#c56ba099"
+  },
+  "syntax": {
+    "comment": "#7d5a70",
+    "punctuation": "#694a5c",
+    "property": "#a8135c",
+    "deleted": "#b3141f",
+    "inserted": "#04694c",
+    "tag": "#b01560",
+    "constant": "#6a35b0",
+    "number": "#8a4a06",
+    "string": "#0b6660",
+    "attrName": "#6a35b0",
+    "builtin": "#0568a0",
+    "operator": "#a8135c",
+    "variable": "#45152e",
+    "attrValue": "#04694c",
+    "keyword": "#6a35b0",
+    "function": "#9c1257",
+    "className": "#7d4708",
+    "regex": "#a03a10"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-pink-shoal.svg",
+      "rendering": "auto",
+      "opacity": 0.25
+    },
+    "chat": {
+      "src": "assets/chat-pink-shoal.svg",
+      "rendering": "auto",
+      "opacity": 0.16
+    }
+  }
+}
