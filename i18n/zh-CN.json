@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "locale": "zh-CN",
-  "generated_at": "2026-12-26T12:12:44.933Z",
+  "generated_at": "2026-12-26T19:24:21.207Z",
   "themes": {
     "dellanio/jellyfish-blue": {
       "displayName": "蓝色水母 Jellyfish Blue",
@@ -9,6 +9,14 @@
       "labels": {
         "dark": "蓝色水母 Jellyfish Blue",
         "light": "蓝色水母 Jellyfish Blue"
+      }
+    },
+    "dellanio/pink-shoal": {
+      "displayName": "粉色鱼群 Pink Shoal",
+      "description": "深色动态海洋主题：约 1500 条鱼组成的粉色鱼群，在明亮的洋红色阳光下成群游动，动画 SVG 壁纸，支持减少动态效果。",
+      "labels": {
+        "dark": "粉色鱼群 Pink Shoal",
+        "light": "粉色鱼群 Pink Shoal"
       }
     },
     "dellanio/spacetime": {

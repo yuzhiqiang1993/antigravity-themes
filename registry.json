@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-26T12:12:44.934Z",
+  "generated_at": "2026-12-26T19:24:21.208Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -65,13 +65,14 @@
       "github": "dellanio",
       "url": "https://github.com/dellanio",
       "avatar_url": "https://avatars.githubusercontent.com/dellanio?s=64",
-      "theme_count": 2,
+      "theme_count": 3,
       "downloads": 5,
       "likes": 0,
       "favorites": 0,
-      "score": 255,
+      "score": 380,
       "themes": [
         "jellyfish-blue-23c16ec4",
+        "pink-shoal-ceb118c7",
         "spacetime-d98e96ec"
       ]
     },
@@ -1246,6 +1247,100 @@
             "sidebar": "#e0eff8",
             "primary": "#04628f",
             "foreground": "#0b2036"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pink-shoal-ceb118c7",
+      "uid": "dellanio/pink-shoal",
+      "slug": "pink-shoal",
+      "author_key": "dellanio",
+      "source_path": "themes/dellanio/pink-shoal",
+      "name": "pink-shoal-ceb118c7",
+      "display_name": "Pink Shoal",
+      "display_name_zh": "粉色鱼群 Pink Shoal",
+      "description": "Dark animated ocean theme: a living pink shoal of about 1,500 fish that swims in dense blocks under a bright magenta sun, as animated SVG wallpapers, with reduced-motion support.",
+      "description_zh": "深色动态海洋主题：约 1500 条鱼组成的粉色鱼群，在明亮的洋红色阳光下成群游动，动画 SVG 壁纸，支持减少动态效果。",
+      "i18n": {
+        "en": {
+          "displayName": "Pink Shoal",
+          "description": "Dark animated ocean theme: a living pink shoal of about 1,500 fish that swims in dense blocks under a bright magenta sun, as animated SVG wallpapers, with reduced-motion support.",
+          "labels": {
+            "dark": "Pink Shoal",
+            "light": "Pink Shoal"
+          }
+        },
+        "zh-CN": {
+          "displayName": "粉色鱼群 Pink Shoal",
+          "description": "深色动态海洋主题：约 1500 条鱼组成的粉色鱼群，在明亮的洋红色阳光下成群游动，动画 SVG 壁纸，支持减少动态效果。",
+          "labels": {
+            "dark": "粉色鱼群 Pink Shoal",
+            "light": "粉色鱼群 Pink Shoal"
+          }
+        }
+      },
+      "version": "1.0.0",
+      "author": {
+        "name": "Dellanio",
+        "url": "https://github.com/dellanio",
+        "github": "dellanio",
+        "avatar": "https://avatars.githubusercontent.com/dellanio?s=64"
+      },
+      "homepage": "https://github.com/dellanio/antigravity-pink-shoal",
+      "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
+      "tags": [
+        "dark",
+        "ocean",
+        "fish",
+        "pink",
+        "animated",
+        "wallpaper"
+      ],
+      "has_light": true,
+      "has_dark": true,
+      "has_wallpaper": true,
+      "has_composer_pet": false,
+      "cover_path": "themes/dellanio/pink-shoal/assets/home-pink-shoal.svg",
+      "cover_rendering": "auto",
+      "cover_background": "#fdf1f7",
+      "cover_light_path": "themes/dellanio/pink-shoal/assets/home-pink-shoal.svg",
+      "cover_light_background": "#fdf1f7",
+      "cover_dark_path": "themes/dellanio/pink-shoal/assets/home-pink-shoal.svg",
+      "cover_dark_background": "#0d0416",
+      "archive_path": "dist/pink-shoal-ceb118c7.agtheme",
+      "sha256": "11323ff975c99b0498d24a292eda2ccaf1dbb0bd1081a2d43f41b9d708bd42d3",
+      "size_bytes": 191922,
+      "downloads": 0,
+      "published_at": "2026-12-26T19:24:05.000Z",
+      "updated_at": "2026-12-26T19:24:05.000Z",
+      "variants": [
+        {
+          "id": "pink-shoal-dark-ceb118c7",
+          "label": "Pink Shoal",
+          "label_zh": "粉色鱼群 Pink Shoal",
+          "mode": "dark",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#0d0416",
+            "surface": "#260a30",
+            "sidebar": "#12051e",
+            "primary": "#ff6fae",
+            "foreground": "#fff0f7"
+          }
+        },
+        {
+          "id": "pink-shoal-light-ceb118c7",
+          "label": "Pink Shoal",
+          "label_zh": "粉色鱼群 Pink Shoal",
+          "mode": "light",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#fdf1f7",
+            "surface": "#ffffff",
+            "sidebar": "#f8e4ee",
+            "primary": "#a8135c",
+            "foreground": "#33091f"
           }
         }
       ]
