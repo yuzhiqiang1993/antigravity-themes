@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-26T03:59:23.055Z",
+  "generated_at": "2026-12-26T07:49:55.936Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -16,10 +16,10 @@
       "url": "https://github.com/yuzhiqiang1993",
       "avatar_url": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64",
       "theme_count": 13,
-      "downloads": 65,
+      "downloads": 67,
       "likes": 11,
       "favorites": 5,
-      "score": 1838,
+      "score": 1840,
       "themes": [
         "antigravity-studio-4a215d63",
         "sakura-washi-ca7795f4",
@@ -461,8 +461,8 @@
       "archive_path": "dist/matcha-mist-0c0fa1f6.agtheme",
       "sha256": "0dd4cc7d2b3be88db9683bd29ac2ba83fd3bc8ebd2fe678df4d6335e20b8f5d5",
       "size_bytes": 64415,
-      "downloads": 5,
-      "recent_downloads": 5,
+      "downloads": 6,
+      "recent_downloads": 6,
       "published_at": "2026-12-20T08:48:58.000Z",
       "updated_at": "2026-12-22T05:45:21.000Z",
       "variants": [
@@ -555,8 +555,8 @@
       "archive_path": "dist/nordic-snow-1ad724f4.agtheme",
       "sha256": "80efe79d47d2620075116d7286053b298c90021bcaa63dfa2835e71ce3cca4c0",
       "size_bytes": 25200,
-      "downloads": 5,
-      "recent_downloads": 5,
+      "downloads": 6,
+      "recent_downloads": 6,
       "published_at": "2026-12-20T08:48:58.000Z",
       "updated_at": "2026-12-22T05:45:21.000Z",
       "variants": [
