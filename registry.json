@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-26T07:49:55.936Z",
+  "generated_at": "2026-12-26T12:12:44.934Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -16,10 +16,10 @@
       "url": "https://github.com/yuzhiqiang1993",
       "avatar_url": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64",
       "theme_count": 13,
-      "downloads": 67,
+      "downloads": 69,
       "likes": 11,
       "favorites": 5,
-      "score": 1840,
+      "score": 1842,
       "themes": [
         "antigravity-studio-4a215d63",
         "sakura-washi-ca7795f4",
@@ -46,10 +46,10 @@
       "url": "https://github.com/msynannan",
       "avatar_url": "https://avatars.githubusercontent.com/msynannan?s=64",
       "theme_count": 3,
-      "downloads": 21,
+      "downloads": 24,
       "likes": 8,
       "favorites": 1,
-      "score": 527,
+      "score": 530,
       "themes": [
         "celestial-moon-gate-74595d18",
         "forest-calico-c9be0801",
@@ -66,10 +66,10 @@
       "url": "https://github.com/dellanio",
       "avatar_url": "https://avatars.githubusercontent.com/dellanio?s=64",
       "theme_count": 2,
-      "downloads": 4,
+      "downloads": 5,
       "likes": 0,
       "favorites": 0,
-      "score": 254,
+      "score": 255,
       "themes": [
         "jellyfish-blue-23c16ec4",
         "spacetime-d98e96ec"
@@ -836,8 +836,8 @@
       "archive_path": "dist/iron-pink-90adab86.agtheme",
       "sha256": "d68fd44a135e418b810e93605786b7e4d6a47b810c2429cd0c035a13544883b1",
       "size_bytes": 11946,
-      "downloads": 1,
-      "recent_downloads": 1,
+      "downloads": 2,
+      "recent_downloads": 2,
       "published_at": "2026-12-20T11:50:15.000Z",
       "updated_at": "2026-12-22T05:45:21.000Z",
       "variants": [
@@ -1026,8 +1026,8 @@
       "archive_path": "dist/abyssal-biolume-dc40e06a.agtheme",
       "sha256": "90d723ec15205c6ec8b2abbd6eb354b861deb314a95cb15b85353939da92a81c",
       "size_bytes": 6554,
-      "downloads": 1,
-      "recent_downloads": 1,
+      "downloads": 2,
+      "recent_downloads": 2,
       "published_at": "2026-12-20T08:48:58.000Z",
       "updated_at": "2026-12-22T05:45:21.000Z",
       "variants": [
@@ -1215,7 +1215,8 @@
       "archive_path": "dist/jellyfish-blue-23c16ec4.agtheme",
       "sha256": "2cefecc129b96745d5134bc80c9586b62ffab0a98097ed2f93fda27859f0c1f8",
       "size_bytes": 349534,
-      "downloads": 0,
+      "downloads": 1,
+      "recent_downloads": 1,
       "published_at": "2026-12-25T15:27:03.000Z",
       "updated_at": "2026-12-25T15:27:03.000Z",
       "variants": [
@@ -1599,8 +1600,8 @@
       "archive_path": "dist/celestial-moon-gate-74595d18.agtheme",
       "sha256": "5760693d5d83459832f7aab52166f131f893bf3687e460b498ee4e0776edd292",
       "size_bytes": 1135437,
-      "downloads": 2,
-      "recent_downloads": 2,
+      "downloads": 4,
+      "recent_downloads": 4,
       "published_at": "2026-12-25T09:24:56.000Z",
       "updated_at": "2026-12-25T09:24:56.000Z",
       "variants": [
@@ -1696,8 +1697,8 @@
       "archive_path": "dist/forest-calico-c9be0801.agtheme",
       "sha256": "ea8034114906237f8cdc4e86de4ec60b1be8d8028e9aa2f4a7ef7cd552c40e4b",
       "size_bytes": 304970,
-      "downloads": 15,
-      "recent_downloads": 15,
+      "downloads": 16,
+      "recent_downloads": 16,
       "likes": 8,
       "favorites": 1,
       "published_at": "2026-12-21T12:43:32.000Z",
