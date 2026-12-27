@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-27T03:42:10.991Z",
+  "generated_at": "2026-12-27T12:26:40.134Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -176,7 +176,7 @@
       "sha256": "8fee35f0204511100507f50ced849305839bb2532dd80b668a80af9865988c6d",
       "size_bytes": 127759,
       "downloads": 20,
-      "recent_downloads": 20,
+      "recent_downloads": 15,
       "likes": 7,
       "favorites": 1,
       "published_at": "2026-12-21T01:24:23.000Z",
@@ -463,7 +463,7 @@
       "sha256": "0dd4cc7d2b3be88db9683bd29ac2ba83fd3bc8ebd2fe678df4d6335e20b8f5d5",
       "size_bytes": 64415,
       "downloads": 6,
-      "recent_downloads": 6,
+      "recent_downloads": 5,
       "published_at": "2026-12-20T08:48:58.000Z",
       "updated_at": "2026-12-22T05:45:21.000Z",
       "variants": [
@@ -650,7 +650,7 @@
       "sha256": "5c3fae8ba850cd779854a641cc71baed546b8bffb0291a68b1dcf66e0fa0a2c9",
       "size_bytes": 4212,
       "downloads": 4,
-      "recent_downloads": 4,
+      "recent_downloads": 3,
       "published_at": "2026-12-20T08:48:58.000Z",
       "updated_at": "2026-12-22T05:45:21.000Z",
       "variants": [
@@ -838,7 +838,7 @@
       "sha256": "d68fd44a135e418b810e93605786b7e4d6a47b810c2429cd0c035a13544883b1",
       "size_bytes": 11946,
       "downloads": 2,
-      "recent_downloads": 2,
+      "recent_downloads": 1,
       "published_at": "2026-12-20T11:50:15.000Z",
       "updated_at": "2026-12-22T05:45:21.000Z",
       "variants": [
@@ -933,7 +933,7 @@
       "sha256": "d826b6b1b985c316357653af4cc07a77d8aa6dbe8544f30d63474703d5010e53",
       "size_bytes": 7855,
       "downloads": 2,
-      "recent_downloads": 2,
+      "recent_downloads": 1,
       "published_at": "2026-12-20T08:48:58.000Z",
       "updated_at": "2026-12-22T05:45:21.000Z",
       "variants": [
@@ -1123,7 +1123,6 @@
       "sha256": "80e2ec2e2f16d9e4a154642914160d935633022556d1511e0221385c1dc5b574",
       "size_bytes": 6293,
       "downloads": 1,
-      "recent_downloads": 1,
       "published_at": "2026-12-20T08:48:58.000Z",
       "updated_at": "2026-12-22T05:45:21.000Z",
       "variants": [

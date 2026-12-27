@@ -175,8 +175,8 @@ Issue submissions skip automated CI checks and preview cards. Only if you cannot
 <!-- AUTO:HOT_EN:START -->
 | # | Theme | Installs | Likes |
 | :---: | :--- | ---: | ---: |
-| 1 | [Octo’s on Break](dist/antigravity-studio-4a215d63.agtheme) | 20 | 7 |
-| 2 | [Forest Calico](dist/forest-calico-c9be0801.agtheme) | 16 | 8 |
+| 1 | [Forest Calico](dist/forest-calico-c9be0801.agtheme) | 16 | 8 |
+| 2 | [Octo’s on Break](dist/antigravity-studio-4a215d63.agtheme) | 20 | 7 |
 | 3 | [Dev Evolution](dist/dev-evolution-972f8faf.agtheme) | 8 | 2 |
 | 4 | [Shiba on Duty](dist/shiba-on-duty-24370ed5.agtheme) | 4 | 2 |
 | 5 | [Dragon Palace Azure](dist/dragon-palace-azure-629003d8.agtheme) | 3 | 3 |

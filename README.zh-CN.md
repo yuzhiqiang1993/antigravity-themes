@@ -177,8 +177,8 @@ Issue 投稿不触发自动校验与预览卡，且后续升级版本较麻烦�
 <!-- AUTO:HOT_ZH:START -->
 | # | 主题 | 安装 | 点赞 |
 | :---: | :--- | ---: | ---: |
-| 1 | [小章爱划水](dist/antigravity-studio-4a215d63.agtheme) | 20 | 7 |
-| 2 | [幽林三花](dist/forest-calico-c9be0801.agtheme) | 16 | 8 |
+| 1 | [幽林三花](dist/forest-calico-c9be0801.agtheme) | 16 | 8 |
+| 2 | [小章爱划水](dist/antigravity-studio-4a215d63.agtheme) | 20 | 7 |
 | 3 | [码农进化论](dist/dev-evolution-972f8faf.agtheme) | 8 | 2 |
 | 4 | [柴犬值班](dist/shiba-on-duty-24370ed5.agtheme) | 4 | 2 |
 | 5 | [龙宫小青龙](dist/dragon-palace-azure-629003d8.agtheme) | 3 | 3 |
