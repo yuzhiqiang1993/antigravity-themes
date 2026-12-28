@@ -177,7 +177,7 @@ Issue 投稿不触发自动校验与预览卡，且后续升级版本较麻烦�
 <!-- AUTO:HOT_ZH:START -->
 | # | 主题 | 安装 | 点赞 |
 | :---: | :--- | ---: | ---: |
-| 1 | [幽林三花](dist/forest-calico-c9be0801.agtheme) | 16 | 8 |
+| 1 | [幽林三花](dist/forest-calico-c9be0801.agtheme) | 19 | 8 |
 | 2 | [小章爱划水](dist/antigravity-studio-4a215d63.agtheme) | 20 | 7 |
 | 3 | [码农进化论](dist/dev-evolution-972f8faf.agtheme) | 9 | 2 |
 | 4 | [柴犬值班](dist/shiba-on-duty-24370ed5.agtheme) | 4 | 2 |
@@ -191,19 +191,19 @@ Issue 投稿不触发自动校验与预览卡，且后续升级版本较麻烦�
 <!-- AUTO:CREATORS_ZH:START -->
 <table>
   <tr>
-    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 530 分</sub></td>
+    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 539 分</sub></td>
     <td align="center" width="150"><a href="https://github.com/dellanio"><img src="https://avatars.githubusercontent.com/dellanio?s=128" width="58" height="58" alt="@dellanio"/><br/><sub><b>@dellanio</b></sub></a><br/><sub>🥈 #2 · 382 分</sub></td>
     <td align="center" width="150"><a href="https://github.com/lyh4123"><img src="https://avatars.githubusercontent.com/lyh4123?s=128" width="58" height="58" alt="@lyh4123"/><br/><sub><b>@lyh4123</b></sub></a><br/><sub>🥉 #3 · 173 分</sub></td>
-    <td align="center" width="150"><a href="https://github.com/kkenny0"><img src="https://avatars.githubusercontent.com/kkenny0?s=128" width="58" height="58" alt="@kkenny0"/><br/><sub><b>@kkenny0</b></sub></a><br/><sub>#4 · 127 分</sub></td>
+    <td align="center" width="150"><a href="https://github.com/kkenny0"><img src="https://avatars.githubusercontent.com/kkenny0?s=128" width="58" height="58" alt="@kkenny0"/><br/><sub><b>@kkenny0</b></sub></a><br/><sub>#4 · 128 分</sub></td>
   </tr>
 </table>
 
 | 排名 | 创作者 | 主题 | 安装 | 点赞 | 积分 | 代表作 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| 1 | [@msynannan](https://github.com/msynannan) | 3 | 24 | 8 | 530 | `celestial-moon-gate`, `forest-calico`, `neon-night-city` |
+| 1 | [@msynannan](https://github.com/msynannan) | 3 | 28 | 9 | 539 | `celestial-moon-gate`, `forest-calico`, `neon-night-city` |
 | 2 | [@dellanio](https://github.com/dellanio) | 3 | 7 | 0 | 382 | `jellyfish-blue`, `pink-shoal`, `spacetime` |
 | 3 | [@lyh4123](https://github.com/lyh4123) | 1 | 4 | 3 | 173 | `dragon-palace-azure` |
-| 4 | [@kkenny0](https://github.com/kkenny0) | 1 | 2 | 0 | 127 | `kami-theme` |
+| 4 | [@kkenny0](https://github.com/kkenny0) | 1 | 3 | 0 | 128 | `kami-theme` |
 
 ### 维护者
 
