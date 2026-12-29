@@ -15,7 +15,7 @@ Repositori tema komunitas sumber terbuka untuk Antigravity App. Satu paket dekla
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [English](README.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · **Bahasa Indonesia** · [Tiếng Việt](README.vi.md) · [Русский](README.ru.md)
 
-[**Coba Dev Evolution langsung**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [Pasang dalam 30 detik](#install) · [Semua tema](#theme-gallery) · [Berkontribusi](#contribute)
+[**Coba Dev Evolution langsung**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [**Cloud Run**](https://agy-theme-hub.cloud.run/) · [Pasang dalam 30 detik](#install) · [Semua tema](#theme-gallery) · [Berkontribusi](#contribute)
 
 </div>
 

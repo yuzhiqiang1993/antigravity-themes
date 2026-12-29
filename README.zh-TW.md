@@ -15,7 +15,7 @@ Antigravity App 的開源社群主題庫。一個宣告式 `.agtheme` 套件即�
 [简体中文](README.zh-CN.md) · **繁體中文** · [English](README.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Русский](README.ru.md)
 
-[**線上體驗 Dev Evolution**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [30 秒安裝](#install) · [主題總覽](#theme-gallery) · [投稿](#contribute)
+[**線上體驗 Dev Evolution**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [**Cloud Run 線上站**](https://agy-theme-hub.cloud.run/) · [30 秒安裝](#install) · [主題總覽](#theme-gallery) · [投稿](#contribute)
 
 </div>
 

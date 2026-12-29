@@ -15,7 +15,7 @@ Antigravity App 开源社区主题库。一套纯静态 `.agtheme` 原生包，�
 **简体中文** · [繁體中文](README.zh-TW.md) · [English](README.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Русский](README.ru.md)
 
-[**在线试玩「码农进化论」**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [30 秒安装](#安装) · [主题画廊](#主题画廊) · [投稿 PR](#投稿)
+[**在线试玩「码农进化论」**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [**Cloud Run 在线站**](https://agy-theme-hub.cloud.run/) · [30 秒安装](#安装) · [主题画廊](#主题画廊) · [投稿 PR](#投稿)
 
 </div>
 
@@ -121,7 +121,7 @@ https://github.com/user-attachments/assets/94f94724-3ab0-49b6-a300-ab9844996e55
 <details>
 <summary>方式三：手动下载 <code>.agtheme</code> 核对校验并解压</summary>
 
-1. 从下方[主题画廊](#主题画廊)或[在线主题广场](https://yuzhiqiang1993.github.io/antigravity-themes/)下载 `.agtheme`，对照 [registry.json](registry.json) 核对 `sha256`（例如 `shasum -a 256 dev-evolution-*.agtheme`），摘要不对立刻停止。
+1. 从下方[主题画廊](#主题画廊)、[GitHub Pages 主题广场](https://yuzhiqiang1993.github.io/antigravity-themes/)或 [Cloud Run 在线站](https://agy-theme-hub.cloud.run/)下载 `.agtheme`，对照 [registry.json](registry.json) 核对 `sha256`（例如 `shasum -a 256 dev-evolution-*.agtheme`），摘要不对立刻停止。
 2. 当作 ZIP 解压到 `~/.gemini/config/plugins/<id>/`（`<id>` 为去掉 `.agtheme` 的文件名，确保 `plugin.json` 直接在该目录下一层）。
 3. 在 Antigravity App 里进 **设置 → 外观 → 预设** 选中即可。
 
@@ -130,7 +130,7 @@ https://github.com/user-attachments/assets/94f94724-3ab0-49b6-a300-ab9844996e55
 ## 主题画廊
 
 <!-- AUTO:GALLERY_ZH:START -->
-精选展示 6 / 共 **21** 套双模式主题 · **[打开在线主题广场，筛选并实时预览全部 21 套 →](https://yuzhiqiang1993.github.io/antigravity-themes/)**
+精选展示 6 / 共 **21** 套双模式主题 · **[GitHub Pages 主题广场 →](https://yuzhiqiang1993.github.io/antigravity-themes/)** · **[Cloud Run 在线站 →](https://agy-theme-hub.cloud.run/)**
 
 <table>
   <tr>
@@ -147,7 +147,7 @@ https://github.com/user-attachments/assets/94f94724-3ab0-49b6-a300-ab9844996e55
   </tr>
 </table>
 
-<p align="center"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/"><strong>查看其余 15 套主题 · 前往在线主题广场搜索、筛选与实时预览 →</strong></a></p>
+<p align="center"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/"><strong>前往 GitHub Pages 浏览其余 15 套主题 →</strong></a> · <a href="https://agy-theme-hub.cloud.run/"><strong>Cloud Run 在线站 →</strong></a></p>
 <!-- AUTO:GALLERY_ZH:END -->
 
 <a name="分享你的主题"></a>

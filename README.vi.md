@@ -15,7 +15,7 @@ Kho chủ đề cộng đồng mã nguồn mở cho Antigravity App. Một gói 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [English](README.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md) · **Tiếng Việt** · [Русский](README.ru.md)
 
-[**Dùng thử Dev Evolution**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [Cài trong 30 giây](#install) · [Thư viện chủ đề](#theme-gallery) · [Đóng góp](#contribute)
+[**Dùng thử Dev Evolution**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [**Cloud Run**](https://agy-theme-hub.cloud.run/) · [Cài trong 30 giây](#install) · [Thư viện chủ đề](#theme-gallery) · [Đóng góp](#contribute)
 
 </div>
 

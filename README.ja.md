@@ -15,7 +15,7 @@ Antigravity App 向けのオープンソース・コミュニティテーマ集�
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [English](README.md) · **日本語** · [한국어](README.ko.md)<br>
 [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Русский](README.ru.md)
 
-[**Dev Evolution をオンラインで試す**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [30 秒でインストール](#install) · [テーマ一覧](#theme-gallery) · [投稿する](#contribute)
+[**Dev Evolution をオンラインで試す**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [**Cloud Run ギャラリー**](https://agy-theme-hub.cloud.run/) · [30 秒でインストール](#install) · [テーマ一覧](#theme-gallery) · [投稿する](#contribute)
 
 </div>
 

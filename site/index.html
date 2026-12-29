@@ -434,11 +434,28 @@
     .shelf-links {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
+      flex-wrap: wrap;
+      gap: 10px 14px;
       font-size: var(--fs-sm);
       color: var(--muted);
     }
     .shelf-links a:hover { color: var(--text); }
+    .mirror-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+    .mirror-link svg {
+      width: 11px;
+      height: 11px;
+      opacity: 0.72;
+      transition: transform 150ms var(--ease), opacity 150ms var(--ease);
+    }
+    .mirror-link:hover svg {
+      opacity: 1;
+      transform: translate(1px, -1px);
+    }
 
     .shelf-controls {
       display: flex;
@@ -1777,6 +1794,10 @@
           <div class="shelf-links">
             <a href="#creators" id="linkCreators">Creators</a>
             <a href="#contribute" id="linkContribute">Submit PR</a>
+            <a class="mirror-link" id="linkMirrorSite" href="https://agy-theme-hub.cloud.run/" target="_blank" rel="noopener">
+              <span id="linkMirrorLabel">Cloud Run</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
             <select class="sort-select" id="sortSelect" aria-label="Sort themes">
               <option value="featured" id="optFeatured">Featured</option>
               <option value="popular" id="optPopular">Most installed</option>
@@ -2018,6 +2039,10 @@
     <div class="wrap footer-inner">
       <span id="footerNote">Antigravity Themes · MIT</span>
       <div class="footer-links">
+        <a class="mirror-link" id="footerMirrorLink" href="https://agy-theme-hub.cloud.run/" target="_blank" rel="noopener">
+          <span id="footerMirrorLabel">Cloud Run</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
         <a href="https://github.com/yuzhiqiang1993/antigravity-themes" target="_blank" rel="noopener">Repository</a>
         <a href="./registry.json" target="_blank" rel="noopener">registry.json</a>
       </div>
@@ -2057,8 +2082,14 @@
 
     const OFFICIAL_KEYS = new Set(['yuzhiqiang1993']);
     const STUDIO_STATS_URL = 'https://studio.agycockpit.com/api/v1/themes/stats';
+    const GITHUB_PAGES_BASE = 'https://yuzhiqiang1993.github.io/antigravity-themes/';
     const CLOUD_BRIDGE_ORIGIN = 'https://agy-theme-hub.cloud.run';
+    const CLOUD_RUN_BASE = `${CLOUD_BRIDGE_ORIGIN}/`;
     const CLOUD_BRIDGE_FILE = 'cloud-bridge.js';
+
+    function isCloudRunHost() {
+      return /(?:^|\.)(cloud\.run|run\.app)$/i.test(location.hostname);
+    }
 
     const LANG_STORAGE_KEY = 'agy_themes_lang_v1';
 
@@ -2094,6 +2125,10 @@
         shelfHeading: 'Themes',
         linkCreators: 'Creators',
         linkContribute: 'Submit PR',
+        mirrorCloudRun: 'Cloud Run',
+        mirrorGitHubPages: 'GitHub Pages',
+        mirrorCloudRunTitle: 'Open this gallery on Cloud Run (agy-theme-hub.cloud.run)',
+        mirrorGitHubPagesTitle: 'Open this gallery on GitHub Pages (yuzhiqiang1993.github.io)',
         optFeatured: 'Featured',
         optPopular: 'Popular',
         optNewest: 'Newest',
@@ -2190,6 +2225,10 @@
         shelfHeading: '主题列表',
         linkCreators: '作者',
         linkContribute: '投稿',
+        mirrorCloudRun: 'Cloud Run',
+        mirrorGitHubPages: 'GitHub Pages',
+        mirrorCloudRunTitle: '前往 Cloud Run 在线站（agy-theme-hub.cloud.run）',
+        mirrorGitHubPagesTitle: '前往 GitHub Pages 站（yuzhiqiang1993.github.io）',
         optFeatured: '推荐',
         optPopular: '热门',
         optNewest: '最新',
@@ -3086,9 +3125,39 @@
       $('linkContributingLabel').textContent = t.readGuide;
       $('linkContributing').href = t.guideHref;
       $('footerNote').textContent = t.footerNote;
+      updateMirrorLinks();
       renderAuthButton(state.cloudUser);
       updateSavedBadges();
       updateStageSaveBtn();
+    }
+
+    function updateMirrorLinks() {
+      const onCloudRun = isCloudRunHost();
+      const t = T();
+      const targetBase = onCloudRun ? GITHUB_PAGES_BASE : CLOUD_RUN_BASE;
+      const label = onCloudRun ? (t.mirrorGitHubPages || 'GitHub Pages') : (t.mirrorCloudRun || 'Cloud Run');
+      const title = onCloudRun ? (t.mirrorGitHubPagesTitle || 'Open on GitHub Pages') : (t.mirrorCloudRunTitle || 'Open on Cloud Run');
+      const url = new URL(targetBase);
+      const activeTheme = findThemeByKey(state.activeUid);
+      if (activeTheme) {
+        url.searchParams.set('theme', activeTheme.slug || activeTheme.uid);
+      }
+      if (state.lang && state.lang !== 'en') {
+        url.searchParams.set('lang', state.lang);
+      }
+      const href = url.toString();
+      const topLink = $('linkMirrorSite');
+      const footerLink = $('footerMirrorLink');
+      if (topLink) {
+        topLink.href = href;
+        topLink.title = title;
+        $('linkMirrorLabel').textContent = label;
+      }
+      if (footerLink) {
+        footerLink.href = href;
+        footerLink.title = title;
+        $('footerMirrorLabel').textContent = label;
+      }
     }
 
     function renderCatalog() {
@@ -3395,6 +3464,7 @@
     let stageSeq = 0;
     async function renderLiveStage() {
       const theme = findThemeByKey(state.activeUid);
+      updateMirrorLinks();
       if (!theme) return;
       const seq = ++stageSeq;
 
@@ -3568,6 +3638,7 @@
       }
       renderCatalog();
       renderLiveStage();
+      updateMirrorLinks();
       if (scrollTile) scrollSelectedTileIntoView(true);
     }
 
@@ -3706,7 +3777,7 @@
     }
 
     async function fetchLiveStudioStats() {
-      if (/(?:^|\.)(cloud\.run|run\.app)$/i.test(location.hostname)) return null;
+      if (isCloudRunHost()) return null;
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 2500);
       try {
@@ -3907,7 +3978,7 @@
       const host = location.hostname;
       const isLocal = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(host);
       if (isLocal) return;
-      const isCloudRun = /(?:^|\.)(cloud\.run|run\.app)$/i.test(host);
+      const isCloudRun = isCloudRunHost();
       const script = document.createElement('script');
       script.type = 'module';
       script.src = isCloudRun ? `./${CLOUD_BRIDGE_FILE}` : `${CLOUD_BRIDGE_ORIGIN}/${CLOUD_BRIDGE_FILE}`;

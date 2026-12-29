@@ -15,7 +15,7 @@ Antigravity App용 오픈 소스 커뮤니티 테마 저장소입니다. 선언�
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [English](README.md) · [日本語](README.ja.md) · **한국어**<br>
 [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Русский](README.ru.md)
 
-[**Dev Evolution 체험하기**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [30초 설치](#install) · [테마 갤러리](#theme-gallery) · [기여하기](#contribute)
+[**Dev Evolution 체험하기**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [**Cloud Run 갤러리**](https://agy-theme-hub.cloud.run/) · [30초 설치](#install) · [테마 갤러리](#theme-gallery) · [기여하기](#contribute)
 
 </div>
 

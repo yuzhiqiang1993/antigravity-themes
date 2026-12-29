@@ -15,7 +15,7 @@
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [English](README.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · **Русский**
 
-[**Попробовать Dev Evolution**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [Установить за 30 секунд](#install) · [Все темы](#theme-gallery) · [Добавить свою тему](#contribute)
+[**Попробовать Dev Evolution**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [**Cloud Run**](https://agy-theme-hub.cloud.run/) · [Установить за 30 секунд](#install) · [Все темы](#theme-gallery) · [Добавить свою тему](#contribute)
 
 </div>
 

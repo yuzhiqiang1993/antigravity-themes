@@ -5,6 +5,7 @@ export const OFFICIAL_AUTHOR_KEYS = new Set(['yuzhiqiang1993']);
 const README_GALLERY_LIMIT = 6;
 const README_CREATOR_LIMIT = 10;
 const DEFAULT_SITE_URL = 'https://yuzhiqiang1993.github.io/antigravity-themes/';
+const DEFAULT_CLOUD_RUN_URL = 'https://agy-theme-hub.cloud.run/';
 
 function escapeMd(text) {
   return String(text || '')
@@ -240,19 +241,20 @@ function resolveGalleryCover(theme, lang) {
   return theme.cover_path || '';
 }
 
-function renderThemeGallery(themes, lang, siteUrl = DEFAULT_SITE_URL) {
+function renderThemeGallery(themes, lang, siteUrl = DEFAULT_SITE_URL, cloudRunUrl = DEFAULT_CLOUD_RUN_URL) {
   const featured = pickFeaturedThemes(themes, README_GALLERY_LIMIT);
   const remaining = Math.max(0, themes.length - featured.length);
   const lines = [];
   const safeSite = escapeHtmlAttr(siteUrl);
+  const safeCloud = escapeHtmlAttr(cloudRunUrl);
 
   if (lang === 'zh') {
     lines.push(
-      `精选展示 ${featured.length} / 共 **${themes.length}** 套双模式主题 · **[打开在线主题广场，筛选并实时预览全部 ${themes.length} 套 →](${siteUrl})**`,
+      `精选展示 ${featured.length} / 共 **${themes.length}** 套双模式主题 · **[GitHub Pages 主题广场 →](${siteUrl})** · **[Cloud Run 在线站 →](${cloudRunUrl})**`,
     );
   } else {
     lines.push(
-      `Featuring ${featured.length} of **${themes.length}** dual-mode themes · **[Browse, filter & live-preview all ${themes.length} themes →](${siteUrl})**`,
+      `Featuring ${featured.length} of **${themes.length}** dual-mode themes · **[Browse all ${themes.length} on GitHub Pages →](${siteUrl})** · **[Cloud Run →](${cloudRunUrl})**`,
     );
   }
   lines.push('');
@@ -289,8 +291,8 @@ function renderThemeGallery(themes, lang, siteUrl = DEFAULT_SITE_URL) {
     lines.push('');
     lines.push(
       lang === 'zh'
-        ? `<p align="center"><a href="${safeSite}"><strong>查看其余 ${remaining} 套主题 · 前往在线主题广场搜索、筛选与实时预览 →</strong></a></p>`
-        : `<p align="center"><a href="${safeSite}"><strong>Explore ${remaining} more themes on the interactive Theme Showcase →</strong></a></p>`,
+        ? `<p align="center"><a href="${safeSite}"><strong>前往 GitHub Pages 浏览其余 ${remaining} 套主题 →</strong></a> · <a href="${safeCloud}"><strong>Cloud Run 在线站 →</strong></a></p>`
+        : `<p align="center"><a href="${safeSite}"><strong>Explore ${remaining} more themes on GitHub Pages →</strong></a> · <a href="${safeCloud}"><strong>Open on Cloud Run →</strong></a></p>`,
     );
   }
   return lines.join('\n');
@@ -307,16 +309,16 @@ function replaceBetweenMarkers(content, markerName, replacement) {
   return `${content.slice(0, startIdx + startTag.length)}\n${replacement}\n${content.slice(endIdx)}`;
 }
 
-export function updateReadmeSections(readmePath, { themes, contributors, submitUrl, siteUrl = DEFAULT_SITE_URL }) {
+export function updateReadmeSections(readmePath, { themes, contributors, submitUrl, siteUrl = DEFAULT_SITE_URL, cloudRunUrl = DEFAULT_CLOUD_RUN_URL }) {
   if (!fs.existsSync(readmePath)) return false;
   const original = fs.readFileSync(readmePath, 'utf8');
   let next = original;
   next = replaceBetweenMarkers(next, 'CREATORS_ZH', renderCreatorWall(contributors, 'zh', submitUrl, siteUrl));
   next = replaceBetweenMarkers(next, 'HOT_ZH', renderHotRanking(themes, 'zh'));
-  next = replaceBetweenMarkers(next, 'GALLERY_ZH', renderThemeGallery(themes, 'zh', siteUrl));
+  next = replaceBetweenMarkers(next, 'GALLERY_ZH', renderThemeGallery(themes, 'zh', siteUrl, cloudRunUrl));
   next = replaceBetweenMarkers(next, 'CREATORS_EN', renderCreatorWall(contributors, 'en', submitUrl, siteUrl));
   next = replaceBetweenMarkers(next, 'HOT_EN', renderHotRanking(themes, 'en'));
-  next = replaceBetweenMarkers(next, 'GALLERY_EN', renderThemeGallery(themes, 'en', siteUrl));
+  next = replaceBetweenMarkers(next, 'GALLERY_EN', renderThemeGallery(themes, 'en', siteUrl, cloudRunUrl));
   if (next === original) return false;
   fs.writeFileSync(readmePath, next, 'utf8');
   return true;

@@ -15,7 +15,7 @@ Open-source community theme registry for Antigravity App. One declarative `.agth
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · **English** · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Русский](README.ru.md)
 
-[**Play Dev Evolution Live**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [Install in 30s](#install) · [Theme gallery](#theme-gallery) · [Contribute](#contribute)
+[**Play Dev Evolution Live**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [**Cloud Run Gallery**](https://agy-theme-hub.cloud.run/) · [Install in 30s](#install) · [Theme gallery](#theme-gallery) · [Contribute](#contribute)
 
 </div>
 
@@ -121,7 +121,7 @@ Read AGENTS.md in https://github.com/yuzhiqiang1993/antigravity-themes and insta
 <details>
 <summary>3. Manual install (<code>.agtheme</code>)</summary>
 
-1. Download a `.agtheme` from the [gallery](#theme-gallery) or [Theme Showcase](https://yuzhiqiang1993.github.io/antigravity-themes/) and verify its `sha256` against [registry.json](registry.json) (e.g. `shasum -a 256 dev-evolution-*.agtheme`). Stop on mismatch.
+1. Download a `.agtheme` from the [gallery](#theme-gallery), [GitHub Pages](https://yuzhiqiang1993.github.io/antigravity-themes/), or [Cloud Run](https://agy-theme-hub.cloud.run/) and verify its `sha256` against [registry.json](registry.json) (e.g. `shasum -a 256 dev-evolution-*.agtheme`). Stop on mismatch.
 2. Extract the ZIP to `~/.gemini/config/plugins/<id>/` (`<id>` is the filename without `.agtheme`, with `plugin.json` directly inside).
 3. Select it in Antigravity App under **Settings → Appearance → Preset**.
 
@@ -130,7 +130,7 @@ Read AGENTS.md in https://github.com/yuzhiqiang1993/antigravity-themes and insta
 ## Theme gallery
 
 <!-- AUTO:GALLERY_EN:START -->
-Featuring 6 of **21** dual-mode themes · **[Browse, filter & live-preview all 21 themes →](https://yuzhiqiang1993.github.io/antigravity-themes/)**
+Featuring 6 of **21** dual-mode themes · **[Browse all 21 on GitHub Pages →](https://yuzhiqiang1993.github.io/antigravity-themes/)** · **[Cloud Run →](https://agy-theme-hub.cloud.run/)**
 
 <table>
   <tr>
@@ -147,7 +147,7 @@ Featuring 6 of **21** dual-mode themes · **[Browse, filter & live-preview all 2
   </tr>
 </table>
 
-<p align="center"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/"><strong>Explore 15 more themes on the interactive Theme Showcase →</strong></a></p>
+<p align="center"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/"><strong>Explore 15 more themes on GitHub Pages →</strong></a> · <a href="https://agy-theme-hub.cloud.run/"><strong>Open on Cloud Run →</strong></a></p>
 <!-- AUTO:GALLERY_EN:END -->
 
 <a name="share-a-theme"></a>

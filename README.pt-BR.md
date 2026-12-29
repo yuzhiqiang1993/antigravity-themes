@@ -15,7 +15,7 @@ Catálogo de temas da comunidade para Antigravity App, com código aberto. Um pa
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [English](README.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Español](README.es.md) · **Português (Brasil)** · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Русский](README.ru.md)
 
-[**Experimente Dev Evolution ao vivo**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [Instale em 30 segundos](#install) · [Galeria de temas](#theme-gallery) · [Contribua](#contribute)
+[**Experimente Dev Evolution ao vivo**](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · [**Cloud Run**](https://agy-theme-hub.cloud.run/) · [Instale em 30 segundos](#install) · [Galeria de temas](#theme-gallery) · [Contribua](#contribute)
 
 </div>
 
