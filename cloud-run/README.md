@@ -19,17 +19,17 @@ Isolated Express + Firebase backend that serves the Antigravity Themes gallery b
 | **Custom Domain** | `https://agy-theme-hub.cloud.run` |
 | **Default Cloud Run URL** | `https://antigravity-themes-stdfh2woda-wl.a.run.app` |
 | **Firestore Database** | `antigravity-themes-db` (`firestore.rules`, audited `5/5`) |
-| **Firebase Auth** | Google Sign-In enabled; authorized for `agy-theme-hub.cloud.run`, `.run.app`, and `localhost` |
+| **Firebase Auth** | Google & GitHub Sign-In enabled (single-account-per-email linking); authorized for `agy-theme-hub.cloud.run`, `yuzhiqiang1993.github.io`, `.run.app`, and `localhost` |
 
 ## Architecture & Endpoints
 
 - `GET /`, `GET /index.html` — Fetches the latest `index.html` from `https://yuzhiqiang1993.github.io/antigravity-themes/` using the bounded 5-minute TTL in-memory cache (with local fallback + stale-on-error cache resilience), injects `<script type="module" src="/cloud-bridge.js"></script>`, rewrites `<title>`, OG, and Twitter meta tags (falling back to `/og-cover.png` when a theme cover is `.svg`), and returns `x-html-source: upstream|fallback|stale`.
-- `GET /cloud-bridge.js` — Client ES module bridging `window.__AGY_GALLERY_BRIDGE__` with Firebase Auth (Google Sign-In), live Firestore listeners, `/api/upvotes/toggle`, and `/api/bookmarks/toggle`.
+- `GET /cloud-bridge.js` — Cross-origin ES module bridging `window.__AGY_GALLERY_BRIDGE__` on both `agy-theme-hub.cloud.run` and `yuzhiqiang1993.github.io` with Firebase Auth (Google + GitHub Sign-In), live Firestore listeners (`themeUpvotes`, `themeBookmarks`, `userUpvotes`, `userBookmarks`), `/api/upvotes/toggle`, and `/api/bookmarks/toggle`.
 - `GET /og-cover.png`, `/registry.json`, `/theme-locales.mjs`, `/themes/*`, `/dist/*`, `/i18n/*` — Proxies from `https://yuzhiqiang1993.github.io/antigravity-themes/` with a bounded 5-minute TTL in-memory cache (`256` entries / `64 MiB` max), local repository fallback, and stale-on-error fallback. `/dist/*.agtheme` responses include binary `application/octet-stream`, `Content-Disposition`, and `Access-Control-Allow-Origin: *` headers.
-- `GET /api/firebase-config` — Public Firebase Web App client config (no private keys or service account secrets).
-- `GET /api/upvotes` — Returns short-cached (20s TTL) aggregate `themeUpvotes` counts (plus `userUpvotes` and `userBookmarks` when a valid Firebase ID token is supplied).
+- `GET /api/firebase-config` — Public Firebase Web App client config (no private keys or service account secrets), CORS-enabled for `https://yuzhiqiang1993.github.io`.
+- `GET /api/upvotes` — Returns short-cached (20s TTL) aggregate `counts` (`themeUpvotes`) and `bookmarkCounts` (`themeBookmarks`), plus `userUpvotes` and `userBookmarks` when a valid Firebase ID token is supplied.
 - `POST /api/upvotes/toggle` — Verifies the Firebase ID token via Firebase Admin SDK (ADC), validates `themeUid` against `registry.json`, enforces per-user write rate limiting, toggles the caller's upvote atomically via a Firestore transaction, and updates the in-memory counts cache.
-- `POST /api/bookmarks/toggle` — Verifies the Firebase ID token, validates `themeUid` against `registry.json`, enforces per-user write rate limiting, and syncs the caller's bookmark atomically to `userBookmarks` in `antigravity-themes-db`.
+- `POST /api/bookmarks/toggle` — Verifies the Firebase ID token, validates `themeUid` against `registry.json`, enforces per-user write rate limiting, and syncs both `userBookmarks` and aggregate `themeBookmarks` atomically in `antigravity-themes-db`.
 - `GET /health`, `GET /api/health` — Uncached JSON health status including cache metrics.
 
 ## Local Development

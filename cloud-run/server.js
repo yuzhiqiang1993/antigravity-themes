@@ -17,6 +17,23 @@ const SERVICE_NAME = process.env.K_SERVICE || 'antigravity-themes';
 const PROJECT_ID = process.env.GOOGLE_CLOUD_PROJECT || process.env.GCP_PROJECT || 'persuasive-engine-0m2sj';
 const FIRESTORE_DATABASE_ID = process.env.FIRESTORE_DATABASE_ID || 'antigravity-themes-db';
 const UPSTREAM_BASE = (process.env.UPSTREAM_BASE || 'https://yuzhiqiang1993.github.io/antigravity-themes').replace(/\/+$/, '');
+const ALLOWED_API_ORIGINS = new Set(
+  (
+    process.env.ALLOWED_API_ORIGINS ||
+    [
+      'https://yuzhiqiang1993.github.io',
+      'https://agy-theme-hub.cloud.run',
+      'https://antigravity-themes-stdfh2woda-wl.a.run.app',
+      'https://antigravity-themes-165118765618.us-west2.run.app',
+      'http://localhost:8080',
+      'http://127.0.0.1:8080',
+      'http://localhost:4173',
+    ].join(',')
+  )
+    .split(',')
+    .map((s) => s.trim().replace(/\/+$/, ''))
+    .filter(Boolean),
+);
 
 const CACHE_TTL_MS = Math.max(10_000, Number(process.env.CACHE_TTL_MS || 5 * 60 * 1000));
 const UPVOTE_COUNTS_TTL_MS = Math.max(5_000, Number(process.env.UPVOTE_COUNTS_TTL_MS || 20 * 1000));
@@ -426,8 +443,9 @@ function toThemeDocId(themeUid) {
   return themeUid.replace(/\//g, '__');
 }
 
-// Short-lived in-memory cache for aggregate upvote counts (eliminates full-collection Firestore reads on anonymous page loads)
+// Short-lived in-memory caches for aggregate upvote & bookmark counts (eliminates full-collection Firestore reads on anonymous page loads)
 let upvoteCountsCache = { data: null, expiresAt: 0 };
+let bookmarkCountsCache = { data: null, expiresAt: 0 };
 
 async function getAggregateUpvoteCounts() {
   const now = Date.now();
@@ -454,6 +472,34 @@ function patchUpvoteCountsCache(themeUid, nextCount) {
     upvoteCountsCache.data[themeUid] = nextCount;
   } else {
     delete upvoteCountsCache.data[themeUid];
+  }
+}
+
+async function getAggregateBookmarkCounts() {
+  const now = Date.now();
+  if (bookmarkCountsCache.data && now < bookmarkCountsCache.expiresAt) {
+    return { ...bookmarkCountsCache.data };
+  }
+  const countsSnap = await db.collection('themeBookmarks').get();
+  const counts = {};
+  countsSnap.forEach((doc) => {
+    const data = doc.data();
+    const uid = typeof data?.themeUid === 'string' ? data.themeUid : '';
+    const count = Math.max(0, Math.floor(Number(data?.count || 0)));
+    if (uid && count > 0) {
+      counts[uid] = count;
+    }
+  });
+  bookmarkCountsCache = { data: counts, expiresAt: now + UPVOTE_COUNTS_TTL_MS };
+  return { ...counts };
+}
+
+function patchBookmarkCountsCache(themeUid, nextCount) {
+  if (!bookmarkCountsCache.data) return;
+  if (nextCount > 0) {
+    bookmarkCountsCache.data[themeUid] = nextCount;
+  } else {
+    delete bookmarkCountsCache.data[themeUid];
   }
 }
 
@@ -508,6 +554,29 @@ app.disable('x-powered-by');
 app.set('trust proxy', true);
 app.use(express.json({ limit: '16kb' }));
 
+// Explicit CORS allowlist for cross-origin gallery integration (e.g., https://yuzhiqiang1993.github.io)
+app.use((req, res, next) => {
+  const rawOrigin = String(req.headers.origin || '').trim().replace(/\/+$/, '');
+  const isApi = req.path.startsWith('/api/');
+  const isBridge = req.path === '/cloud-bridge.js';
+  if (isApi || isBridge) {
+    res.setHeader('Vary', 'Origin');
+    if (rawOrigin && ALLOWED_API_ORIGINS.has(rawOrigin)) {
+      res.setHeader('Access-Control-Allow-Origin', rawOrigin);
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+      res.setHeader('Access-Control-Max-Age', '3600');
+    } else if (isBridge && (req.method === 'GET' || req.method === 'OPTIONS')) {
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+    }
+    if (req.method === 'OPTIONS') {
+      return res.status(204).end();
+    }
+  }
+  return next();
+});
+
 // Health endpoints
 function handleHealth(_req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -547,7 +616,10 @@ app.get('/cloud-bridge.js', async (_req, res) => {
 app.get('/api/upvotes', async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   try {
-    const counts = await getAggregateUpvoteCounts();
+    const [counts, bookmarkCounts] = await Promise.all([
+      getAggregateUpvoteCounts(),
+      getAggregateBookmarkCounts(),
+    ]);
 
     let authenticated = false;
     const userUpvotes = [];
@@ -579,7 +651,7 @@ app.get('/api/upvotes', async (req, res) => {
       }
     }
 
-    return res.status(200).json({ counts, userUpvotes, userBookmarks, authenticated });
+    return res.status(200).json({ counts, bookmarkCounts, userUpvotes, userBookmarks, authenticated });
   } catch (err) {
     console.error('GET /api/upvotes failed:', err);
     return res.status(500).json({ error: 'Failed to load upvotes' });
@@ -693,32 +765,56 @@ app.post('/api/bookmarks/toggle', async (req, res) => {
 
   const desiredSaved = typeof req.body?.saved === 'boolean' ? req.body.saved : null;
   const userId = decoded.uid;
-  const bookmarkDocId = `${userId}__${toThemeDocId(themeUid)}`;
+  const themeDocId = toThemeDocId(themeUid);
+  const bookmarkDocId = `${userId}__${themeDocId}`;
   const bookmarkRef = db.collection('userBookmarks').doc(bookmarkDocId);
+  const themeBookmarkCountRef = db.collection('themeBookmarks').doc(themeDocId);
 
   try {
     const result = await db.runTransaction(async (tx) => {
-      const snap = await tx.get(bookmarkRef);
+      const [snap, countSnap] = await Promise.all([tx.get(bookmarkRef), tx.get(themeBookmarkCountRef)]);
+      const currentCount = countSnap.exists
+        ? Math.max(0, Math.floor(Number(countSnap.data()?.count || 0)))
+        : 0;
       const nextSaved = desiredSaved === null ? !snap.exists : desiredSaved;
+
       if (nextSaved) {
         if (!snap.exists) {
+          const nextCount = currentCount + 1;
           tx.set(bookmarkRef, {
             userId,
             themeUid,
             createdAt: FieldValue.serverTimestamp(),
           });
+          tx.set(themeBookmarkCountRef, {
+            themeUid,
+            count: nextCount,
+            updatedAt: FieldValue.serverTimestamp(),
+          });
+          return { saved: true, count: nextCount };
         }
-        return { saved: true };
+        return { saved: true, count: currentCount };
       }
+
       if (snap.exists) {
+        const nextCount = Math.max(0, currentCount - 1);
         tx.delete(bookmarkRef);
+        tx.set(themeBookmarkCountRef, {
+          themeUid,
+          count: nextCount,
+          updatedAt: FieldValue.serverTimestamp(),
+        });
+        return { saved: false, count: nextCount };
       }
-      return { saved: false };
+      return { saved: false, count: currentCount };
     });
+
+    patchBookmarkCountsCache(themeUid, result.count);
 
     return res.status(200).json({
       themeUid,
       saved: result.saved,
+      count: result.count,
     });
   } catch (err) {
     console.error('POST /api/bookmarks/toggle failed:', err);

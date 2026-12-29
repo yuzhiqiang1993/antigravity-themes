@@ -1,6 +1,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
 import {
   getAuth,
+  GithubAuthProvider,
   GoogleAuthProvider,
   onAuthStateChanged,
   signInWithPopup,
@@ -14,6 +15,9 @@ import {
   where,
 } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
 
+// Works seamlessly both on agy-theme-hub.cloud.run (same origin) and on yuzhiqiang1993.github.io (cross-origin module load)
+const API_ORIGIN = new URL(import.meta.url).origin;
+
 const OperationType = {
   CREATE: 'create',
   UPDATE: 'update',
@@ -26,9 +30,11 @@ const OperationType = {
 let auth = null;
 let db = null;
 let unsubCounts = null;
+let unsubBookmarkCounts = null;
 let unsubUserVotes = null;
 let unsubUserBookmarks = null;
 let latestCounts = {};
+let latestBookmarkCounts = {};
 let latestUserUpvotes = [];
 let latestUserBookmarks = [];
 let latestMappedUser = null;
@@ -92,7 +98,7 @@ function showOpenInBrowserBanner(reasonText) {
 
   const msg = document.createElement('div');
   msg.textContent =
-    reasonText || 'Sign-in popups can be blocked in embedded previews. Open the gallery in a full browser tab to sign in with Google.';
+    reasonText || 'Sign-in popups can be blocked in embedded previews. Open the gallery in a full browser tab to sign in.';
 
   const actions = document.createElement('div');
   actions.style.cssText = 'display:flex;align-items:center;gap:10px;';
@@ -131,10 +137,12 @@ function dismissOpenInBrowserBanner() {
 
 function mapFirebaseUser(fbUser) {
   if (!fbUser) return null;
+  const providerId = fbUser.providerData?.[0]?.providerId || '';
   return {
     uid: fbUser.uid,
     displayName: fbUser.displayName || fbUser.email || 'Signed in',
     photoURL: fbUser.photoURL || '',
+    providerId,
   };
 }
 
@@ -150,14 +158,20 @@ async function waitForBridge(timeoutMs = 5000) {
 async function fetchUpvotesFromApi(idToken = '') {
   const headers = {};
   if (idToken) headers.Authorization = `Bearer ${idToken}`;
-  const res = await fetch('/api/upvotes', { headers, cache: 'no-store' });
+  const res = await fetch(`${API_ORIGIN}/api/upvotes`, { headers, cache: 'no-store' });
   if (!res.ok) {
     throw new Error(`Failed to fetch upvotes (${res.status})`);
   }
   return res.json();
 }
 
-async function signInWithGoogle() {
+async function signInWithProvider(providerName = 'google') {
+  if (!auth) {
+    const e = new Error('Authentication is still initializing. Please try again.');
+    e.code = 'AUTH_INITIALIZING';
+    throw e;
+  }
+
   const standaloneUrl = new URL(window.location.href);
   if (standaloneUrl.hostname === '127.0.0.1') {
     standaloneUrl.hostname = 'localhost';
@@ -169,27 +183,39 @@ async function signInWithGoogle() {
     showOpenInBrowserBanner();
   }
 
-  const provider = new GoogleAuthProvider();
+  const provider =
+    providerName === 'github' ? new GithubAuthProvider() : new GoogleAuthProvider();
+  if (providerName === 'github') {
+    provider.addScope('read:user');
+  }
+
   try {
     const credential = await signInWithPopup(auth, provider);
     dismissOpenInBrowserBanner();
-    return credential.user;
+    return mapFirebaseUser(credential.user);
   } catch (err) {
     const code = String(err?.code || '');
-    if (
-      code === 'auth/popup-blocked' ||
-      code === 'auth/popup-closed-by-user' ||
-      code === 'auth/cancelled-popup-request' ||
-      code === 'auth/unauthorized-domain'
-    ) {
-      if (window.self !== window.top || code === 'auth/popup-blocked' || code === 'auth/unauthorized-domain') {
-        showOpenInBrowserBanner(
-          code === 'auth/unauthorized-domain'
-            ? 'This domain is still propagating for Google Sign-In. Please reload in a moment or open in a browser tab.'
-            : undefined,
-        );
-      }
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
       return null;
+    }
+    if (code === 'auth/popup-blocked' || code === 'auth/unauthorized-domain') {
+      showOpenInBrowserBanner(
+        code === 'auth/unauthorized-domain'
+          ? 'This domain is still propagating for sign-in. Please reload in a moment or open in a browser tab.'
+          : undefined,
+      );
+      const e = new Error(
+        code === 'auth/unauthorized-domain'
+          ? 'Domain is not authorized yet.'
+          : 'Sign-in popup was blocked by the browser.',
+      );
+      e.code = code === 'auth/unauthorized-domain' ? 'UNAUTHORIZED_DOMAIN' : 'POPUP_BLOCKED';
+      throw e;
+    }
+    if (code === 'auth/account-exists-with-different-credential') {
+      const e = new Error('An account already exists with the same email using a different sign-in method.');
+      e.code = 'ACCOUNT_EXISTS_DIFFERENT_PROVIDER';
+      throw e;
     }
     throw err;
   }
@@ -199,6 +225,10 @@ function cleanupRealtimeListeners() {
   if (unsubCounts) {
     unsubCounts();
     unsubCounts = null;
+  }
+  if (unsubBookmarkCounts) {
+    unsubBookmarkCounts();
+    unsubBookmarkCounts = null;
   }
   if (unsubUserVotes) {
     unsubUserVotes();
@@ -212,30 +242,39 @@ function cleanupRealtimeListeners() {
 
 function createBackendAdapter() {
   return {
+    apiOrigin: API_ORIGIN,
+    providers: ['google', 'github'],
     counts: latestCounts,
+    bookmarkCounts: latestBookmarkCounts,
     userUpvotes: latestUserUpvotes,
     userBookmarks: latestUserBookmarks,
     user: latestMappedUser,
+    async signIn(providerName = 'google') {
+      return signInWithProvider(providerName);
+    },
+    async signOut() {
+      if (!auth || !auth.currentUser) return;
+      await signOut(auth);
+    },
     async toggleAuth() {
       if (!auth) return;
       if (auth.currentUser) {
         await signOut(auth);
       } else {
-        await signInWithGoogle();
+        await signInWithProvider('google');
       }
     },
     async toggleUpvote(themeUid) {
       if (!auth) {
         throw new Error('Authentication is still initializing. Please try again.');
       }
-      let currentUser = auth.currentUser;
+      const currentUser = auth.currentUser;
       if (!currentUser) {
-        currentUser = await signInWithGoogle();
-        if (!currentUser) return null;
+        return { requiresAuth: true };
       }
 
       const idToken = await currentUser.getIdToken();
-      const res = await fetch('/api/upvotes/toggle', {
+      const res = await fetch(`${API_ORIGIN}/api/upvotes/toggle`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -262,12 +301,17 @@ function createBackendAdapter() {
       return { count: payload.count, upvoted: Boolean(payload.upvoted) };
     },
     async toggleBookmark(themeUid, desiredSaved = null) {
-      const currentUser = auth?.currentUser;
-      if (!currentUser) return null;
+      if (!auth) {
+        throw new Error('Authentication is still initializing. Please try again.');
+      }
+      const currentUser = auth.currentUser;
+      if (!currentUser) {
+        return { requiresAuth: true };
+      }
 
       const idToken = await currentUser.getIdToken();
       const body = desiredSaved === null ? { themeUid } : { themeUid, saved: Boolean(desiredSaved) };
-      const res = await fetch('/api/bookmarks/toggle', {
+      const res = await fetch(`${API_ORIGIN}/api/bookmarks/toggle`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -281,6 +325,9 @@ function createBackendAdapter() {
         throw new Error(payload?.error || `Bookmark sync failed (${res.status})`);
       }
 
+      if (typeof payload.count === 'number') {
+        latestBookmarkCounts = { ...latestBookmarkCounts, [themeUid]: payload.count };
+      }
       if (payload.saved) {
         if (!latestUserBookmarks.includes(themeUid)) {
           latestUserBookmarks = [...latestUserBookmarks, themeUid];
@@ -288,7 +335,7 @@ function createBackendAdapter() {
       } else {
         latestUserBookmarks = latestUserBookmarks.filter((uid) => uid !== themeUid);
       }
-      return { saved: Boolean(payload.saved) };
+      return { saved: Boolean(payload.saved), count: payload.count };
     },
   };
 }
@@ -302,12 +349,15 @@ async function bootstrap() {
   if (!bridge) return;
 
   const [configRes, initialUpvotes] = await Promise.all([
-    fetch('/api/firebase-config').then((r) => (r.ok ? r.json() : null)),
-    fetchUpvotesFromApi().catch(() => ({ counts: {}, userUpvotes: [] })),
+    fetch(`${API_ORIGIN}/api/firebase-config`).then((r) => (r.ok ? r.json() : null)),
+    fetchUpvotesFromApi().catch(() => ({ counts: {}, bookmarkCounts: {}, userUpvotes: [], userBookmarks: [] })),
   ]);
 
   if (initialUpvotes && typeof initialUpvotes.counts === 'object') {
     latestCounts = initialUpvotes.counts;
+  }
+  if (initialUpvotes && typeof initialUpvotes.bookmarkCounts === 'object') {
+    latestBookmarkCounts = initialUpvotes.bookmarkCounts;
   }
 
   if (!configRes?.apiKey || !configRes?.projectId) {
@@ -338,6 +388,7 @@ async function bootstrap() {
       const idToken = await fbUser.getIdToken();
       const data = await fetchUpvotesFromApi(idToken);
       if (data && typeof data.counts === 'object') latestCounts = data.counts;
+      if (data && typeof data.bookmarkCounts === 'object') latestBookmarkCounts = data.bookmarkCounts;
       if (Array.isArray(data?.userUpvotes)) latestUserUpvotes = data.userUpvotes;
       if (Array.isArray(data?.userBookmarks)) latestUserBookmarks = data.userBookmarks;
     } catch (err) {
@@ -361,6 +412,22 @@ async function bootstrap() {
         syncBridge(bridge);
       },
       (err) => handleFirestoreError(err, OperationType.LIST, 'themeUpvotes'),
+    );
+
+    unsubBookmarkCounts = onSnapshot(
+      collection(db, 'themeBookmarks'),
+      (snap) => {
+        const nextCounts = {};
+        snap.forEach((doc) => {
+          const d = doc.data();
+          const uid = typeof d?.themeUid === 'string' ? d.themeUid : '';
+          const count = Math.max(0, Math.floor(Number(d?.count || 0)));
+          if (uid && count > 0) nextCounts[uid] = count;
+        });
+        latestBookmarkCounts = nextCounts;
+        syncBridge(bridge);
+      },
+      (err) => handleFirestoreError(err, OperationType.LIST, 'themeBookmarks'),
     );
 
     unsubUserVotes = onSnapshot(

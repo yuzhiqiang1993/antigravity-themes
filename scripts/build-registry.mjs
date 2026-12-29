@@ -1030,8 +1030,17 @@ async function fetchStudioThemeStats() {
       for (const [uid, row] of Object.entries(payload.reactions)) {
         const likes = Math.max(0, Math.round(Number(row?.likes || 0)));
         const favorites = Math.max(0, Math.round(Number(row?.favorites || 0)));
-        if (likes > 0 || favorites > 0) {
-          result.reactions.set(String(uid).trim().toLowerCase(), { likes, favorites });
+        const hasStudioLikes = row && Object.prototype.hasOwnProperty.call(row, 'studio_likes') && Number.isFinite(Number(row.studio_likes));
+        const hasStudioFavorites = row && Object.prototype.hasOwnProperty.call(row, 'studio_favorites') && Number.isFinite(Number(row.studio_favorites));
+        const studioLikes = hasStudioLikes ? Math.max(0, Math.round(Number(row.studio_likes))) : likes;
+        const studioFavorites = hasStudioFavorites ? Math.max(0, Math.round(Number(row.studio_favorites))) : favorites;
+        if (likes > 0 || favorites > 0 || studioLikes > 0 || studioFavorites > 0) {
+          result.reactions.set(String(uid).trim().toLowerCase(), {
+            likes,
+            favorites,
+            studioLikes,
+            studioFavorites,
+          });
         }
       }
     }
@@ -1059,6 +1068,14 @@ function readExistingRegistryMeta() {
         recentDownloads: Math.max(0, Math.round(Number(row?.recent_downloads || 0))),
         likes: Math.max(0, Math.round(Number(row?.likes || 0))),
         favorites: Math.max(0, Math.round(Number(row?.favorites || 0))),
+        studioLikes:
+          row && Object.prototype.hasOwnProperty.call(row, 'studio_likes') && Number.isFinite(Number(row.studio_likes))
+            ? Math.max(0, Math.round(Number(row.studio_likes)))
+            : Math.max(0, Math.round(Number(row?.likes || 0))),
+        studioFavorites:
+          row && Object.prototype.hasOwnProperty.call(row, 'studio_favorites') && Number.isFinite(Number(row.studio_favorites))
+            ? Math.max(0, Math.round(Number(row.studio_favorites)))
+            : Math.max(0, Math.round(Number(row?.favorites || 0))),
       });
     }
   } catch {
@@ -1427,8 +1444,13 @@ function parseThemeCandidate(candidate, studioStats, existingMeta, fallbackNowIs
     ? (studioStats.recentInstalls.get(uidLower) || 0)
     : (prevMeta?.recentDownloads || 0);
   const react = studioStats.ok
-    ? (studioStats.reactions.get(uidLower) || { likes: 0, favorites: 0 })
-    : { likes: prevMeta?.likes || 0, favorites: prevMeta?.favorites || 0 };
+    ? (studioStats.reactions.get(uidLower) || { likes: 0, favorites: 0, studioLikes: 0, studioFavorites: 0 })
+    : {
+        likes: prevMeta?.likes || 0,
+        favorites: prevMeta?.favorites || 0,
+        studioLikes: prevMeta?.studioLikes ?? (prevMeta?.likes || 0),
+        studioFavorites: prevMeta?.studioFavorites ?? (prevMeta?.favorites || 0),
+      };
   const { publishedAt, updatedAt } = resolveThemeTimestamps(
     sourcePath,
     prevMeta,
@@ -1463,6 +1485,8 @@ function parseThemeCandidate(candidate, studioStats, existingMeta, fallbackNowIs
       recentDownloads,
       likes: react.likes,
       favorites: react.favorites,
+      studioLikes: react.studioLikes,
+      studioFavorites: react.studioFavorites,
       publishedAt,
       updatedAt,
     },
@@ -1557,6 +1581,8 @@ function finalizeThemePack(parsed) {
     recentDownloads,
     likes,
     favorites,
+    studioLikes,
+    studioFavorites,
     publishedAt,
     updatedAt,
   } = parsed;
@@ -1638,8 +1664,8 @@ function finalizeThemePack(parsed) {
     size_bytes: zipBuf.length,
     downloads,
     ...(recentDownloads > 0 ? { recent_downloads: recentDownloads } : {}),
-    ...(likes > 0 ? { likes } : {}),
-    ...(favorites > 0 ? { favorites } : {}),
+    ...(likes > 0 ? { likes, studio_likes: studioLikes } : {}),
+    ...(favorites > 0 ? { favorites, studio_favorites: studioFavorites } : {}),
     published_at: publishedAt,
     updated_at: updatedAt,
     variants,
