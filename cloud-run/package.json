@@ -1,0 +1,17 @@
+{
+  "name": "antigravity-themes-cloud-run",
+  "version": "1.0.0",
+  "description": "Cloud Run gallery server and Firebase upvote backend for Antigravity Themes",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "firebase-admin": "^13.2.0"
+  }
+}

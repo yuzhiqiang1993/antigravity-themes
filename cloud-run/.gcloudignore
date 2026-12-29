@@ -1,0 +1,19 @@
+# Keep runtime artifacts (node_modules/, server.js, cloud-bridge.js, package.json) unignored for --no-build --run-upload.
+.git/
+.gitignore
+.env*
+.venv/
+venv/
+__pycache__/
+*.pyc
+.next/cache/
+node_modules/.cache/
+.cache/
+.turbo/
+coverage/
+*.map
+*.d.ts
+*.tsbuildinfo
+Dockerfile
+firestore.rules
+README.md
