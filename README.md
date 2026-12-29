@@ -142,7 +142,7 @@ Featuring 6 of **21** dual-mode themes · **[Browse all 21 on GitHub Pages →](
     <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/forest-calico"><img src="themes/msynannan/forest-calico/assets/home-light.svg" width="420" alt="Forest Calico"/></a><br/><strong><a href="themes/msynannan/forest-calico">Forest Calico</a></strong> · Light & Dark · Sprite<br/>Morning sun and moonlight drift across a mossy bridge with a 3-stage pixel calico—evolving from a sprout-topped kitten to a chubby belly-rolling cat and a cloaked lantern elder who leads kitten subagents and resets after compacting.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/forest-calico">Live preview</a> · <a href="dist/forest-calico-c9be0801.agtheme">Download v1.1.2</a> · <a href="https://github.com/msynannan">@msynannan</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#lyh4123/dragon-palace-azure"><img src="themes/lyh4123/dragon-palace-azure/assets/home-light.jpg" width="420" alt="Dragon Palace Azure"/></a><br/><strong><a href="themes/lyh4123/dragon-palace-azure">Dragon Palace Azure</a></strong> · Light & Dark · Sprite<br/>Sunlit jade eaves and moonlit abyss frame a serene undersea dragon palace while a chubby chibi azure dragon evolves through three stages—from hatchling to royal dragon lord—as your conversation grows.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#lyh4123/dragon-palace-azure">Live preview</a> · <a href="dist/dragon-palace-azure-629003d8.agtheme">Download v1.1.0</a> · <a href="https://github.com/lyh4123">@lyh4123</a></td>
+    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/celestial-moon-gate"><img src="themes/msynannan/celestial-moon-gate/assets/home-light.svg" width="420" alt="Celestial Moon Gate"/></a><br/><strong><a href="themes/msynannan/celestial-moon-gate">Celestial Moon Gate</a></strong> · Light & Dark · Sprite<br/>Sunlit Southern Heavenly Gate by day and starry Guanghan Moon Palace with drifting golden osmanthus by night, featuring dual 3-stage evolving celestial sprites (Heavenly Soldier → King Zengzhang → Pagoda King Li Jing; Moon Bunny → Jade Rabbit → Goddess Chang'e).<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/celestial-moon-gate">Live preview</a> · <a href="dist/celestial-moon-gate-74595d18.agtheme">Download v1.0.0</a> · <a href="https://github.com/msynannan">@msynannan</a></td>
     <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/antigravity-studio"><img src="themes/yuzhiqiang1993/antigravity-studio/assets/home-light.svg" width="420" alt="Octo’s on Break"/></a><br/><strong><a href="themes/yuzhiqiang1993/antigravity-studio">Octo’s on Break</a></strong> · Light & Dark · Sprite<br/>I went to check on the build and ended up watching Octo swim three laps.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/antigravity-studio">Live preview</a> · <a href="dist/antigravity-studio-4a215d63.agtheme">Download v1.2.6</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
 </table>
@@ -175,11 +175,11 @@ Issue submissions skip automated CI checks and preview cards. Only if you cannot
 <!-- AUTO:HOT_EN:START -->
 | # | Theme | Installs | Likes |
 | :---: | :--- | ---: | ---: |
-| 1 | [Forest Calico](dist/forest-calico-c9be0801.agtheme) | 19 | 8 |
-| 2 | [Octo’s on Break](dist/antigravity-studio-4a215d63.agtheme) | 20 | 7 |
-| 3 | [Dev Evolution](dist/dev-evolution-972f8faf.agtheme) | 11 | 2 |
-| 4 | [Dragon Palace Azure](dist/dragon-palace-azure-629003d8.agtheme) | 4 | 3 |
-| 5 | [Celestial Moon Gate](dist/celestial-moon-gate-74595d18.agtheme) | 5 | 1 |
+| 1 | [Forest Calico](dist/forest-calico-c9be0801.agtheme) | 20 | 8 |
+| 2 | [Octo’s on Break](dist/antigravity-studio-4a215d63.agtheme) | 21 | 8 |
+| 3 | [Dev Evolution](dist/dev-evolution-972f8faf.agtheme) | 12 | 3 |
+| 4 | [Celestial Moon Gate](dist/celestial-moon-gate-74595d18.agtheme) | 5 | 2 |
+| 5 | [Dragon Palace Azure](dist/dragon-palace-azure-629003d8.agtheme) | 4 | 3 |
 <!-- AUTO:HOT_EN:END -->
 
 ## Creators
@@ -187,19 +187,19 @@ Issue submissions skip automated CI checks and preview cards. Only if you cannot
 <!-- AUTO:CREATORS_EN:START -->
 <table>
   <tr>
-    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 539 pts</sub></td>
-    <td align="center" width="150"><a href="https://github.com/dellanio"><img src="https://avatars.githubusercontent.com/dellanio?s=128" width="58" height="58" alt="@dellanio"/><br/><sub><b>@dellanio</b></sub></a><br/><sub>🥈 #2 · 382 pts</sub></td>
+    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 543 pts</sub></td>
+    <td align="center" width="150"><a href="https://github.com/dellanio"><img src="https://avatars.githubusercontent.com/dellanio?s=128" width="58" height="58" alt="@dellanio"/><br/><sub><b>@dellanio</b></sub></a><br/><sub>🥈 #2 · 386 pts</sub></td>
     <td align="center" width="150"><a href="https://github.com/lyh4123"><img src="https://avatars.githubusercontent.com/lyh4123?s=128" width="58" height="58" alt="@lyh4123"/><br/><sub><b>@lyh4123</b></sub></a><br/><sub>🥉 #3 · 173 pts</sub></td>
-    <td align="center" width="150"><a href="https://github.com/kkenny0"><img src="https://avatars.githubusercontent.com/kkenny0?s=128" width="58" height="58" alt="@kkenny0"/><br/><sub><b>@kkenny0</b></sub></a><br/><sub>#4 · 128 pts</sub></td>
+    <td align="center" width="150"><a href="https://github.com/kkenny0"><img src="https://avatars.githubusercontent.com/kkenny0?s=128" width="58" height="58" alt="@kkenny0"/><br/><sub><b>@kkenny0</b></sub></a><br/><sub>#4 · 131 pts</sub></td>
   </tr>
 </table>
 
 | Rank | Creator | Themes | Installs | Likes | Score | Highlights |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| 1 | [@msynannan](https://github.com/msynannan) | 3 | 28 | 9 | 539 | `celestial-moon-gate`, `forest-calico`, `neon-night-city` |
-| 2 | [@dellanio](https://github.com/dellanio) | 3 | 7 | 0 | 382 | `jellyfish-blue`, `pink-shoal`, `spacetime` |
+| 1 | [@msynannan](https://github.com/msynannan) | 3 | 29 | 10 | 543 | `celestial-moon-gate`, `forest-calico`, `neon-night-city` |
+| 2 | [@dellanio](https://github.com/dellanio) | 3 | 8 | 1 | 386 | `jellyfish-blue`, `pink-shoal`, `spacetime` |
 | 3 | [@lyh4123](https://github.com/lyh4123) | 1 | 4 | 3 | 173 | `dragon-palace-azure` |
-| 4 | [@kkenny0](https://github.com/kkenny0) | 1 | 3 | 0 | 128 | `kami-theme` |
+| 4 | [@kkenny0](https://github.com/kkenny0) | 1 | 3 | 1 | 131 | `kami-theme` |
 
 ### Maintainers
 
