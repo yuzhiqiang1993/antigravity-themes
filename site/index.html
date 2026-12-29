@@ -2057,7 +2057,8 @@
 
     const OFFICIAL_KEYS = new Set(['yuzhiqiang1993']);
     const STUDIO_STATS_URL = 'https://studio.agycockpit.com/api/v1/themes/stats';
-    const CLOUD_BRIDGE_URL = 'https://agy-theme-hub.cloud.run/cloud-bridge.js';
+    const CLOUD_BRIDGE_ORIGIN = 'https://agy-theme-hub.cloud.run';
+    const CLOUD_BRIDGE_FILE = 'cloud-bridge.js';
 
     const LANG_STORAGE_KEY = 'agy_themes_lang_v1';
 
@@ -3901,15 +3902,15 @@
       else if (e.key === 'ArrowRight') stepTheme(1);
     });
 
-    function loadCrossOriginCloudBridgeIfNeeded() {
-      if (document.querySelector('script[src*="/cloud-bridge.js"]')) return;
+    function loadCloudBridgeIfNeeded() {
+      if (document.querySelector(`script[src$="${CLOUD_BRIDGE_FILE}"]`)) return;
       const host = location.hostname;
       const isLocal = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(host);
+      if (isLocal) return;
       const isCloudRun = /(?:^|\.)(cloud\.run|run\.app)$/i.test(host);
-      if (isLocal || isCloudRun) return;
       const script = document.createElement('script');
       script.type = 'module';
-      script.src = CLOUD_BRIDGE_URL;
+      script.src = isCloudRun ? `./${CLOUD_BRIDGE_FILE}` : `${CLOUD_BRIDGE_ORIGIN}/${CLOUD_BRIDGE_FILE}`;
       document.body.appendChild(script);
     }
 
@@ -3930,7 +3931,7 @@
       if (pre.mode) state.previewMode = pre.mode;
       if (pre.scene) state.scene = pre.scene;
       applyLocaleStatic();
-      loadCrossOriginCloudBridgeIfNeeded();
+      loadCloudBridgeIfNeeded();
       const liveStatsPromise = fetchLiveStudioStats();
       const reg = await fetchJsonc('./registry.json');
       state.themes = (reg.themes || []).map((th, idx) => ({ ...th, _index: idx }));

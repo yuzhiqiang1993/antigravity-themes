@@ -422,7 +422,7 @@ function rewriteThemeMetaTags(html, theme, origin) {
 }
 
 function injectCloudBridge(html) {
-  if (html.includes('/cloud-bridge.js')) return html;
+  if (/<script[^>]+src=["'][^"']*\/cloud-bridge\.js["']/i.test(html)) return html;
   return html.replace(/<\/body>/i, '  <script type="module" src="/cloud-bridge.js"></script>\n</body>');
 }
 
