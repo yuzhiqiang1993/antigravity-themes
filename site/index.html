@@ -1584,10 +1584,9 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <span id="footerNote">Antigravity Themes community registry</span>
+      <span id="footerNote">Unofficial community project · Not affiliated with Google · MIT</span>
       <div class="footer-links">
         <a href="https://github.com/yuzhiqiang1993/antigravity-themes" target="_blank" rel="noopener">Repository</a>
-        <a href="https://github.com/yuzhiqiang1993/antigravity-studio" target="_blank" rel="noopener">Antigravity Studio</a>
         <a href="./registry.json" target="_blank" rel="noopener">registry.json</a>
       </div>
     </div>
@@ -1669,7 +1668,7 @@
         copyPrPrompt: 'Copy PR prompt',
         readGuide: 'Contributing guide →',
         guideHref: 'https://github.com/yuzhiqiang1993/antigravity-themes/blob/main/CONTRIBUTING.en.md',
-        footerNote: 'Antigravity Themes · MIT',
+        footerNote: 'Unofficial community project · Not affiliated with Google · MIT',
         copiedPrompt: 'Copied. Paste it straight into Antigravity.',
         copiedCli: 'Copied terminal command.',
         copiedSha: 'Copied SHA-256 check.',
@@ -1741,7 +1740,7 @@
         copyPrPrompt: '复制提 PR 指令',
         readGuide: '投稿说明 →',
         guideHref: 'https://github.com/yuzhiqiang1993/antigravity-themes/blob/main/CONTRIBUTING.md',
-        footerNote: 'Antigravity Themes · MIT',
+        footerNote: '非官方社区项目 · 与 Google 无关 · MIT',
         copiedPrompt: '已复制，直接发给 Antigravity 就能装。',
         copiedCli: '已复制终端命令。',
         copiedSha: '已复制 SHA-256 校验命令。',
@@ -2941,6 +2940,7 @@
     }
 
     async function fetchLiveStudioStats() {
+      if (/(?:^|\.)(cloud\.run|run\.app)$/i.test(location.hostname)) return null;
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 2500);
       try {
