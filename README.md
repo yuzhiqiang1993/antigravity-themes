@@ -177,9 +177,9 @@ Issue submissions skip automated CI checks and preview cards. Only if you cannot
 | :---: | :--- | ---: | ---: |
 | 1 | [Forest Calico](dist/forest-calico-c9be0801.agtheme) | 19 | 8 |
 | 2 | [Octo’s on Break](dist/antigravity-studio-4a215d63.agtheme) | 20 | 7 |
-| 3 | [Dev Evolution](dist/dev-evolution-972f8faf.agtheme) | 9 | 2 |
-| 4 | [Shiba on Duty](dist/shiba-on-duty-24370ed5.agtheme) | 4 | 2 |
-| 5 | [Dragon Palace Azure](dist/dragon-palace-azure-629003d8.agtheme) | 4 | 3 |
+| 3 | [Dev Evolution](dist/dev-evolution-972f8faf.agtheme) | 11 | 2 |
+| 4 | [Dragon Palace Azure](dist/dragon-palace-azure-629003d8.agtheme) | 4 | 3 |
+| 5 | [Celestial Moon Gate](dist/celestial-moon-gate-74595d18.agtheme) | 5 | 1 |
 <!-- AUTO:HOT_EN:END -->
 
 ## Creators
