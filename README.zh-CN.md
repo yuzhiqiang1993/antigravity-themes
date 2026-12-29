@@ -142,7 +142,7 @@ https://github.com/user-attachments/assets/94f94724-3ab0-49b6-a300-ab9844996e55
     <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/forest-calico"><img src="themes/msynannan/forest-calico/assets/home-light.svg" width="420" alt="幽林三花"/></a><br/><strong><a href="themes/msynannan/forest-calico">幽林三花</a></strong> · 日夜双模式 · 互动精灵<br/>晨光与月色掠过青苔小桥，配三阶养成像素三花猫：随上下文从顶嫩芽的小奶猫长成翻肚皮大肥猫，再到披青苔斗篷的提灯大猫带小猫巡游，压缩上下文即可回春。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/forest-calico">实时预览</a> · <a href="dist/forest-calico-c9be0801.agtheme">下载 v1.1.2</a> · <a href="https://github.com/msynannan">@msynannan</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#lyh4123/dragon-palace-azure"><img src="themes/lyh4123/dragon-palace-azure/assets/home-light.jpg" width="420" alt="龙宫小青龙"/></a><br/><strong><a href="themes/lyh4123/dragon-palace-azure">龙宫小青龙</a></strong> · 日夜双模式 · 互动精灵<br/>晨光碧瓦与月夜深澜映照海底龙宫，一只 Q 版小青龙随对话成长三阶段（幼鳞小龙 → 碧渊青龙 → 金角龙王），抱珠打盹、腾云踏浪、举爪等你确认。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#lyh4123/dragon-palace-azure">实时预览</a> · <a href="dist/dragon-palace-azure-629003d8.agtheme">下载 v1.1.0</a> · <a href="https://github.com/lyh4123">@lyh4123</a></td>
+    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/celestial-moon-gate"><img src="themes/msynannan/celestial-moon-gate/assets/home-light.svg" width="420" alt="天阙广寒"/></a><br/><strong><a href="themes/msynannan/celestial-moon-gate">天阙广寒</a></strong> · 日夜双模式 · 互动精灵<br/>白昼为朝霞云海南天门（巡门小天兵→南方增长天王→托塔李天王三阶演进），入夜化作星河桂雨广寒宫（灵韵小月兔→广寒仙兔→广寒嫦娥三阶演进），鎏金卷轴阅读列兼顾沉浸与护眼。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/celestial-moon-gate">实时预览</a> · <a href="dist/celestial-moon-gate-74595d18.agtheme">下载 v1.0.0</a> · <a href="https://github.com/msynannan">@msynannan</a></td>
     <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/antigravity-studio"><img src="themes/yuzhiqiang1993/antigravity-studio/assets/home-light.svg" width="420" alt="小章爱划水"/></a><br/><strong><a href="themes/yuzhiqiang1993/antigravity-studio">小章爱划水</a></strong> · 日夜双模式 · 互动精灵<br/>本来想看看代码写完没，结果盯着输入框上那只章鱼游了三个来回。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/antigravity-studio">实时预览</a> · <a href="dist/antigravity-studio-4a215d63.agtheme">下载 v1.2.6</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
 </table>
@@ -180,8 +180,8 @@ Issue 投稿不触发自动校验与预览卡，且后续升级版本较麻烦�
 | 1 | [幽林三花](dist/forest-calico-c9be0801.agtheme) | 20 | 8 |
 | 2 | [小章爱划水](dist/antigravity-studio-4a215d63.agtheme) | 22 | 8 |
 | 3 | [码农进化论](dist/dev-evolution-972f8faf.agtheme) | 12 | 3 |
-| 4 | [龙宫小青龙](dist/dragon-palace-azure-629003d8.agtheme) | 5 | 3 |
-| 5 | [天阙广寒](dist/celestial-moon-gate-74595d18.agtheme) | 5 | 2 |
+| 4 | [天阙广寒](dist/celestial-moon-gate-74595d18.agtheme) | 6 | 2 |
+| 5 | [龙宫小青龙](dist/dragon-palace-azure-629003d8.agtheme) | 5 | 3 |
 <!-- AUTO:HOT_ZH:END -->
 
 <a name="创作者贡献墙与排行榜"></a>
@@ -191,7 +191,7 @@ Issue 投稿不触发自动校验与预览卡，且后续升级版本较麻烦�
 <!-- AUTO:CREATORS_ZH:START -->
 <table>
   <tr>
-    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 544 分</sub></td>
+    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 545 分</sub></td>
     <td align="center" width="150"><a href="https://github.com/dellanio"><img src="https://avatars.githubusercontent.com/dellanio?s=128" width="58" height="58" alt="@dellanio"/><br/><sub><b>@dellanio</b></sub></a><br/><sub>🥈 #2 · 387 分</sub></td>
     <td align="center" width="150"><a href="https://github.com/lyh4123"><img src="https://avatars.githubusercontent.com/lyh4123?s=128" width="58" height="58" alt="@lyh4123"/><br/><sub><b>@lyh4123</b></sub></a><br/><sub>🥉 #3 · 174 分</sub></td>
     <td align="center" width="150"><a href="https://github.com/kkenny0"><img src="https://avatars.githubusercontent.com/kkenny0?s=128" width="58" height="58" alt="@kkenny0"/><br/><sub><b>@kkenny0</b></sub></a><br/><sub>#4 · 131 分</sub></td>
@@ -200,7 +200,7 @@ Issue 投稿不触发自动校验与预览卡，且后续升级版本较麻烦�
 
 | 排名 | 创作者 | 主题 | 安装 | 点赞 | 积分 | 代表作 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| 1 | [@msynannan](https://github.com/msynannan) | 3 | 30 | 10 | 544 | `celestial-moon-gate`, `forest-calico`, `neon-night-city` |
+| 1 | [@msynannan](https://github.com/msynannan) | 3 | 31 | 10 | 545 | `celestial-moon-gate`, `forest-calico`, `neon-night-city` |
 | 2 | [@dellanio](https://github.com/dellanio) | 3 | 9 | 1 | 387 | `jellyfish-blue`, `pink-shoal`, `spacetime` |
 | 3 | [@lyh4123](https://github.com/lyh4123) | 1 | 5 | 3 | 174 | `dragon-palace-azure` |
 | 4 | [@kkenny0](https://github.com/kkenny0) | 1 | 3 | 1 | 131 | `kami-theme` |
