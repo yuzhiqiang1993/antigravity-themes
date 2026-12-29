@@ -8,7 +8,9 @@
   <meta property="og:title" content="Antigravity Themes"/>
   <meta property="og:description" content="Live fitting room for Google Antigravity community themes, animated SVG wallpapers, and interactive composer sprites."/>
   <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://yuzhiqiang1993.github.io/antigravity-themes/og-cover.png"/>
   <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image" content="https://yuzhiqiang1993.github.io/antigravity-themes/og-cover.png"/>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171f'/%3E%3Cpath d='M16 5l9 20h-4.5l-1.8-4.2h-5.4L11.5 25H7L16 5zm0 6.8L14 17h4l-2-5.2z' fill='%2338bdf8'/%3E%3C/svg%3E"/>
   <style>
     /* Editorial Warm Paper (Light default) + Obsidian Ink (Dark) — distinct live workbench aesthetic */
@@ -28,6 +30,12 @@
       --accent-soft: rgba(29, 78, 216, 0.09);
       --ok: #15803d;
       --ok-fg: #ffffff;
+      --like: #e11d48;
+      --like-ink: #be123c;
+      --like-soft: rgba(225, 29, 72, 0.10);
+      --save: #d97706;
+      --save-ink: #b45309;
+      --save-soft: rgba(217, 119, 6, 0.12);
       --ring-media: inset 0 0 0 1px rgba(20, 23, 31, 0.10);
       --shadow-stage: 0 24px 60px rgba(20, 23, 31, 0.09), 0 2px 8px rgba(20, 23, 31, 0.04);
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -57,6 +65,12 @@
       --accent-soft: rgba(59, 130, 246, 0.18);
       --ok: #16a34a;
       --ok-fg: #ffffff;
+      --like: #fb7185;
+      --like-ink: #fda4af;
+      --like-soft: rgba(251, 113, 133, 0.16);
+      --save: #fbbf24;
+      --save-ink: #fcd34d;
+      --save-soft: rgba(251, 191, 36, 0.16);
       --ring-media: inset 0 0 0 1px rgba(237, 242, 247, 0.10);
       --shadow-stage: 0 28px 68px rgba(0, 0, 0, 0.48), 0 1px 0 rgba(255, 255, 255, 0.06);
     }
@@ -146,13 +160,13 @@
       align-items: center;
       gap: 10px;
       flex: 1 1 auto;
-      max-width: 560px;
+      max-width: 640px;
       justify-content: center;
     }
     .search-wrap {
       position: relative;
-      flex: 1 1 210px;
-      min-width: 150px;
+      flex: 1 1 200px;
+      min-width: 145px;
     }
     .search-icon {
       position: absolute;
@@ -167,22 +181,69 @@
     .search-box {
       width: 100%;
       height: 34px;
-      padding: 0 11px 0 32px;
+      padding: 0 28px 0 32px;
       border-radius: var(--r-sm);
       border: 1px solid var(--line);
       background: var(--surface);
       font-size: var(--fs-sm);
       color: var(--text);
-      transition: border-color 150ms var(--ease);
+      transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
     }
+    .search-box::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
     .search-box::placeholder { color: var(--muted); }
-    .search-box:focus { outline: none; border-color: var(--accent); }
+    .search-box:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      display: inline-grid;
+      place-items: center;
+      color: var(--muted);
+      transition: background-color 140ms var(--ease), color 140ms var(--ease);
+    }
+    .search-clear:hover { background: var(--surface-2); color: var(--text); }
+    .search-clear svg { width: 13px; height: 13px; }
+
+    /* Unified SVG icon baseline */
+    .ico {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .ico-sm { width: 13.5px; height: 13.5px; }
+    .ico-xs { width: 12px; height: 12px; }
 
     .topbar-right {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
+    }
+    .lang-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .lang-wrap .lang-ico {
+      position: absolute;
+      left: 9px;
+      width: 14px;
+      height: 14px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .lang-wrap .lang-select {
+      padding-left: 28px;
     }
 
     /* Segmented toggle */
@@ -202,14 +263,38 @@
       font-weight: 500;
       color: var(--muted);
       white-space: nowrap;
-      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease), box-shadow 150ms var(--ease);
     }
     .seg button:hover { color: var(--text); }
     .seg button[aria-pressed="true"] {
       background: var(--surface);
       color: var(--text);
       font-weight: 600;
+      box-shadow: 0 1px 2px rgba(20, 23, 31, 0.06);
     }
+    html[data-mode="dark"] .seg button[aria-pressed="true"] {
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    }
+    .seg-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--save-soft);
+      color: var(--save-ink);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .seg button[data-scope="saved"] .ico { color: var(--muted); transition: color 140ms var(--ease); }
+    .seg button[data-scope="saved"].has-items .ico,
+    .seg button[data-scope="saved"][aria-pressed="true"] .ico { color: var(--save); }
 
     /* Buttons */
     .btn {
@@ -218,17 +303,18 @@
       justify-content: center;
       gap: 6px;
       height: 34px;
-      padding: 0 13px;
+      padding: 0 12px;
       border-radius: var(--r-sm);
       font-size: var(--fs-sm);
       font-weight: 600;
       background: var(--surface-2);
       color: var(--text);
       white-space: nowrap;
-      transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 130ms var(--ease);
+      transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 130ms var(--ease), box-shadow 150ms var(--ease);
     }
     .btn:hover { background: var(--surface-hover); }
-    .btn:active { transform: scale(0.98); }
+    .btn:active { transform: scale(0.975); }
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
     .btn-primary {
       background: var(--accent);
       color: var(--accent-fg);
@@ -241,6 +327,8 @@
       background: var(--ok);
       color: var(--ok-fg);
     }
+    .btn-download:hover .ico { transform: translateY(1.5px); }
+    .btn-download .ico { transition: transform 160ms var(--ease); }
     .btn-icon {
       width: 34px;
       height: 34px;
@@ -251,9 +339,10 @@
       display: inline-grid;
       place-items: center;
       flex-shrink: 0;
-      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+      transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 130ms var(--ease);
     }
     .btn-icon:hover { background: var(--surface-hover); }
+    .btn-icon:active { transform: scale(0.95); }
     .btn-icon svg { width: 16px; height: 16px; }
     .btn-subtle {
       background: transparent;
@@ -268,6 +357,11 @@
       background: var(--surface);
       border: 1px solid var(--line-strong);
       gap: 7px;
+      padding: 0 12px;
+    }
+    .btn-auth:hover {
+      background: var(--surface-2);
+      border-color: var(--line-strong);
     }
     .btn-auth img {
       width: 18px;
@@ -276,13 +370,32 @@
       object-fit: cover;
     }
     .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-size: var(--fs-sm);
       font-weight: 600;
       color: var(--link-accent);
       white-space: nowrap;
-      transition: opacity 140ms var(--ease);
+      transition: color 140ms var(--ease);
     }
-    .text-link:hover { opacity: 0.8; }
+    .text-link:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    html[data-mode="dark"] .text-link:hover {
+      color: #93c5fd;
+    }
+    .text-link svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .text-link .chevron-ico {
+      width: 14px;
+      height: 14px;
+      transition: transform 200ms var(--ease);
+    }
+    .text-link[aria-expanded="true"] .chevron-ico {
+      transform: rotate(180deg);
+    }
 
     /* ============================================================
        CORE ORIGINAL LAYOUT: Split Live Theme Fitting Room
@@ -406,7 +519,7 @@
     .tile-art-btn.subtle-dark-art img { filter: brightness(1.24) contrast(1.08); }
     .tile:hover .tile-art-btn img { transform: scale(1.03); }
     .tile.is-selected .tile-art-btn {
-      box-shadow: 0 0 0 2.5px var(--accent), 0 10px 26px rgba(29, 78, 216, 0.16);
+      box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent), 0 12px 28px rgba(29, 78, 216, 0.16);
     }
 
     /* Signature Antigravity mini-composer silhouette inside all tiles */
@@ -468,15 +581,19 @@
     }
     .tile.is-selected .tile-name, .tile-name:hover { color: var(--accent); }
     .tile-pet-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
       font-size: 0.6875rem;
       font-weight: 600;
       color: var(--muted);
       background: var(--surface-2);
-      padding: 1px 6px;
+      padding: 2px 7px 2px 5px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
     }
+    .tile-pet-tag svg { width: 11px; height: 11px; opacity: 0.82; }
 
     .tile-swatches {
       display: inline-flex;
@@ -519,40 +636,12 @@
     .tile-quick {
       display: inline-flex;
       align-items: center;
-      gap: 2px;
+      gap: 4px;
       flex-shrink: 0;
     }
     .tile-copy-btn {
-      height: 24px;
-      padding: 0 7px;
-      border-radius: 5px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.75rem;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-      transition: background-color 140ms var(--ease), color 140ms var(--ease);
-    }
-    .tile-copy-btn svg { width: 12px; height: 12px; opacity: 0.85; }
-    .tile:hover .tile-copy-btn,
-    .tile.is-selected .tile-copy-btn {
-      color: var(--text);
-      background: var(--surface-2);
-    }
-    .tile-copy-btn:hover {
-      background: var(--accent) !important;
-      color: var(--accent-fg) !important;
-    }
-    .tile-copy-btn.is-copied {
-      background: var(--ok) !important;
-      color: var(--ok-fg) !important;
-    }
-    .tile-like-btn {
       height: 26px;
-      padding: 0 7px;
+      padding: 0 8px;
       border-radius: 6px;
       background: transparent;
       color: var(--muted);
@@ -560,17 +649,65 @@
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      transition: background-color 140ms var(--ease), color 140ms var(--ease);
+      gap: 4px;
+      white-space: nowrap;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), transform 120ms var(--ease);
     }
-    .tile-like-btn:hover {
+    .tile-copy-btn:active { transform: scale(0.95); }
+    .tile-copy-btn svg { width: 12.5px; height: 12.5px; flex-shrink: 0; }
+    .tile-copy-btn:hover {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+    .tile-copy-btn.is-copied {
+      background: var(--ok) !important;
+      color: var(--ok-fg) !important;
+    }
+    .tile-like-btn, .tile-save-btn {
+      height: 26px;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), transform 120ms var(--ease);
+    }
+    .tile-like-btn { padding: 0 7px; }
+    .tile-save-btn { width: 26px; padding: 0; }
+    .tile-like-btn svg, .tile-save-btn svg { width: 13.5px; height: 13.5px; flex-shrink: 0; }
+    .tile-like-btn:hover, .tile-save-btn:hover {
       background: var(--surface-2);
       color: var(--text);
     }
-    .tile-like-btn.is-upvoted {
-      background: var(--accent-soft);
-      color: var(--accent);
+    .tile-like-btn.is-upvoted, .tile-like-btn.is-upvoted:hover {
+      background: var(--like-soft);
+      color: var(--like-ink);
     }
+    .tile-like-btn.is-upvoted svg { color: var(--like); }
+    .tile-save-btn.is-saved, .tile-save-btn.is-saved:hover {
+      background: var(--save-soft);
+      color: var(--save);
+    }
+    .tile-like-btn:active, .tile-save-btn:active { transform: scale(0.92); }
+
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.26); }
+      70% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+    @keyframes bookmarkPop {
+      0% { transform: scale(1) translateY(0); }
+      40% { transform: scale(1.16) translateY(-1.5px); }
+      75% { transform: scale(0.94) translateY(0.5px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+    .is-pop svg { animation: heartPop 320ms var(--ease); }
+    .is-pop-save svg { animation: bookmarkPop 280ms var(--ease); }
 
     .empty-state {
       grid-column: 1 / -1;
@@ -648,12 +785,13 @@
       border-radius: 6px;
       background: var(--surface-2);
       color: var(--text);
-      font-weight: 600;
       display: grid;
       place-items: center;
-      transition: background-color 140ms var(--ease);
+      transition: background-color 140ms var(--ease), transform 120ms var(--ease);
     }
     .stage-pager button:hover { background: var(--surface-hover); }
+    .stage-pager button:active { transform: scale(0.93); }
+    .stage-pager button svg { width: 15px; height: 15px; }
     .stage-pos {
       font-size: var(--fs-sm);
       color: var(--muted);
@@ -737,7 +875,12 @@
       font-weight: 500;
       color: var(--ag-fg);
       opacity: 0.80;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color 140ms var(--ease), opacity 140ms var(--ease);
     }
+    .app-tabs button svg { width: 12.5px; height: 12.5px; }
     .app-tabs button[aria-pressed="true"] {
       background: var(--ag-primary);
       color: var(--ag-primary-fg);
@@ -760,6 +903,9 @@
       font-size: 0.78rem;
     }
     .sb-new {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       padding: 6px 9px;
       border-radius: 7px;
       background: var(--ag-primary);
@@ -767,6 +913,7 @@
       font-weight: 600;
       margin-bottom: 4px;
     }
+    .sb-new svg { width: 13px; height: 13px; flex-shrink: 0; }
     .sb-item {
       padding: 6px 8px;
       border-radius: 6px;
@@ -998,17 +1145,17 @@
     /* Stage description & 1-click install workbench */
     .stage-desc-row {
       display: flex;
+      flex-direction: column;
       align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap: 6px;
       padding-top: 2px;
     }
     .stage-desc {
       margin: 0;
       font-size: var(--fs-base);
       color: var(--muted);
-      flex: 1 1 280px;
+      width: 100%;
+      text-wrap: pretty;
     }
     .stage-meta-inline {
       font-size: var(--fs-sm);
@@ -1016,7 +1163,6 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      flex-shrink: 0;
     }
     .author-link {
       font-weight: 600;
@@ -1027,33 +1173,44 @@
     .stage-action-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
     .stage-action-row .btn-primary {
-      flex: 1 1 190px;
+      flex: 1 1 180px;
       height: 38px;
     }
     .stage-action-row .btn:not(.btn-primary) {
       height: 38px;
     }
-    .upvote-pill {
+    .upvote-pill, .save-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
       height: 38px;
-      padding: 0 12px;
       border-radius: var(--r-sm);
       background: var(--surface-2);
       color: var(--text);
       font-size: var(--fs-sm);
       font-weight: 600;
-      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+      transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 130ms var(--ease);
     }
-    .upvote-pill:hover { background: var(--surface-hover); }
-    .upvote-pill.is-upvoted {
-      background: var(--accent-soft);
-      color: var(--accent);
+    .upvote-pill { gap: 6px; padding: 0 12px; }
+    .save-pill { width: 38px; padding: 0; flex-shrink: 0; }
+    .upvote-pill svg, .save-pill svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .upvote-pill:active, .save-pill:active { transform: scale(0.95); }
+    .upvote-pill:hover, .save-pill:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+    .upvote-pill.is-upvoted, .upvote-pill.is-upvoted:hover {
+      background: var(--like-soft);
+      color: var(--like-ink);
+    }
+    .upvote-pill.is-upvoted svg { color: var(--like); }
+    .save-pill.is-saved, .save-pill.is-saved:hover {
+      background: var(--save-soft);
+      color: var(--save);
     }
 
     /* Collapsible inspectable install code drawer (keeps stage clean & airy until inspected) */
@@ -1074,41 +1231,57 @@
     .snippet-bar-actions {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
     .snippet-tabs {
       display: inline-flex;
-      gap: 4px;
+      gap: 3px;
     }
     .snippet-tabs button {
-      height: 24px;
-      padding: 0 8px;
+      height: 26px;
+      padding: 0 9px;
       border-radius: 5px;
       font-size: 0.78rem;
       font-weight: 500;
       color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease);
     }
+    .snippet-tabs button:hover { color: var(--text); }
+    .snippet-tabs button svg { width: 12.5px; height: 12.5px; opacity: 0.85; }
     .snippet-tabs button[aria-pressed="true"] {
       background: var(--surface);
       color: var(--text);
       font-weight: 600;
+      box-shadow: 0 1px 2px rgba(20, 23, 31, 0.06);
     }
     .snippet-pre {
       margin: 0;
+      padding: 10px 12px;
+      border-radius: var(--r-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
       font-family: var(--font-mono);
       font-size: 0.75rem;
-      line-height: 1.5;
+      line-height: 1.55;
       color: var(--text);
       white-space: pre-wrap;
       word-break: break-word;
       user-select: all;
-      max-height: 92px;
+      max-height: 104px;
       overflow-y: auto;
+      animation: drawerReveal 180ms var(--ease);
+    }
+    @keyframes drawerReveal {
+      from { opacity: 0; transform: translateY(-3px); }
+      to { opacity: 1; transform: none; }
     }
     .mobile-browse-bar {
       display: none;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       padding-top: 10px;
       border-top: 1px solid var(--line);
       font-size: var(--fs-sm);
@@ -1143,13 +1316,29 @@
       gap: 11px;
       padding: 12px;
       border-radius: var(--r-md);
-      background: transparent;
-      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--surface) 58%, transparent);
       text-align: left;
       min-width: 0;
-      transition: background-color 150ms var(--ease);
+      transition: background-color 150ms var(--ease), box-shadow 150ms var(--ease), transform 140ms var(--ease);
     }
-    .creator-row:hover { background: var(--surface); }
+    .creator-row:hover {
+      background: var(--surface);
+      box-shadow: 0 4px 14px rgba(20, 23, 31, 0.06);
+    }
+    .creator-row.is-active {
+      background: var(--surface);
+      box-shadow: 0 0 0 1.5px var(--accent), 0 6px 18px rgba(29, 78, 216, 0.12);
+    }
+    html[data-mode="dark"] .creator-row:hover {
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+    .creator-rank {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 4px;
+    }
     .creator-avatar-wrap {
       position: relative;
       width: 36px;
@@ -1241,31 +1430,43 @@
     }
     .footer-links a:hover { color: var(--text); }
 
-    /* Toast — floats cleanly inside topbar center so it never overlaps stage controls, cards, or code */
+    /* Toast — floats cleanly at bottom-center so it never covers topbar controls or live stage */
     .toast {
       position: fixed;
-      top: 12px;
+      bottom: 22px;
       left: 50%;
       z-index: 120;
-      transform: translate(-50%, -10px);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transform: translate(-50%, 10px) scale(0.97);
       opacity: 0;
       pointer-events: none;
-      padding: 7px 14px;
+      padding: 8px 15px 8px 12px;
       border-radius: 999px;
       background: #14171f;
       color: #f8fafc;
       font-size: var(--fs-sm);
       font-weight: 600;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
       max-width: calc(100vw - 32px);
       white-space: nowrap;
       transition: opacity 180ms var(--ease), transform 180ms var(--ease);
     }
+    .toast svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .toast[data-kind="ok"] svg { color: #4ade80; }
+    .toast[data-kind="like"] svg { color: #fb7185; }
+    .toast[data-kind="save"] svg { color: #fbbf24; }
     html[data-mode="dark"] .toast {
-      background: #edf2f7;
-      color: #0c1017;
+      background: #1b2434;
+      color: #f1f5f9;
+      border: 1px solid rgba(237, 242, 247, 0.16);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
     }
-    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    html[data-mode="dark"] .toast[data-kind="ok"] svg { color: #4ade80; }
+    html[data-mode="dark"] .toast[data-kind="like"] svg { color: #fb7185; }
+    html[data-mode="dark"] .toast[data-kind="save"] svg { color: #fbbf24; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
 
     /* Responsive: Tablet & Mobile collapse smoothly into top live stage + catalog below */
     @media (max-width: 1120px) {
@@ -1302,17 +1503,60 @@
       .btn-icon { width: 36px; height: 36px; }
       .workbench { padding: 12px 0 40px; gap: 18px; }
       .stage-panel { padding: 12px; gap: 10px; }
-      .stage-action-row { gap: 6px; }
-      .stage-action-row .btn-primary { flex: 1 0 100%; height: 36px; }
-      .stage-action-row .btn:not(.btn-primary),
+      .stage-action-row {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .stage-action-row .btn-primary {
+        grid-column: 1 / 8;
+        order: 1;
+        height: 38px;
+        padding: 0 10px;
+        font-size: 0.8125rem;
+      }
       .stage-action-row .upvote-pill {
-        flex: 1 1 auto;
-        height: 34px;
-        padding: 0 9px;
+        grid-column: 8 / 11;
+        order: 2;
+        height: 38px;
+        padding: 0 6px;
+        gap: 4px;
+        font-size: 0.8rem;
+      }
+      .stage-action-row .save-pill {
+        grid-column: 11 / 13;
+        order: 3;
+        width: 100%;
+        height: 38px;
+      }
+      .stage-action-row .btn-download {
+        grid-column: 1 / 5;
+        order: 4;
+      }
+      .stage-action-row #btnCopyShare {
+        grid-column: 5 / 9;
+        order: 5;
+      }
+      .stage-action-row #btnSource {
+        grid-column: 9 / 13;
+        order: 6;
+      }
+      .stage-action-row .btn:not(.btn-primary) {
+        height: 36px;
+        padding: 0 8px;
         font-size: 0.78rem;
       }
+      .snippet-tabs { gap: 2px; min-width: 0; }
+      .snippet-tabs button {
+        padding: 0 6px;
+        gap: 3.5px;
+        font-size: 0.74rem;
+        white-space: nowrap;
+      }
+      .snippet-tabs button svg { width: 11.5px; height: 11.5px; }
+      .snippet-bar-actions { gap: 8px; flex-shrink: 0; }
       .app-shell { grid-template-columns: 1fr; height: 244px; }
-      .toast { top: 10px; }
+      .toast { bottom: 16px; }
       .app-sidebar { display: none; }
       .mobile-search-bar { display: flex !important; }
       .search-box, .sort-select { font-size: 1rem; height: 40px; }
@@ -1361,38 +1605,55 @@
           <button type="button" data-scope="pet" aria-pressed="false" id="scopePet">Sprites</button>
           <button type="button" data-scope="dual" aria-pressed="false" id="scopeDual">Dual</button>
           <button type="button" data-scope="community" aria-pressed="false" id="scopeCommunity">Community</button>
+          <button type="button" data-scope="saved" aria-pressed="false" id="scopeSaved">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span class="btn-label" id="scopeSavedLabel">Saved</span>
+            <span class="seg-badge" id="savedCountBadge" hidden>0</span>
+          </button>
         </div>
         <div class="search-wrap">
-          <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <circle cx="9" cy="9" r="6"/>
-            <path d="M13.5 13.5L17.5 17.5" stroke-linecap="round"/>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.8-3.8"/>
           </svg>
           <input class="search-box" id="searchInput" type="search" placeholder="Search themes or authors..." aria-label="Search themes"/>
+          <button type="button" class="search-clear" id="btnSearchClear" aria-label="Clear search" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
         </div>
       </div>
 
       <div class="topbar-right">
         <button type="button" class="btn-icon" id="btnPageMode" aria-label="Switch gallery appearance" title="Switch gallery appearance">
-          <svg id="iconPageMode" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M16.5 11.4A6.5 6.5 0 1 1 8.6 3.5a5.2 5.2 0 0 0 7.9 7.9Z"/>
+          <svg id="iconPageMode" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
         </button>
-        <select class="lang-select" id="langSelect" aria-label="Interface language">
-          <option value="en">English</option>
-          <option value="zh-CN">简体中文</option>
-          <option value="zh-TW">繁體中文</option>
-          <option value="ja">日本語</option>
-          <option value="ko">한국어</option>
-          <option value="es">Español</option>
-          <option value="pt-BR">Português</option>
-          <option value="fr">Français</option>
-          <option value="de">Deutsch</option>
-          <option value="ru">Русский</option>
-          <option value="id">Indonesia</option>
-          <option value="vi">Tiếng Việt</option>
-        </select>
+        <div class="lang-wrap">
+          <svg class="lang-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/>
+          </svg>
+          <select class="lang-select" id="langSelect" aria-label="Interface language">
+            <option value="en">English</option>
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="es">Español</option>
+            <option value="pt-BR">Português</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="ru">Русский</option>
+            <option value="id">Indonesia</option>
+            <option value="vi">Tiếng Việt</option>
+          </select>
+        </div>
         <button type="button" class="btn btn-auth" id="btnAuth" hidden></button>
-        <a class="btn" id="btnGitHub" href="https://github.com/yuzhiqiang1993/antigravity-themes" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" id="btnGitHub" href="https://github.com/yuzhiqiang1993/antigravity-themes" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.59 2 12.253c0 4.53 2.865 8.374 6.839 9.73.5.094.683-.222.683-.494 0-.244-.009-.891-.014-1.748-2.782.619-3.369-1.372-3.369-1.372-.455-1.182-1.11-1.497-1.11-1.497-.908-.636.069-.623.069-.623 1.004.072 1.532 1.055 1.532 1.055.892 1.564 2.341 1.112 2.91.85.091-.661.35-1.112.636-1.368-2.221-.258-4.555-1.137-4.555-5.059 0-1.118.39-2.032 1.03-2.748-.103-.259-.446-1.298.098-2.707 0 0 .84-.275 2.75 1.05A9.38 9.38 0 0 1 12 6.957c.85.004 1.705.118 2.504.345 1.909-1.325 2.748-1.05 2.748-1.05.546 1.409.202 2.448.1 2.707.64.716 1.028 1.63 1.028 2.748 0 3.932-2.338 4.798-4.566 5.051.359.317.679.942.679 1.899 0 1.371-.012 2.477-.012 2.813 0 .274.18.594.688.493C19.138 20.623 22 16.78 22 12.253 22 6.59 17.523 2 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
       </div>
     </div>
   </header>
@@ -1417,12 +1678,18 @@
 
         <div class="mobile-search-bar">
           <div class="search-wrap" style="flex:1">
-            <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <circle cx="9" cy="9" r="6"/>
-              <path d="M13.5 13.5L17.5 17.5" stroke-linecap="round"/>
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20l-3.8-3.8"/>
             </svg>
             <input class="search-box" id="searchInputMobile" type="search" placeholder="Search themes..." aria-label="Search themes"/>
+            <button type="button" class="search-clear" id="btnSearchClearMobile" aria-label="Clear search" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
           </div>
+          <button type="button" class="btn-icon" id="btnMobileSaved" data-scope="saved" aria-pressed="false" aria-label="Saved themes" title="Saved">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </button>
         </div>
 
         <div class="shelf-controls" id="shelfFilterMeta" hidden>
@@ -1447,13 +1714,23 @@
             </div>
             <div class="stage-controls">
               <div class="seg" role="group" aria-label="Preview light or dark">
-                <button type="button" id="stageLight" aria-pressed="false">Light</button>
-                <button type="button" id="stageDark" aria-pressed="true">Dark</button>
+                <button type="button" id="stageLight" aria-pressed="false">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                  <span class="btn-label" id="stageLightLabel">Light</span>
+                </button>
+                <button type="button" id="stageDark" aria-pressed="true">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                  <span class="btn-label" id="stageDarkLabel">Dark</span>
+                </button>
               </div>
               <div class="stage-pager">
-                <button type="button" id="btnPrevTheme" aria-label="Previous theme">←</button>
+                <button type="button" id="btnPrevTheme" aria-label="Previous theme" title="Previous (←)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
                 <span class="stage-pos" id="stagePos">1 / 21</span>
-                <button type="button" id="btnNextTheme" aria-label="Next theme">→</button>
+                <button type="button" id="btnNextTheme" aria-label="Next theme" title="Next (→)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
               </div>
             </div>
           </div>
@@ -1463,14 +1740,23 @@
               <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="app-title-label" id="windowTitle">Antigravity</span>
               <div class="app-tabs" role="group" aria-label="Scene">
-                <button type="button" id="tabHome" aria-pressed="true">Home</button>
-                <button type="button" id="tabChat" aria-pressed="false">Chat</button>
+                <button type="button" id="tabHome" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg>
+                  <span class="btn-label" id="tabHomeLabel">Home</span>
+                </button>
+                <button type="button" id="tabChat" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  <span class="btn-label" id="tabChatLabel">Chat</span>
+                </button>
               </div>
             </div>
 
             <div class="app-shell">
               <div class="app-sidebar" aria-hidden="true">
-                <div class="sb-new" id="sbNew">+ New chat</div>
+                <div class="sb-new" id="sbNew">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  <span id="sbNewLabel">New chat</span>
+                </div>
                 <div class="sb-item active" id="sbItem1">Refactor theme loader</div>
                 <div class="sb-item" id="sbItem2">Verify SVG security</div>
                 <div class="sb-item" id="sbItem3">Composer Sprite grid</div>
@@ -1530,31 +1816,61 @@
           </div>
 
           <div class="stage-action-row">
-            <button type="button" class="btn btn-primary" id="btnCopyPrompt">Copy AI Install Prompt</button>
-            <a class="btn" id="btnDownload" href="#" download>Download .agtheme</a>
-            <button type="button" class="upvote-pill" id="btnStageUpvote" aria-pressed="false">▲ <span>0</span></button>
-            <button type="button" class="btn" id="btnCopyShare">Share</button>
-            <a class="btn" id="btnSource" href="#" target="_blank" rel="noopener">Source</a>
+            <button type="button" class="btn btn-primary" id="btnCopyPrompt">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/></svg>
+              <span class="btn-label" id="btnCopyPromptLabel">Copy Install Prompt</span>
+            </button>
+            <a class="btn btn-download" id="btnDownload" href="#" download>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 19h16"/></svg>
+              <span class="btn-label" id="btnDownloadLabel">Download</span>
+            </a>
+            <button type="button" class="upvote-pill" id="btnStageUpvote" aria-pressed="false" aria-label="Like theme"></button>
+            <button type="button" class="save-pill" id="btnStageSave" aria-pressed="false" aria-label="Save theme" title="Save"></button>
+            <button type="button" class="btn" id="btnCopyShare">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l2.5-2.5a5 5 0 0 0-7.07-7.07l-1.42 1.42"/><path d="M14 11a5 5 0 0 0-7.54-.54l-2.5 2.5a5 5 0 0 0 7.07 7.07l1.42-1.42"/></svg>
+              <span class="btn-label" id="btnCopyShareLabel">Share</span>
+            </button>
+            <a class="btn" id="btnSource" href="#" target="_blank" rel="noopener">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 17l-5-5 5-5"/><path d="M16 7l5 5-5 5"/></svg>
+              <span class="btn-label" id="btnSourceLabel">Source</span>
+            </a>
           </div>
 
           <div class="snippet-box">
             <div class="snippet-bar">
               <div class="snippet-tabs" role="group" aria-label="Install snippet">
-                <button type="button" id="snipTabAi" aria-pressed="true">AI prompt</button>
-                <button type="button" id="snipTabCli" aria-pressed="false">Terminal</button>
-                <button type="button" id="snipTabSha" aria-pressed="false">SHA-256</button>
+                <button type="button" id="snipTabAi" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+                  <span id="snipTabAiLabel">AI prompt</span>
+                </button>
+                <button type="button" id="snipTabCli" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-5-6-5"/><path d="M12 19h8"/></svg>
+                  <span id="snipTabCliLabel">Terminal</span>
+                </button>
+                <button type="button" id="snipTabSha" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                  <span id="snipTabShaLabel">SHA-256</span>
+                </button>
               </div>
               <div class="snippet-bar-actions">
-                <button type="button" class="text-link" id="btnCopySnippet" hidden>Copy</button>
-                <button type="button" class="text-link" id="btnToggleSnippet" aria-expanded="false">Inspect ▾</button>
+                <button type="button" class="text-link" id="btnCopySnippet" hidden>
+                  <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span id="btnCopySnippetLabel">Copy</span>
+                </button>
+                <button type="button" class="text-link" id="btnToggleSnippet" aria-expanded="false">
+                  <span id="btnToggleSnippetLabel">Inspect</span>
+                  <svg class="chevron-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
               </div>
             </div>
             <pre class="snippet-pre" id="snippetPre" hidden></pre>
           </div>
 
           <div class="mobile-browse-bar">
-            <span class="tile-meta" id="mobileBrowseCount">21 themes available</span>
-            <a class="text-link" id="mobileBrowseLink" href="#shelfHeading">Browse all &amp; search ↓</a>
+            <a class="text-link" id="mobileBrowseLink" href="#shelfHeading">
+              <span id="mobileBrowseLinkLabel">Browse all</span>
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
           </div>
         </div>
       </aside>
@@ -1574,8 +1890,14 @@
         <div class="contribute-card">
           <pre id="prPromptText"></pre>
           <div class="contribute-actions">
-            <button type="button" class="btn btn-primary" id="btnCopyPrPrompt">Copy AI PR prompt</button>
-            <a class="text-link" id="linkContributing" href="https://github.com/yuzhiqiang1993/antigravity-themes/blob/main/CONTRIBUTING.en.md" target="_blank" rel="noopener">Read contributing guide →</a>
+            <button type="button" class="btn btn-primary" id="btnCopyPrPrompt">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span class="btn-label" id="btnCopyPrPromptLabel">Copy PR prompt</span>
+            </button>
+            <a class="text-link" id="linkContributing" href="https://github.com/yuzhiqiang1993/antigravity-themes/blob/main/CONTRIBUTING.en.md" target="_blank" rel="noopener">
+              <span id="linkContributingLabel">Contributing guide</span>
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
           </div>
         </div>
       </div>
@@ -1584,7 +1906,7 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <span id="footerNote">Unofficial community project · Not affiliated with Google · MIT</span>
+      <span id="footerNote">Antigravity Themes · MIT</span>
       <div class="footer-links">
         <a href="https://github.com/yuzhiqiang1993/antigravity-themes" target="_blank" rel="noopener">Repository</a>
         <a href="./registry.json" target="_blank" rel="noopener">registry.json</a>
@@ -1599,9 +1921,27 @@
 
     const OFFICIAL_KEYS = new Set(['yuzhiqiang1993']);
     const LOCAL_UPVOTE_STORAGE_KEY = 'agy_themes_local_upvotes_v1';
+    const LOCAL_BOOKMARK_STORAGE_KEY = 'agy_themes_bookmarks_v1';
     const STUDIO_STATS_URL = 'https://studio.agycockpit.com/api/v1/themes/stats';
 
     const LANG_STORAGE_KEY = 'agy_themes_lang_v1';
+
+    /* Unified 24px / 1.85px-stroke rounded SVG icon system */
+    const ICON_SVG = {
+      heart: (filled) => filled
+        ? '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.6l-1.45-1.32C5.4 14.66 2 11.58 2 7.85 2 4.78 4.42 2.5 7.45 2.5c1.74 0 3.41.81 4.55 2.09C13.14 3.31 14.81 2.5 16.55 2.5 19.58 2.5 22 4.78 22 7.85c0 3.73-3.4 6.81-8.55 11.44L12 20.6z"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.6l-1.45-1.32C5.4 14.66 2 11.58 2 7.85 2 4.78 4.42 2.5 7.45 2.5c1.74 0 3.41.81 4.55 2.09C13.14 3.31 14.81 2.5 16.55 2.5 19.58 2.5 22 4.78 22 7.85c0 3.73-3.4 6.81-8.55 11.44L12 20.6z"/></svg>',
+      bookmark: (filled) => filled
+        ? '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+      copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+      check: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>',
+      checkCircle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.3 2.3 4.8-5"/></svg>',
+      infoCircle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+      sparkle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>',
+      spritePet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7v9.5l2.6-2 2.2 2 2.2-2 2.2 2 2.2-2 2.6 2V10a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="14.5" cy="10.5" r="0.9" fill="currentColor" stroke="none"/></svg>',
+      googleG: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>',
+    };
 
     const I18N_BASE = {
       en: {
@@ -1610,6 +1950,7 @@
         scopePet: 'Sprites',
         scopeDual: 'Dual',
         scopeCommunity: 'Community',
+        scopeSaved: 'Saved',
         search: 'Search themes or authors...',
         light: 'Light',
         dark: 'Dark',
@@ -1625,12 +1966,13 @@
         clear: 'Clear',
         resetFilters: 'Reset',
         empty: 'Nothing matches that filter.',
+        emptySaved: 'No saved themes yet. Click the bookmark icon on any theme to save it locally.',
         petTag: 'Sprite',
         tileCopy: 'Copy',
         copiedShort: 'Copied',
         homeTab: 'Home',
         chatTab: 'Chat',
-        newChat: '+ New chat',
+        newChat: 'New chat',
         sbItems: ['Refactor theme loader', 'Verify SVG security', 'Composer Sprite grid'],
         sbStatus: ['Pass', 'Warn', 'Err'],
         greeting: 'What are we building today?',
@@ -1644,16 +1986,21 @@
         stageBase: 'Lv.1',
         stageErr: 'Error',
         copyInstall: 'Copy Install Prompt',
-        download: 'Download .agtheme',
+        download: 'Download',
+        downloadTitle: 'Download .agtheme archive',
+        like: 'Like',
+        liked: 'Liked',
+        save: 'Save',
+        saved: 'Saved',
         share: 'Share',
         source: 'Source',
         tabAi: 'AI prompt',
         tabCli: 'Terminal',
         tabSha: 'SHA-256',
         copyBtn: 'Copy',
-        inspectShow: 'Inspect ▾',
-        inspectHide: 'Hide ▴',
-        browseAll: (n) => `Browse all ${n} themes ↓`,
+        inspectShow: 'Inspect',
+        inspectHide: 'Hide',
+        browseAll: (n) => `Browse all ${n} themes`,
         browseHint: 'Search & filter below',
         installs: (n) => `${n} installs`,
         creatorsTitle: 'Creators',
@@ -1666,9 +2013,9 @@
         contributeDesc: 'Put your theme under themes/<github-handle>/<theme-slug>/ and open a PR. CI checks SVG safety and contrast, then publishes automatically on merge.',
         prPrompt: 'Read AGENTS.md in https://github.com/yuzhiqiang1993/antigravity-themes, organize this theme (or my exported .agtheme) under themes/<my-github-handle>/<theme-slug>/, run `node scripts/build-registry.mjs --check`, then fork and open a PR.',
         copyPrPrompt: 'Copy PR prompt',
-        readGuide: 'Contributing guide →',
+        readGuide: 'Contributing guide',
         guideHref: 'https://github.com/yuzhiqiang1993/antigravity-themes/blob/main/CONTRIBUTING.en.md',
-        footerNote: 'Unofficial community project · Not affiliated with Google · MIT',
+        footerNote: 'Antigravity Themes · MIT',
         copiedPrompt: 'Copied. Paste it straight into Antigravity.',
         copiedCli: 'Copied terminal command.',
         copiedSha: 'Copied SHA-256 check.',
@@ -1676,8 +2023,10 @@
         copiedPrPrompt: 'Copied PR prompt.',
         signIn: 'Sign in with Google',
         signOut: 'Sign out',
-        upvoteSaved: 'Upvoted.',
-        upvoteRemoved: 'Upvote removed.',
+        upvoteSaved: 'Liked.',
+        upvoteRemoved: 'Like removed.',
+        bookmarkSaved: 'Saved to bookmarks.',
+        bookmarkRemoved: 'Removed from bookmarks.',
       },
       'zh-CN': {
         brandCount: (n) => `${n} 套主题`,
@@ -1685,6 +2034,7 @@
         scopePet: '带精灵',
         scopeDual: '双模式',
         scopeCommunity: '社区',
+        scopeSaved: '收藏',
         search: '搜主题或作者…',
         light: '浅色',
         dark: '暗色',
@@ -1700,12 +2050,13 @@
         clear: '清除',
         resetFilters: '重置',
         empty: '没找到符合条件的主题。',
+        emptySaved: '还没有收藏的主题，点任意主题上的书签图标即可本地收藏。',
         petTag: '精灵',
         tileCopy: '复制',
         copiedShort: '已复制',
         homeTab: '主页',
         chatTab: '对话',
-        newChat: '+ 新对话',
+        newChat: '新对话',
         sbItems: ['重构主题加载器', '检查 SVG 安全性', '输入栏精灵调校'],
         sbStatus: ['通过', '警告', '报错'],
         greeting: '今天准备写点什么？',
@@ -1718,16 +2069,21 @@
         lblPackLocale: '主题语言',
         stageBase: 'Lv.1', stageErr: '报错',
         copyInstall: '复制 AI 安装指令',
-        download: '下载 .agtheme',
+        download: '下载',
+        downloadTitle: '下载 .agtheme 主题包',
+        like: '点赞',
+        liked: '已赞',
+        save: '收藏',
+        saved: '已收藏',
         share: '分享',
         source: '源码',
         tabAi: 'AI 指令',
         tabCli: '终端命令',
         tabSha: 'SHA-256',
         copyBtn: '复制',
-        inspectShow: '查看详情 ▾',
-        inspectHide: '收起 ▴',
-        browseAll: (n) => `浏览全部 ${n} 套主题 ↓`,
+        inspectShow: '查看详情',
+        inspectHide: '收起',
+        browseAll: (n) => `浏览全部 ${n} 套主题`,
         browseHint: '下方支持搜索与筛选',
         installs: (n) => `${n} 次安装`,
         creatorsTitle: '作者',
@@ -1738,9 +2094,9 @@
         contributeDesc: '把主题放进 themes/<github-handle>/<theme-slug>/ 提个 PR，CI 会自动检查 SVG 安全和对比度，合并后自动上架。',
         prPrompt: '读一下 https://github.com/yuzhiqiang1993/antigravity-themes 的 AGENTS.md，帮我把这套主题整理到 themes/<我的GitHub用户名>/<主题名>/，跑通 node scripts/build-registry.mjs --check 后直接 Fork 并提 PR。',
         copyPrPrompt: '复制提 PR 指令',
-        readGuide: '投稿说明 →',
+        readGuide: '投稿说明',
         guideHref: 'https://github.com/yuzhiqiang1993/antigravity-themes/blob/main/CONTRIBUTING.md',
-        footerNote: '非官方社区项目 · 与 Google 无关 · MIT',
+        footerNote: 'Antigravity Themes · MIT',
         copiedPrompt: '已复制，直接发给 Antigravity 就能装。',
         copiedCli: '已复制终端命令。',
         copiedSha: '已复制 SHA-256 校验命令。',
@@ -1749,208 +2105,222 @@
         signIn: 'Google 登录',
         signOut: '退出',
         upvoteSaved: '已赞。',
-        upvoteRemoved: '已取消。',
+        upvoteRemoved: '已取消赞。',
+        bookmarkSaved: '已收藏到本地。',
+        bookmarkRemoved: '已取消收藏。',
       },
       'zh-TW': {
         brandCount: (n) => `${n} 套主題`,
-        scopeAll: '全部', scopePet: '含精靈', scopeDual: '雙模式', scopeCommunity: '社群',
+        scopeAll: '全部', scopePet: '含精靈', scopeDual: '雙模式', scopeCommunity: '社群', scopeSaved: '收藏',
         search: '搜尋主題或作者…', light: '淺色', dark: '暗色',
         shelfHeading: '主題列表', linkCreators: '作者', linkContribute: '投稿',
         optFeatured: '精選', optPopular: '熱門', optNewest: '最新', optName: '名稱',
         showing: (s, t) => s === t ? `共 ${t} 套 · 點左側預覽，右側一鍵安裝` : `符合 ${s} / ${t} 套`,
         authorFilter: (a) => `作者：@${a}`, clear: '清除', resetFilters: '重設', empty: '沒有符合條件的主題。',
-        petTag: '精靈', tileCopy: '複製指令', copiedShort: '已複製',
-        homeTab: '首頁', chatTab: '對話', newChat: '+ 新對話', greeting: '今天想做什麼？',
+        emptySaved: '尚未收藏任何主題，點擊書籤圖示即可收藏。',
+        petTag: '精靈', tileCopy: '複製', copiedShort: '已複製',
+        homeTab: '首頁', chatTab: '對話', newChat: '新對話', greeting: '今天想做什麼？',
         hintHome: '問點什麼…', hintChat: '繼續問…', send: '送出',
         lblSpriteStage: '精靈狀態', lblPackLocale: '主題語言', stageBase: 'Lv.1', stageErr: '錯誤',
-        copyInstall: '複製 AI 安裝指令', download: '下載 .agtheme', share: '分享', source: '原始碼',
+        copyInstall: '複製 AI 安裝指令', download: '下載', downloadTitle: '下載 .agtheme',
+        like: '讚', liked: '已讚', save: '收藏', saved: '已收藏', share: '分享', source: '原始碼',
         tabAi: 'AI 指令', tabCli: '終端指令', tabSha: 'SHA-256', copyBtn: '複製',
+        inspectShow: '展開詳情', inspectHide: '收起',
         installs: (n) => `${n} 次安裝`, creatorsTitle: '作者', creatorsSub: '點擊作者即可只看他的作品。',
         creatorOfficial: '維護者',
         creatorStats: (c, d, sc, off) => off ? `${c} 套 · ${d} 次安裝` : `${c} 套 · ${d} 安裝 · ${sc} 分`,
         contributeTitle: '投稿你的主題',
         contributeDesc: '把主題放到 themes/<github-handle>/<theme-slug>/ 開 PR，CI 會自動檢查安全與對比度，合併後自動上架。',
-        copyPrPrompt: '複製開 PR 指令', readGuide: '投稿指南 →',
-        copiedPrompt: '已複製，直接貼給 Antigravity 即可安裝。', copiedCli: '已複製終端指令。', copiedSha: '已複製校验指令。', copiedShare: '已複製連結。',
+        copyPrPrompt: '複製開 PR 指令', readGuide: '投稿指南',
+        copiedPrompt: '已複製，直接貼給 Antigravity 即可安裝。', copiedCli: '已複製終端指令。', copiedSha: '已複製校驗指令。', copiedShare: '已複製連結。',
         signIn: 'Google 登入', signOut: '登出', upvoteSaved: '已讚。', upvoteRemoved: '已取消。',
+        bookmarkSaved: '已加入收藏。', bookmarkRemoved: '已移除收藏。',
       },
       ja: {
         brandCount: (n) => `${n} テーマ`,
-        scopeAll: 'すべて', scopePet: 'スプライト', scopeDual: '明暗両対応', scopeCommunity: 'コミュニティ',
+        scopeAll: 'すべて', scopePet: 'スプライト', scopeDual: '明暗両対応', scopeCommunity: 'コミュニティ', scopeSaved: '保存済み',
         search: 'テーマや作者を検索…', light: 'ライト', dark: 'ダーク',
         shelfHeading: 'テーマ一覧', linkCreators: '作者', linkContribute: 'PR 投稿',
         optFeatured: 'おすすめ', optPopular: '人気順', optNewest: '新着順', optName: '名前順',
         showing: (s, t) => s === t ? `${t} テーマ · 左で選んで右ですぐ試せます` : `${s} / ${t} 件`,
         authorFilter: (a) => `作者: @${a}`, clear: '解除', resetFilters: 'リセット', empty: '該当するテーマがありません。',
-        petTag: 'スプライト', tileCopy: '指示をコピー', copiedShort: 'コピー済',
-        homeTab: 'ホーム', chatTab: 'チャット', newChat: '+ 新規チャット', greeting: '今日は何を作りますか？',
+        emptySaved: '保存したテーマはまだありません。ブックマークアイコンから追加できます。',
+        petTag: 'スプライト', tileCopy: 'コピー', copiedShort: 'コピー済',
+        homeTab: 'ホーム', chatTab: 'チャット', newChat: '新規チャット', greeting: '今日は何を作りますか？',
         hintHome: 'Antigravity に聞く…', hintChat: '続けて質問…', send: '送信',
         lblSpriteStage: 'スプライト', lblPackLocale: 'テーマ言語', stageBase: 'Lv.1', stageErr: 'エラー',
-        copyInstall: 'AI インストール指示をコピー', download: '.agtheme を保存', share: '共有', source: 'ソース',
+        copyInstall: 'AI インストール指示をコピー', download: '保存', downloadTitle: '.agtheme をダウンロード',
+        like: 'いいね', liked: 'いいね済み', save: '保存', saved: '保存済み', share: '共有', source: 'ソース',
         tabAi: 'AI 指示', tabCli: 'ターミナル', tabSha: 'SHA-256', copyBtn: 'コピー',
+        inspectShow: '詳細', inspectHide: '閉じる',
         installs: (n) => `${n} インストール`, creatorsTitle: '作者', creatorsSub: '作者をクリックするとその作品だけ表示します。',
         creatorOfficial: 'メンテナー',
         creatorStats: (c, d, sc, off) => off ? `${c} 作品 · ${d} 導入` : `${c} 作品 · ${d} 導入 · ${sc} pt`,
         contributeTitle: 'テーマを投稿する',
         contributeDesc: 'themes/<github-handle>/<theme-slug>/ に配置して PR を出すだけ。CI が SVG 安全性とコントラストを検証し、マージ後に自動公開します。',
-        copyPrPrompt: 'PR 用プロンプトをコピー', readGuide: '投稿ガイド →',
+        copyPrPrompt: 'PR 用プロンプトをコピー', readGuide: '投稿ガイド',
         copiedPrompt: 'コピーしました。Antigravity にそのまま貼り付けてください。', copiedCli: 'コマンドをコピーしました。', copiedShare: 'リンクをコピーしました。',
         signIn: 'Google でログイン', signOut: 'ログアウト', upvoteSaved: 'いいねしました。', upvoteRemoved: '取り消しました。',
+        bookmarkSaved: 'ブックマークに保存しました。', bookmarkRemoved: 'ブックマークから削除しました。',
       },
       ko: {
         brandCount: (n) => `${n}개 테마`,
-        scopeAll: '전체', scopePet: '스프라이트', scopeDual: '듀얼', scopeCommunity: '커뮤니티',
+        scopeAll: '전체', scopePet: '스프라이트', scopeDual: '듀얼', scopeCommunity: '커뮤니티', scopeSaved: '저장됨',
         search: '테마 또는 제작자 검색…', light: '라이트', dark: '다크',
         shelfHeading: '테마 목록', linkCreators: '제작자', linkContribute: 'PR 제출',
         optFeatured: '추천순', optPopular: '인기순', optNewest: '최신순', optName: '이름순',
         showing: (s, t) => s === t ? `${t}개 테마 · 왼쪽에서 고르고 오른쪽에서 바로 확인` : `${s} / ${t}개`,
         authorFilter: (a) => `제작자: @${a}`, clear: '해제', resetFilters: '초기화', empty: '조건에 맞는 테마가 없습니다.',
-        petTag: '스프라이트', tileCopy: '프롬프트 복사', copiedShort: '복사됨',
-        homeTab: '홈', chatTab: '채팅', newChat: '+ 새 채팅', greeting: '오늘 무엇을 만들어 볼까요?',
+        emptySaved: '저장한 테마가 없습니다. 북마크 아이콘을 눌러 저장해 보세요.',
+        petTag: '스프라이트', tileCopy: '복사', copiedShort: '복사됨',
+        homeTab: '홈', chatTab: '채팅', newChat: '새 채팅', greeting: '오늘 무엇을 만들어 볼까요?',
         hintHome: '무엇이든 물어보세요…', hintChat: '계속 질문하기…', send: '전송',
         lblSpriteStage: '스프라이트', lblPackLocale: '테마 언어', stageBase: 'Lv.1', stageErr: '오류',
-        copyInstall: 'AI 설치 프롬프트 복사', download: '.agtheme 받기', share: '공유', source: '소스',
+        copyInstall: 'AI 설치 프롬프트 복사', download: '다운로드', downloadTitle: '.agtheme 받기',
+        like: '좋아요', liked: '좋아요 취소', save: '저장', saved: '저장됨', share: '공유', source: '소스',
         tabAi: 'AI 프롬프트', tabCli: '터미널', tabSha: 'SHA-256', copyBtn: '복사',
+        inspectShow: '상세', inspectHide: '접기',
         installs: (n) => `${n}회 설치`, creatorsTitle: '제작자', creatorsSub: '제작자를 누르면 해당 테마만 볼 수 있습니다.',
         creatorOfficial: '관리자',
         creatorStats: (c, d, sc, off) => off ? `${c}개 · ${d} 설치` : `${c}개 · ${d} 설치 · ${sc}점`,
         contributeTitle: '테마 공유하기',
         contributeDesc: 'themes/<github-handle>/<theme-slug>/ 폴더에 넣고 PR을 올려주세요. CI가 SVG 보안과 대비를 검사한 뒤 병합 시 자동 배포합니다.',
-        copyPrPrompt: 'PR 프롬프트 복사', readGuide: '기여 가이드 →',
+        copyPrPrompt: 'PR 프롬프트 복사', readGuide: '기여 가이드',
         copiedPrompt: '복사했습니다. Antigravity에 바로 붙여넣으세요.', copiedCli: '터미널 명령을 복사했습니다.', copiedShare: '링크를 복사했습니다.',
-        signIn: 'Google 로그인', signOut: '로그아웃', upvoteSaved: '추천했습니다.', upvoteRemoved: '취소했습니다.',
+        signIn: 'Google 로그인', signOut: '로그아웃', upvoteSaved: '좋아요를 눌렀습니다.', upvoteRemoved: '취소했습니다.',
+        bookmarkSaved: '북마크에 저장했습니다.', bookmarkRemoved: '북마크에서 제거했습니다.',
       },
       es: {
         brandCount: (n) => `${n} temas`,
-        scopeAll: 'Todos', scopePet: 'Sprites', scopeDual: 'Dual', scopeCommunity: 'Comunidad',
+        scopeAll: 'Todos', scopePet: 'Sprites', scopeDual: 'Dual', scopeCommunity: 'Comunidad', scopeSaved: 'Guardados',
         search: 'Buscar temas o autores…', light: 'Claro', dark: 'Oscuro',
         shelfHeading: 'Temas', linkCreators: 'Autores', linkContribute: 'Enviar PR',
         optFeatured: 'Destacados', optPopular: 'Populares', optNewest: 'Nuevos', optName: 'A–Z',
         showing: (s, t) => s === t ? `${t} temas · elige a la izquierda y pruébalo en vivo` : `${s} de ${t}`,
         authorFilter: (a) => `Autor: @${a}`, clear: 'Limpiar', resetFilters: 'Restablecer', empty: 'No hay temas con ese filtro.',
-        petTag: 'Sprite', tileCopy: 'Copiar prompt', copiedShort: 'Copiado',
-        homeTab: 'Inicio', chatTab: 'Chat', newChat: '+ Nuevo chat', greeting: '¿Qué construimos hoy?',
+        petTag: 'Sprite', tileCopy: 'Copiar', copiedShort: 'Copiado',
+        homeTab: 'Inicio', chatTab: 'Chat', newChat: 'Nuevo chat', greeting: '¿Qué construimos hoy?',
         hintHome: 'Pregunta a Antigravity…', hintChat: 'Seguir…', send: 'Enviar',
-        copyInstall: 'Copiar prompt de instalación', download: 'Descargar .agtheme', share: 'Compartir', source: 'Código',
+        copyInstall: 'Copiar prompt de instalación', download: 'Descargar', share: 'Compartir', source: 'Código',
         tabAi: 'Prompt IA', tabCli: 'Terminal', tabSha: 'SHA-256', copyBtn: 'Copiar',
         installs: (n) => `${n} instalaciones`, creatorsTitle: 'Autores', creatorsSub: 'Pulsa un autor para ver solo sus temas.',
         contributeTitle: 'Envía tu tema',
         contributeDesc: 'Sube tu carpeta en themes/<github-handle>/<theme-slug>/ y abre un PR. CI revisa el SVG y el contraste antes de publicar.',
-        copyPrPrompt: 'Copiar prompt PR', readGuide: 'Guía de envío →',
+        copyPrPrompt: 'Copiar prompt PR', readGuide: 'Guía de envío',
         copiedPrompt: 'Copiado. Pégalo directo en Antigravity.', copiedShare: 'Enlace copiado.',
         signIn: 'Entrar con Google', signOut: 'Salir',
       },
       'pt-BR': {
         brandCount: (n) => `${n} temas`,
-        scopeAll: 'Todos', scopePet: 'Sprites', scopeDual: 'Dual', scopeCommunity: 'Comunidade',
+        scopeAll: 'Todos', scopePet: 'Sprites', scopeDual: 'Dual', scopeCommunity: 'Comunidade', scopeSaved: 'Salvos',
         search: 'Buscar temas ou autores…', light: 'Claro', dark: 'Escuro',
         shelfHeading: 'Temas', linkCreators: 'Autores', linkContribute: 'Enviar PR',
         optFeatured: 'Destaques', optPopular: 'Populares', optNewest: 'Recentes', optName: 'A–Z',
         showing: (s, t) => s === t ? `${t} temas · clique à esquerda para testar ao vivo` : `${s} de ${t}`,
         authorFilter: (a) => `Autor: @${a}`, clear: 'Limpar', resetFilters: 'Limpar', empty: 'Nenhum tema encontrado.',
-        petTag: 'Sprite', tileCopy: 'Copiar prompt', copiedShort: 'Copiado',
-        homeTab: 'Início', chatTab: 'Chat', newChat: '+ Novo chat', greeting: 'O que vamos criar hoje?',
-        copyInstall: 'Copiar prompt de instalação', download: 'Baixar .agtheme', share: 'Compartilhar', source: 'Código',
+        petTag: 'Sprite', tileCopy: 'Copiar', copiedShort: 'Copiado',
+        homeTab: 'Início', chatTab: 'Chat', newChat: 'Novo chat', greeting: 'O que vamos criar hoje?',
+        copyInstall: 'Copiar prompt de instalação', download: 'Baixar', share: 'Compartilhar', source: 'Código',
         tabAi: 'Prompt IA', tabCli: 'Terminal', tabSha: 'SHA-256', copyBtn: 'Copiar',
         installs: (n) => `${n} instalações`, creatorsTitle: 'Autores', creatorsSub: 'Escolha um autor para filtrar seus temas.',
         contributeTitle: 'Envie seu tema',
         contributeDesc: 'Coloque seu tema em themes/<github-handle>/<theme-slug>/ e abra um PR. O CI valida segurança e contraste automaticamente.',
-        copyPrPrompt: 'Copiar prompt de PR', readGuide: 'Guia de envio →',
+        copyPrPrompt: 'Copiar prompt de PR', readGuide: 'Guia de envio',
         copiedPrompt: 'Copiado. Cole direto no Antigravity.', copiedShare: 'Link copiado.',
         signIn: 'Entrar com Google', signOut: 'Sair',
       },
       fr: {
         brandCount: (n) => `${n} thèmes`,
-        scopeAll: 'Tous', scopePet: 'Sprites', scopeDual: 'Dual', scopeCommunity: 'Communauté',
+        scopeAll: 'Tous', scopePet: 'Sprites', scopeDual: 'Dual', scopeCommunity: 'Communauté', scopeSaved: 'Favoris',
         search: 'Rechercher thèmes ou auteurs…', light: 'Clair', dark: 'Sombre',
         shelfHeading: 'Thèmes', linkCreators: 'Auteurs', linkContribute: 'Proposer un PR',
         optFeatured: 'Sélection', optPopular: 'Populaires', optNewest: 'Récents', optName: 'A–Z',
         showing: (s, t) => s === t ? `${t} thèmes · cliquez à gauche pour prévisualiser` : `${s} sur ${t}`,
         authorFilter: (a) => `Auteur : @${a}`, clear: 'Effacer', resetFilters: 'Réinitialiser', empty: 'Aucun thème trouvé.',
-        petTag: 'Sprite', tileCopy: 'Copier le prompt', copiedShort: 'Copié',
-        homeTab: 'Accueil', chatTab: 'Chat', newChat: '+ Nouveau chat', greeting: 'On construit quoi aujourd’hui ?',
-        copyInstall: 'Copier le prompt d’installation', download: 'Télécharger .agtheme', share: 'Partager', source: 'Source',
+        petTag: 'Sprite', tileCopy: 'Copier', copiedShort: 'Copié',
+        homeTab: 'Accueil', chatTab: 'Chat', newChat: 'Nouveau chat', greeting: 'On construit quoi aujourd’hui ?',
+        copyInstall: 'Copier le prompt d’installation', download: 'Télécharger', share: 'Partager', source: 'Source',
         tabAi: 'Prompt IA', tabCli: 'Terminal', tabSha: 'SHA-256', copyBtn: 'Copier',
         installs: (n) => `${n} installations`, creatorsTitle: 'Auteurs', creatorsSub: 'Cliquez sur un auteur pour filtrer ses thèmes.',
         contributeTitle: 'Partager un thème',
         contributeDesc: 'Placez votre thème dans themes/<github-handle>/<theme-slug>/ et ouvrez un PR. La CI vérifie le SVG et le contraste.',
-        copyPrPrompt: 'Copier le prompt PR', readGuide: 'Guide →',
+        copyPrPrompt: 'Copier le prompt PR', readGuide: 'Guide',
         copiedPrompt: 'Copié. Collez directement dans Antigravity.', copiedShare: 'Lien copié.',
         signIn: 'Connexion Google', signOut: 'Déconnexion',
       },
       de: {
         brandCount: (n) => `${n} Themes`,
-        scopeAll: 'Alle', scopePet: 'Sprites', scopeDual: 'Dual', scopeCommunity: 'Community',
+        scopeAll: 'Alle', scopePet: 'Sprites', scopeDual: 'Dual', scopeCommunity: 'Community', scopeSaved: 'Gespeichert',
         search: 'Themes oder Autoren suchen…', light: 'Hell', dark: 'Dunkel',
         shelfHeading: 'Themes', linkCreators: 'Autoren', linkContribute: 'PR senden',
         optFeatured: 'Empfohlen', optPopular: 'Beliebt', optNewest: 'Neu', optName: 'A–Z',
         showing: (s, t) => s === t ? `${t} Themes · links wählen, rechts live testen` : `${s} von ${t}`,
         authorFilter: (a) => `Autor: @${a}`, clear: 'Leeren', resetFilters: 'Zurücksetzen', empty: 'Keine Treffer.',
-        petTag: 'Sprite', tileCopy: 'Prompt kopieren', copiedShort: 'Kopiert',
-        homeTab: 'Start', chatTab: 'Chat', newChat: '+ Neuer Chat', greeting: 'Was bauen wir heute?',
-        copyInstall: 'Install-Prompt kopieren', download: '.agtheme laden', share: 'Teilen', source: 'Quellcode',
+        petTag: 'Sprite', tileCopy: 'Kopieren', copiedShort: 'Kopiert',
+        homeTab: 'Start', chatTab: 'Chat', newChat: 'Neuer Chat', greeting: 'Was bauen wir heute?',
+        copyInstall: 'Install-Prompt kopieren', download: 'Laden', share: 'Teilen', source: 'Quellcode',
         tabAi: 'KI-Prompt', tabCli: 'Terminal', tabSha: 'SHA-256', copyBtn: 'Kopieren',
         installs: (n) => `${n} Installs`, creatorsTitle: 'Autoren', creatorsSub: 'Autor wählen, um nur seine Themes zu zeigen.',
         contributeTitle: 'Theme einreichen',
         contributeDesc: 'Theme unter themes/<github-handle>/<theme-slug>/ ablegen und PR öffnen. CI prüft SVG und Kontrast automatisch.',
-        copyPrPrompt: 'PR-Prompt kopieren', readGuide: 'Anleitung →',
+        copyPrPrompt: 'PR-Prompt kopieren', readGuide: 'Anleitung',
         copiedPrompt: 'Kopiert. Direkt in Antigravity einfügen.', copiedShare: 'Link kopiert.',
         signIn: 'Mit Google anmelden', signOut: 'Abmelden',
       },
       ru: {
         brandCount: (n) => `${n} тем`,
-        scopeAll: 'Все', scopePet: 'Спрайты', scopeDual: 'Свет/Тьма', scopeCommunity: 'Сообщество',
+        scopeAll: 'Все', scopePet: 'Спрайты', scopeDual: 'Свет/Тьма', scopeCommunity: 'Сообщество', scopeSaved: 'Избранное',
         search: 'Поиск тем или авторов…', light: 'Светлая', dark: 'Тёмная',
         shelfHeading: 'Темы', linkCreators: 'Авторы', linkContribute: 'Отправить PR',
         optFeatured: 'Подборка', optPopular: 'Популярные', optNewest: 'Новые', optName: 'А–Я',
         showing: (s, t) => s === t ? `${t} тем · выберите слева для предпросмотра` : `${s} из ${t}`,
         authorFilter: (a) => `Автор: @${a}`, clear: 'Сброс', resetFilters: 'Сбросить', empty: 'Ничего не найдено.',
-        petTag: 'Спрайт', tileCopy: 'Промпт', copiedShort: 'Готово',
-        homeTab: 'Главная', chatTab: 'Чат', newChat: '+ Новый чат', greeting: 'Что собираем сегодня?',
-        copyInstall: 'Скопировать промпт установки', download: 'Скачать .agtheme', share: 'Ссылка', source: 'Код',
+        petTag: 'Спрайт', tileCopy: 'Копия', copiedShort: 'Готово',
+        homeTab: 'Главная', chatTab: 'Чат', newChat: 'Новый чат', greeting: 'Что собираем сегодня?',
+        copyInstall: 'Скопировать промпт установки', download: 'Скачать', share: 'Ссылка', source: 'Код',
         tabAi: 'AI промпт', tabCli: 'Терминал', tabSha: 'SHA-256', copyBtn: 'Копировать',
         installs: (n) => `${n} уст.`, creatorsTitle: 'Авторы', creatorsSub: 'Нажмите на автора, чтобы увидеть его темы.',
         contributeTitle: 'Добавить свою тему',
         contributeDesc: 'Положите тему в themes/<github-handle>/<theme-slug>/ и откройте PR. CI проверит SVG и контраст.',
-        copyPrPrompt: 'Скопировать PR-промпт', readGuide: 'Инструкция →',
+        copyPrPrompt: 'Скопировать PR-промпт', readGuide: 'Инструкция',
         copiedPrompt: 'Скопировано. Вставьте в чат Antigravity.', copiedShare: 'Ссылка скопирована.',
         signIn: 'Войти через Google', signOut: 'Выйти',
       },
       id: {
         brandCount: (n) => `${n} tema`,
-        scopeAll: 'Semua', scopePet: 'Sprite', scopeDual: 'Dual', scopeCommunity: 'Komunitas',
+        scopeAll: 'Semua', scopePet: 'Sprite', scopeDual: 'Dual', scopeCommunity: 'Komunitas', scopeSaved: 'Tersimpan',
         search: 'Cari tema atau pembuat…', light: 'Terang', dark: 'Gelap',
         shelfHeading: 'Daftar Tema', linkCreators: 'Pembuat', linkContribute: 'Kirim PR',
         optFeatured: 'Pilihan', optPopular: 'Populer', optNewest: 'Terbaru', optName: 'A–Z',
         showing: (s, t) => s === t ? `${t} tema · klik di kiri untuk pratinjau langsung` : `${s} dari ${t}`,
         authorFilter: (a) => `Pembuat: @${a}`, clear: 'Hapus', resetFilters: 'Reset', empty: 'Tidak ada tema yang cocok.',
-        petTag: 'Sprite', tileCopy: 'Salin prompt', copiedShort: 'Disalin',
-        homeTab: 'Beranda', chatTab: 'Obrolan', newChat: '+ Obrolan baru', greeting: 'Mau bangun apa hari ini?',
-        copyInstall: 'Salin Prompt Instalasi', download: 'Unduh .agtheme', share: 'Bagikan', source: 'Sumber',
+        petTag: 'Sprite', tileCopy: 'Salin', copiedShort: 'Disalin',
+        homeTab: 'Beranda', chatTab: 'Obrolan', newChat: 'Obrolan baru', greeting: 'Mau bangun apa hari ini?',
+        copyInstall: 'Salin Prompt Instalasi', download: 'Unduh', share: 'Bagikan', source: 'Sumber',
         tabAi: 'Prompt AI', tabCli: 'Terminal', tabSha: 'SHA-256', copyBtn: 'Salin',
         installs: (n) => `${n} pasang`, creatorsTitle: 'Pembuat', creatorsSub: 'Pilih pembuat untuk melihat karyanya.',
         contributeTitle: 'Kirim temamu',
         contributeDesc: 'Simpan tema di themes/<github-handle>/<theme-slug>/ lalu buka PR. CI mengecek keamanan SVG dan kontras otomatis.',
-        copyPrPrompt: 'Salin prompt PR', readGuide: 'Panduan →',
+        copyPrPrompt: 'Salin prompt PR', readGuide: 'Panduan',
         copiedPrompt: 'Tersalin. Tempel langsung ke Antigravity.', copiedShare: 'Tautan disalin.',
         signIn: 'Masuk Google', signOut: 'Keluar',
       },
       vi: {
         brandCount: (n) => `${n} giao diện`,
-        scopeAll: 'Tất cả', scopePet: 'Sprite', scopeDual: 'Sáng/Tối', scopeCommunity: 'Cộng đồng',
+        scopeAll: 'Tất cả', scopePet: 'Sprite', scopeDual: 'Sáng/Tối', scopeCommunity: 'Cộng đồng', scopeSaved: 'Đã lưu',
         search: 'Tìm giao diện hoặc tác giả…', light: 'Sáng', dark: 'Tối',
         shelfHeading: 'Giao diện', linkCreators: 'Tác giả', linkContribute: 'Gửi PR',
         optFeatured: 'Nổi bật', optPopular: 'Phổ biến', optNewest: 'Mới nhất', optName: 'A–Z',
         showing: (s, t) => s === t ? `${t} bộ · chọn bên trái để xem trực tiếp` : `${s} / ${t}`,
         authorFilter: (a) => `Tác giả: @${a}`, clear: 'Xóa', resetFilters: 'Đặt lại', empty: 'Không có giao diện phù hợp.',
-        petTag: 'Sprite', tileCopy: 'Chép prompt', copiedShort: 'Đã chép',
-        homeTab: 'Trang chính', chatTab: 'Trò chuyện', newChat: '+ Cuộc trò chuyện mới', greeting: 'Hôm nay làm gì nào?',
-        copyInstall: 'Chép prompt cài đặt AI', download: 'Tải .agtheme', share: 'Chia sẻ', source: 'Mã nguồn',
+        petTag: 'Sprite', tileCopy: 'Chép', copiedShort: 'Đã chép',
+        homeTab: 'Trang chính', chatTab: 'Trò chuyện', newChat: 'Cuộc trò chuyện mới', greeting: 'Hôm nay làm gì nào?',
+        copyInstall: 'Chép prompt cài đặt AI', download: 'Tải về', share: 'Chia sẻ', source: 'Mã nguồn',
         tabAi: 'Prompt AI', tabCli: 'Terminal', tabSha: 'SHA-256', copyBtn: 'Chép',
         installs: (n) => `${n} lượt cài`, creatorsTitle: 'Tác giả', creatorsSub: 'Chọn một tác giả để xem riêng giao diện của họ.',
         contributeTitle: 'Gửi giao diện của bạn',
         contributeDesc: 'Đặt giao diện vào themes/<github-handle>/<theme-slug>/ rồi mở PR. CI sẽ tự kiểm tra SVG và độ tương phản.',
-        copyPrPrompt: 'Chép prompt PR', readGuide: 'Hướng dẫn →',
+        copyPrPrompt: 'Chép prompt PR', readGuide: 'Hướng dẫn',
         copiedPrompt: 'Đã chép. Dán thẳng vào Antigravity để cài.', copiedShare: 'Đã chép liên kết.',
         signIn: 'Đăng nhập Google', signOut: 'Đăng xuất',
       },
@@ -1971,16 +2341,16 @@
       return 'en';
     }
 
-    const loadLocalUpvotes = () => {
+    const loadStoredSet = (key) => {
       try {
-        const raw = JSON.parse(localStorage.getItem(LOCAL_UPVOTE_STORAGE_KEY) || '[]');
+        const raw = JSON.parse(localStorage.getItem(key) || '[]');
         return new Set(Array.isArray(raw) ? raw : []);
       } catch {
         return new Set();
       }
     };
-    const saveLocalUpvotes = (set) => {
-      try { localStorage.setItem(LOCAL_UPVOTE_STORAGE_KEY, JSON.stringify(Array.from(set))); } catch {}
+    const saveStoredSet = (key, set) => {
+      try { localStorage.setItem(key, JSON.stringify(Array.from(set))); } catch {}
     };
 
     const state = {
@@ -1999,9 +2369,12 @@
       packLocale: '',
       snippetTab: 'ai',
       snippetOpen: false,
-      localUpvotes: loadLocalUpvotes(),
+      localUpvotes: loadStoredSet(LOCAL_UPVOTE_STORAGE_KEY),
+      bookmarks: loadStoredSet(LOCAL_BOOKMARK_STORAGE_KEY),
       cloudUpvotes: new Map(),
       cloudUserUpvotes: new Set(),
+      cloudUserBookmarks: null,
+      cloudUser: null,
       cloudBackend: null,
       packCache: new Map(),
     };
@@ -2075,12 +2448,29 @@
     }
 
     let toastTimer = null;
-    function showToast(msg) {
+    function showToast(msg, kind = 'ok') {
       const el = $('toast');
-      el.textContent = msg;
+      const icon = kind === 'like'
+        ? ICON_SVG.heart(true)
+        : kind === 'save'
+          ? ICON_SVG.bookmark(true)
+          : kind === 'info'
+            ? ICON_SVG.infoCircle
+            : ICON_SVG.checkCircle;
+      el.dataset.kind = kind;
+      el.innerHTML = `${icon}<span>${escapeHtml(msg)}</span>`;
       el.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    function pulseIcon(el, cls = 'is-pop') {
+      if (!el) return;
+      el.classList.remove(cls);
+      void el.offsetWidth;
+      el.classList.add(cls);
+      clearTimeout(el._popTimer);
+      el._popTimer = setTimeout(() => el.classList.remove(cls), 380);
     }
 
     async function copyText(str, okMsg, triggerBtn = null) {
@@ -2096,16 +2486,17 @@
         document.execCommand('copy');
         ta.remove();
       }
-      showToast(okMsg);
+      showToast(okMsg, 'ok');
       if (triggerBtn) {
         const prevHtml = triggerBtn.dataset.origHtml || triggerBtn.innerHTML;
         triggerBtn.dataset.origHtml = prevHtml;
         triggerBtn.classList.add('is-copied');
-        triggerBtn.textContent = `✓ ${T().copiedShort}`;
+        triggerBtn.innerHTML = `${ICON_SVG.check}<span>${escapeHtml(T().copiedShort)}</span>`;
         clearTimeout(triggerBtn._copyTimer);
         triggerBtn._copyTimer = setTimeout(() => {
           triggerBtn.classList.remove('is-copied');
-          triggerBtn.innerHTML = prevHtml;
+          triggerBtn.innerHTML = triggerBtn.dataset.origHtml || prevHtml;
+          delete triggerBtn.dataset.origHtml;
         }, 1600);
       }
     }
@@ -2127,37 +2518,42 @@
       return field === 'name' ? theme.display_name : theme.description;
     }
 
-    function resolveArchiveUrl(theme) {
+    const GITHUB_REPO_URL = 'https://github.com/yuzhiqiang1993/antigravity-themes';
+    const CDN_BASE_URL = 'https://cdn.jsdelivr.net/gh/yuzhiqiang1993/antigravity-themes@main';
+    const RAW_BASE_URL = 'https://raw.githubusercontent.com/yuzhiqiang1993/antigravity-themes/main';
+
+    function resolveArchiveUrls(theme) {
       const rel = String(theme.archive_path || `dist/${theme.id}.agtheme`).replace(/^\.?\//, '');
-      const isLocal = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname);
-      if (!isLocal && (location.protocol === 'http:' || location.protocol === 'https:')) {
-        return new URL(`./${rel}`, location.href).href;
-      }
-      return `https://yuzhiqiang1993.github.io/antigravity-themes/${rel}`;
+      return {
+        cdn: `${CDN_BASE_URL}/${rel}`,
+        raw: `${RAW_BASE_URL}/${rel}`,
+      };
     }
 
     function buildInstallPrompt(theme, lang = state.lang) {
-      const archiveUrl = resolveArchiveUrl(theme);
+      const { cdn, raw } = resolveArchiveUrls(theme);
       const name = resolveThemeText(theme, 'name', lang);
+      const uid = theme.uid || theme.id;
+      const winDir = `%USERPROFILE%\\.gemini\\config\\plugins\\${theme.id}\\`;
       if (lang === 'zh-CN') {
-        return `帮我装一下 Antigravity 主题「${name}」：下载 ${archiveUrl}，校验 SHA-256（${theme.sha256}），解压到 ~/.gemini/config/plugins/${theme.id}/，装完告诉我怎么在 Settings > Appearance > Preset 里切换。`;
+        return `参考 ${GITHUB_REPO_URL} 的 AGENTS.md，帮我安装 Antigravity 主题「${name}」（${uid}）：下载 .agtheme（标准 ZIP 包，主源 ${cdn}，备用 ${raw}；若已更新请以仓库 registry.json 最新版本和哈希为准），先校验 SHA-256（${theme.sha256}，不匹配则中止），安全解压到 ~/.gemini/config/plugins/${theme.id}/（Windows 为 ${winDir}），并按我当前语言应用 plugin.json 中的 i18n 名称与壁纸，装完告诉我如何在 Settings → Appearance → Preset 里切换。`;
       }
       if (lang === 'zh-TW') {
-        return `幫我安裝 Antigravity 主題「${name}」：下載 ${archiveUrl}，校驗 SHA-256（${theme.sha256}），解壓到 ~/.gemini/config/plugins/${theme.id}/，完成後告訴我怎麼在 Settings > Appearance > Preset 切換。`;
+        return `參考 ${GITHUB_REPO_URL} 的 AGENTS.md，幫我安裝 Antigravity 主題「${name}」（${uid}）：下載 .agtheme（標準 ZIP 檔，主源 ${cdn}，備用 ${raw}；若有新版請以倉庫 registry.json 為準），先校驗 SHA-256（${theme.sha256}，不符則中止），安全解壓至 ~/.gemini/config/plugins/${theme.id}/（Windows 為 ${winDir}），並依目前語言套用 plugin.json 的 i18n 設定，完成後告訴我如何在 Settings → Appearance → Preset 切換。`;
       }
       if (lang === 'ja') {
-        return `Antigravity テーマ「${name}」をインストールしてください。${archiveUrl} をダウンロードし、SHA-256（${theme.sha256}）を確認した上で ~/.gemini/config/plugins/${theme.id}/ に展開し、Settings > Appearance > Preset での切り替え方法を教えてください。`;
+        return `${GITHUB_REPO_URL} の AGENTS.md に従って、Antigravity テーマ「${name}」（${uid}）をインストールしてください。.agtheme（標準 ZIP、優先 ${cdn}、予備 ${raw}、更新時は registry.json の最新版を参照）をダウンロードし、SHA-256（${theme.sha256}）を検証（不一致なら中止）した上で ~/.gemini/config/plugins/${theme.id}/（Windows は ${winDir}）に安全展開し、plugin.json の対応する i18n があれば適用後、Settings → Appearance → Preset での切替手順を教えてください。`;
       }
       if (lang === 'ko') {
-        return `Antigravity 테마 "${name}"을 설치해 주세요: ${archiveUrl}에서 내려받아 SHA-256(${theme.sha256})을 확인한 뒤 ~/.gemini/config/plugins/${theme.id}/에 압축을 풀고, Settings > Appearance > Preset에서 적용하는 법을 알려주세요.`;
+        return `${GITHUB_REPO_URL}의 AGENTS.md에 따라 Antigravity 테마 "${name}"(${uid})를 설치해 주세요. .agtheme(표준 ZIP, 기본 ${cdn}, 예비 ${raw}, 업데이트 시 registry.json 최신본 참조)를 내려받아 SHA-256(${theme.sha256})을 검증(불일치 시 중단)한 뒤 ~/.gemini/config/plugins/${theme.id}/(Windows: ${winDir})에 안전하게 압축 해제하고 plugin.json의 i18n 현지화가 있으면 적용한 다음, Settings → Appearance → Preset에서 선택하는 방법을 알려주세요.`;
       }
-      return `Install the "${name}" Antigravity theme plugin from ${archiveUrl} (SHA-256: ${theme.sha256}), extract it into ~/.gemini/config/plugins/${theme.id}/, then tell me how to select it under Settings > Appearance > Preset.`;
+      return `Install the "${name}" (${uid}) Antigravity theme from ${GITHUB_REPO_URL} following AGENTS.md: download the .agtheme ZIP from ${cdn} (fallback: ${raw}; if updated, check registry.json for the latest archive and digest), verify SHA-256 matches ${theme.sha256} (abort on mismatch), safely extract into ~/.gemini/config/plugins/${theme.id}/ (${winDir} on Windows), optionally apply matching i18n labels/wallpapers from plugin.json, then tell me how to enable it under Settings → Appearance → Preset.`;
     }
 
     function buildCliCommand(theme) {
-      const archiveUrl = resolveArchiveUrl(theme);
+      const { cdn, raw } = resolveArchiveUrls(theme);
       const tmp = `/tmp/${theme.id}.agtheme`;
-      return `curl -fsSL "${archiveUrl}" -o "${tmp}" && mkdir -p ~/.gemini/config/plugins/${theme.id} && unzip -o "${tmp}" -d ~/.gemini/config/plugins/${theme.id}/ && rm -f "${tmp}"`;
+      return `(curl -fsSL "${cdn}" -o "${tmp}" || curl -fsSL "${raw}" -o "${tmp}") && echo "${theme.sha256}  ${tmp}" | shasum -a 256 -c - && mkdir -p ~/.gemini/config/plugins/${theme.id} && unzip -o "${tmp}" -d ~/.gemini/config/plugins/${theme.id}/ && rm -f "${tmp}"`;
     }
 
     function buildShaCommand(theme) {
@@ -2179,7 +2575,83 @@
       return state.cloudBackend ? state.cloudUserUpvotes.has(uid) : state.localUpvotes.has(uid);
     }
 
-    async function toggleUpvote(uid) {
+    function getActiveBookmarksSet() {
+      return state.cloudUser && state.cloudUserBookmarks instanceof Set ? state.cloudUserBookmarks : state.bookmarks;
+    }
+
+    function isThemeSaved(uid) {
+      return getActiveBookmarksSet().has(uid);
+    }
+
+    function updateSavedBadges() {
+      const count = getActiveBookmarksSet().size;
+      const badge = $('savedCountBadge');
+      const scopeBtn = $('scopeSaved');
+      const mobileBtn = $('btnMobileSaved');
+      if (badge) {
+        badge.textContent = String(count);
+        badge.hidden = count === 0;
+      }
+      if (scopeBtn) {
+        scopeBtn.classList.toggle('has-items', count > 0);
+        const ico = scopeBtn.querySelector('svg');
+        if (ico) {
+          ico.setAttribute('fill', count > 0 || state.scope === 'saved' ? 'currentColor' : 'none');
+        }
+      }
+      if (mobileBtn) {
+        const active = state.scope === 'saved';
+        mobileBtn.setAttribute('aria-pressed', String(active));
+        mobileBtn.style.background = active ? 'var(--save-soft)' : '';
+        mobileBtn.style.color = active || count > 0 ? 'var(--save)' : '';
+        const mIco = mobileBtn.querySelector('svg');
+        if (mIco) mIco.setAttribute('fill', active || count > 0 ? 'currentColor' : 'none');
+      }
+    }
+
+    async function toggleBookmark(uid, triggerEl = null) {
+      const t = T();
+      const activeSet = getActiveBookmarksSet();
+      const willSave = !activeSet.has(uid);
+
+      // Always mirror locally for instant feedback & anonymous persistence
+      if (willSave) {
+        state.bookmarks.add(uid);
+        if (state.cloudUserBookmarks instanceof Set) state.cloudUserBookmarks.add(uid);
+      } else {
+        state.bookmarks.delete(uid);
+        if (state.cloudUserBookmarks instanceof Set) state.cloudUserBookmarks.delete(uid);
+      }
+      saveStoredSet(LOCAL_BOOKMARK_STORAGE_KEY, state.bookmarks);
+      updateSavedBadges();
+      renderCatalog();
+      updateStageSaveBtn();
+      showToast(willSave ? t.bookmarkSaved : t.bookmarkRemoved, willSave ? 'save' : 'info');
+      if (willSave) {
+        const targetBtn = triggerEl?.id === 'btnStageSave'
+          ? $('btnStageSave')
+          : document.querySelector(`.tile-save-btn[data-uid="${CSS.escape(uid)}"]`);
+        pulseIcon(targetBtn, 'is-pop-save');
+        if (uid === state.activeUid) pulseIcon($('btnStageSave'), 'is-pop-save');
+      }
+
+      if (state.cloudUser && state.cloudBackend && typeof state.cloudBackend.toggleBookmark === 'function') {
+        try {
+          const res = await state.cloudBackend.toggleBookmark(uid, willSave);
+          if (res && typeof res.saved === 'boolean' && state.cloudUserBookmarks instanceof Set) {
+            if (res.saved) state.cloudUserBookmarks.add(uid);
+            else state.cloudUserBookmarks.delete(uid);
+            updateSavedBadges();
+            renderCatalog();
+            updateStageSaveBtn();
+          }
+        } catch (err) {
+          console.warn('Cloud bookmark sync failed (kept locally):', err);
+        }
+      }
+    }
+
+    async function toggleUpvote(uid, triggerEl = null) {
       const t = T();
       if (state.cloudBackend && typeof state.cloudBackend.toggleUpvote === 'function') {
         try {
@@ -2190,23 +2662,34 @@
             else state.cloudUserUpvotes.delete(uid);
             renderCatalog();
             updateStageUpvoteBtn();
-            showToast(res.upvoted ? t.upvoteSaved : t.upvoteRemoved);
+            if (res.upvoted) {
+              const tileBtn = document.querySelector(`.tile-like-btn[data-uid="${CSS.escape(uid)}"]`);
+              pulseIcon(tileBtn, 'is-pop');
+              if (uid === state.activeUid) pulseIcon($('btnStageUpvote'), 'is-pop');
+            }
+            showToast(res.upvoted ? t.upvoteSaved : t.upvoteRemoved, res.upvoted ? 'like' : 'info');
           }
         } catch (err) {
-          showToast(String(err?.message || err));
+          showToast(String(err?.message || err), 'info');
         }
         return;
       }
-      if (state.localUpvotes.has(uid)) {
-        state.localUpvotes.delete(uid);
-        showToast(t.upvoteRemoved);
-      } else {
+      const willLike = !state.localUpvotes.has(uid);
+      if (willLike) {
         state.localUpvotes.add(uid);
-        showToast(t.upvoteSaved);
+        showToast(t.upvoteSaved, 'like');
+      } else {
+        state.localUpvotes.delete(uid);
+        showToast(t.upvoteRemoved, 'info');
       }
-      saveLocalUpvotes(state.localUpvotes);
+      saveStoredSet(LOCAL_UPVOTE_STORAGE_KEY, state.localUpvotes);
       renderCatalog();
       updateStageUpvoteBtn();
+      if (willLike) {
+        const tileBtn = document.querySelector(`.tile-like-btn[data-uid="${CSS.escape(uid)}"]`);
+        pulseIcon(tileBtn, 'is-pop');
+        if (uid === state.activeUid) pulseIcon($('btnStageUpvote'), 'is-pop');
+      }
     }
 
     function findThemeByKey(key) {
@@ -2226,6 +2709,7 @@
         if (state.scope === 'community' && isOfficialTheme(th)) return false;
         if (state.scope === 'pet' && !th.has_composer_pet) return false;
         if (state.scope === 'dual' && !(th.has_light && th.has_dark)) return false;
+        if (state.scope === 'saved' && !getActiveBookmarksSet().has(th.uid)) return false;
         if (state.author) {
           const a = (th.author?.github || th.author_key || '').toLowerCase();
           if (a !== state.author.toLowerCase()) return false;
@@ -2296,7 +2780,19 @@
       };
     }
 
+    function restoreCopiedButtons() {
+      document.querySelectorAll('.is-copied').forEach((btn) => {
+        clearTimeout(btn._copyTimer);
+        btn.classList.remove('is-copied');
+        if (btn.dataset.origHtml) {
+          btn.innerHTML = btn.dataset.origHtml;
+          delete btn.dataset.origHtml;
+        }
+      });
+    }
+
     function applyLocaleStatic() {
+      restoreCopiedButtons();
       const t = T();
       document.documentElement.lang = state.lang;
       document.documentElement.dataset.mode = state.pageMode;
@@ -2306,6 +2802,9 @@
       $('scopePet').textContent = t.scopePet;
       $('scopeDual').textContent = t.scopeDual;
       $('scopeCommunity').textContent = t.scopeCommunity;
+      $('scopeSavedLabel').textContent = t.scopeSaved;
+      $('btnMobileSaved').title = t.scopeSaved;
+      $('btnMobileSaved').setAttribute('aria-label', t.scopeSaved);
       $('searchInput').placeholder = t.search;
       $('searchInputMobile').placeholder = t.search;
       const modeBtn = $('btnPageMode');
@@ -2314,8 +2813,8 @@
       modeBtn.setAttribute('aria-label', isPageDark ? t.light : t.dark);
       modeBtn.title = isPageDark ? t.light : t.dark;
       $('iconPageMode').innerHTML = isPageDark
-        ? '<circle cx="10" cy="10" r="3.6"/><path d="M10 2.2v1.6M10 16.2v1.6M3.8 10H2.2M17.8 10h-1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M15.5 4.5l-1.1 1.1M5.6 14.4l-1.1 1.1"/>'
-        : '<path d="M16.5 11.4A6.5 6.5 0 1 1 8.6 3.5a5.2 5.2 0 0 0 7.9 7.9Z"/>';
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
       $('langSelect').value = state.lang;
 
       $('shelfHeading').textContent = t.shelfHeading;
@@ -2327,11 +2826,11 @@
       $('optName').textContent = t.optName;
       $('btnClearAuthor').textContent = t.clear;
 
-      $('stageLight').textContent = t.light;
-      $('stageDark').textContent = t.dark;
-      $('tabHome').textContent = t.homeTab;
-      $('tabChat').textContent = t.chatTab;
-      $('sbNew').textContent = t.newChat;
+      $('stageLightLabel').textContent = t.light;
+      $('stageDarkLabel').textContent = t.dark;
+      $('tabHomeLabel').textContent = t.homeTab;
+      $('tabChatLabel').textContent = t.chatTab;
+      $('sbNewLabel').textContent = t.newChat;
       const sbItems = t.sbItems || I18N_BASE.en.sbItems;
       const sbStatus = t.sbStatus || I18N_BASE.en.sbStatus;
       $('sbItem1').textContent = sbItems[0];
@@ -2349,25 +2848,27 @@
       $('sampleAssistantLead').innerHTML = t.assistantLead;
       $('lblSpriteStage').textContent = t.lblSpriteStage;
       $('lblPackLocale').textContent = t.lblPackLocale;
-      $('btnCopyPrompt').textContent = t.copyInstall;
-      $('btnDownload').textContent = t.download;
-      $('btnCopyShare').textContent = t.share;
-      $('btnSource').textContent = t.source;
-      $('snipTabAi').textContent = t.tabAi;
-      $('snipTabCli').textContent = t.tabCli;
-      $('snipTabSha').textContent = t.tabSha;
-      $('btnCopySnippet').textContent = t.copyBtn;
-      $('mobileBrowseCount').textContent = t.browseHint;
-      $('mobileBrowseLink').textContent = t.browseAll(state.themes.length || 21);
+      $('btnCopyPromptLabel').textContent = t.copyInstall;
+      $('btnDownloadLabel').textContent = t.download;
+      $('btnDownload').title = t.downloadTitle || t.download;
+      $('btnCopyShareLabel').textContent = t.share;
+      $('btnSourceLabel').textContent = t.source;
+      $('snipTabAiLabel').textContent = t.tabAi;
+      $('snipTabCliLabel').textContent = t.tabCli;
+      $('snipTabShaLabel').textContent = t.tabSha;
+      $('btnCopySnippetLabel').textContent = t.copyBtn;
+      $('mobileBrowseLinkLabel').textContent = t.browseAll(state.themes.length || 21);
 
       $('creatorsTitle').textContent = t.creatorsTitle;
       $('contributeTitle').textContent = t.contributeTitle;
       $('contributeDesc').textContent = t.contributeDesc;
       $('prPromptText').textContent = t.prPrompt;
-      $('btnCopyPrPrompt').textContent = t.copyPrPrompt;
-      $('linkContributing').textContent = t.readGuide;
+      $('btnCopyPrPromptLabel').textContent = t.copyPrPrompt;
+      $('linkContributingLabel').textContent = t.readGuide;
       $('linkContributing').href = t.guideHref;
       $('footerNote').textContent = t.footerNote;
+      updateSavedBadges();
+      updateStageSaveBtn();
     }
 
     function renderCatalog() {
@@ -2387,12 +2888,14 @@
       document.querySelectorAll('[data-scope]').forEach((btn) => {
         btn.setAttribute('aria-pressed', String(btn.dataset.scope === state.scope));
       });
+      updateSavedBadges();
 
       const grid = $('catalogGrid');
       if (list.length === 0) {
+        const emptyText = state.scope === 'saved' && !state.query && !state.author ? (t.emptySaved || t.empty) : t.empty;
         grid.innerHTML = `
           <div class="empty-state">
-            <p>${escapeHtml(t.empty)}</p>
+            <p>${escapeHtml(emptyText)}</p>
             <button type="button" class="btn" id="btnResetFilters">${escapeHtml(t.resetFilters)}</button>
           </div>
         `;
@@ -2402,7 +2905,10 @@
           state.author = '';
           $('searchInput').value = '';
           $('searchInputMobile').value = '';
+          updateSearchClearButtons();
           renderCatalog();
+          renderCreators();
+          renderLiveStage();
         });
         return;
       }
@@ -2424,6 +2930,7 @@
         const authorName = th.author?.github ? `@${th.author.github}` : (th.author?.name || 'Community');
         const upvotes = getThemeUpvotes(th);
         const upvoted = isThemeUpvoted(th.uid);
+        const saved = isThemeSaved(th.uid);
         const miniCardBg = prev.card || prev.surface || (tileMode === 'dark' ? 'rgba(18, 24, 38, 0.88)' : 'rgba(255, 255, 255, 0.90)');
         const miniBorder = prev.border || (tileMode === 'dark' ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.14)');
         const miniFg = prev.foreground || (tileMode === 'dark' ? '#f8fafc' : '#0f172a');
@@ -2443,23 +2950,25 @@
             <div class="tile-row-1">
               <div class="tile-title-group">
                 <button type="button" class="tile-name" data-action="select" data-uid="${escapeHtml(th.uid)}">${escapeHtml(title)}</button>
-                ${th.has_composer_pet ? `<span class="tile-pet-tag">${escapeHtml(t.petTag)}</span>` : ''}
+                ${th.has_composer_pet ? `<span class="tile-pet-tag">${ICON_SVG.spritePet}<span>${escapeHtml(t.petTag)}</span></span>` : ''}
               </div>
               <span class="tile-swatches" aria-hidden="true">
                 ${swatches.map((c) => `<i class="dot" style="background:${escapeHtml(c)}"></i>`).join('')}
               </span>
             </div>
             <div class="tile-row-2">
-              <span class="tile-meta">
+              <span class="tile-meta" title="${escapeHtml(authorName)}">
                 <span class="tile-author">${escapeHtml(authorName)}</span>
               </span>
               <div class="tile-quick">
-                <button type="button" class="tile-like-btn${upvoted ? ' is-upvoted' : ''}" data-action="upvote" data-uid="${escapeHtml(th.uid)}" aria-pressed="${upvoted}" aria-label="Upvote ${escapeHtml(title)}">
-                  <span aria-hidden="true">▲</span><span>${upvotes}</span>
+                <button type="button" class="tile-like-btn${upvoted ? ' is-upvoted' : ''}" data-action="upvote" data-uid="${escapeHtml(th.uid)}" aria-pressed="${upvoted}" aria-label="${escapeHtml(upvoted ? t.liked : t.like)} ${escapeHtml(title)}" title="${escapeHtml(upvoted ? t.liked : t.like)}">
+                  ${ICON_SVG.heart(upvoted)}<span>${upvotes}</span>
+                </button>
+                <button type="button" class="tile-save-btn${saved ? ' is-saved' : ''}" data-action="save" data-uid="${escapeHtml(th.uid)}" aria-pressed="${saved}" aria-label="${escapeHtml(saved ? t.saved : t.save)} ${escapeHtml(title)}" title="${escapeHtml(saved ? t.saved : t.save)}">
+                  ${ICON_SVG.bookmark(saved)}
                 </button>
                 <button type="button" class="tile-copy-btn" data-action="copy" data-uid="${escapeHtml(th.uid)}" title="${escapeHtml(t.copyInstall)}">
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1.5 1.5 0 0 0-1.5-1.5h-5.5a1.5 1.5 0 0 0-1.5 1.5v5.5a1.5 1.5 0 0 0 1.5 1.5h2"/></svg>
-                  <span>${escapeHtml(t.tileCopy)}</span>
+                  ${ICON_SVG.copy}<span>${escapeHtml(t.tileCopy)}</span>
                 </button>
               </div>
             </div>
@@ -2483,7 +2992,10 @@
             copyText(buildInstallPrompt(th), t.copiedPrompt, el);
           } else if (action === 'upvote') {
             e.stopPropagation();
-            toggleUpvote(th.uid);
+            toggleUpvote(th.uid, el);
+          } else if (action === 'save') {
+            e.stopPropagation();
+            toggleBookmark(th.uid, el);
           }
         });
       });
@@ -2607,11 +3119,27 @@
     function updateStageUpvoteBtn() {
       const th = findThemeByKey(state.activeUid);
       if (!th) return;
+      const t = T();
       const btn = $('btnStageUpvote');
       const up = isThemeUpvoted(th.uid);
       btn.classList.toggle('is-upvoted', up);
       btn.setAttribute('aria-pressed', String(up));
-      btn.innerHTML = `<span aria-hidden="true">▲</span><span>${getThemeUpvotes(th)}</span>`;
+      btn.title = up ? t.liked : t.like;
+      btn.setAttribute('aria-label', `${up ? t.liked : t.like} (${getThemeUpvotes(th)})`);
+      btn.innerHTML = `${ICON_SVG.heart(up)}<span>${getThemeUpvotes(th)}</span>`;
+    }
+
+    function updateStageSaveBtn() {
+      const btn = $('btnStageSave');
+      if (!btn) return;
+      const th = findThemeByKey(state.activeUid);
+      const t = T();
+      const saved = th ? isThemeSaved(th.uid) : false;
+      btn.classList.toggle('is-saved', saved);
+      btn.setAttribute('aria-pressed', String(saved));
+      btn.title = saved ? t.saved : t.save;
+      btn.setAttribute('aria-label', saved ? t.saved : t.save);
+      btn.innerHTML = ICON_SVG.bookmark(saved);
     }
 
     function updateSnippetBox() {
@@ -2624,7 +3152,7 @@
       $('snippetPre').hidden = !state.snippetOpen;
       $('btnCopySnippet').hidden = !state.snippetOpen;
       $('btnToggleSnippet').setAttribute('aria-expanded', String(state.snippetOpen));
-      $('btnToggleSnippet').textContent = state.snippetOpen ? t.inspectHide : t.inspectShow;
+      $('btnToggleSnippetLabel').textContent = state.snippetOpen ? t.inspectHide : t.inspectShow;
       $('snippetPre').textContent = state.snippetTab === 'cli'
         ? buildCliCommand(th)
         : state.snippetTab === 'sha'
@@ -2683,6 +3211,7 @@
       $('stageAuthorBtn').addEventListener('click', () => filterByAuthor(handle));
 
       updateStageUpvoteBtn();
+      updateStageSaveBtn();
       updateSnippetBox();
 
       const pack = await loadPackDetails(theme);
@@ -2841,7 +3370,8 @@
       $('creatorsGrid').innerHTML = sorted.map((c, i) => {
         const handle = c.github || c.id;
         const label = c.github ? `@${c.github}` : c.name;
-        const rankPrefix = !c.is_official && c.community_rank ? `#${c.community_rank} ` : '';
+        const isActive = state.author && state.author.toLowerCase() === String(handle || '').toLowerCase();
+        const rankHtml = !c.is_official && c.community_rank ? `<span class="creator-rank">#${c.community_rank}</span>` : '';
         const avatar = c.github ? `https://avatars.githubusercontent.com/${encodeURIComponent(c.github)}?s=96` : (c.avatar_url || '');
         const initial = escapeHtml((c.github || c.name || '?').slice(0, 1).toUpperCase());
         const [bgTone, fgTone] = avatarTones[i % avatarTones.length];
@@ -2849,13 +3379,13 @@
           ? `${t.creatorOfficial} · ${c.theme_count || 0} ${isZhLang() ? '套' : 'themes'}`
           : t.creatorStats(c.theme_count || 0, c.downloads || 0, c.score || 0, false);
         return `
-          <button type="button" class="creator-row" data-author="${escapeHtml(handle)}">
+          <button type="button" class="creator-row${isActive ? ' is-active' : ''}" data-author="${escapeHtml(handle)}" aria-pressed="${Boolean(isActive)}">
             <span class="creator-avatar-wrap" style="background:${bgTone};color:${fgTone}">
               <span>${initial}</span>
               ${avatar ? `<img class="creator-avatar-img" src="${escapeHtml(avatar)}" alt="${escapeHtml(label)}" loading="lazy" onload="this.classList.add('loaded')" onerror="this.remove()"/>` : ''}
             </span>
             <div class="creator-info">
-              <div class="creator-name">${escapeHtml(rankPrefix + label)}</div>
+              <div class="creator-name">${rankHtml}${escapeHtml(label)}</div>
               <div class="creator-stats">${escapeHtml(stats)}</div>
             </div>
           </button>
@@ -2871,6 +3401,7 @@
       state.author = handle || '';
       state.scope = 'all';
       renderCatalog();
+      renderCreators();
       renderLiveStage();
       $('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -2955,22 +3486,53 @@
     }
 
     /* Optional Cloud Run + Firestore bridge (activates cleanly only when injected by cloud-run/server.js) */
+    let mergedBookmarksForUid = '';
+    function mergeLocalBookmarksToCloud(user, cloudBookmarks) {
+      if (!user?.uid || !state.cloudBackend?.toggleBookmark || mergedBookmarksForUid === user.uid) return;
+      mergedBookmarksForUid = user.uid;
+      const missingInCloud = Array.from(state.bookmarks).filter((uid) => !cloudBookmarks.has(uid));
+      for (const uid of missingInCloud) {
+        cloudBookmarks.add(uid);
+        state.cloudBackend.toggleBookmark(uid, true).catch(() => {});
+      }
+    }
+
     window.__AGY_GALLERY_BRIDGE__ = {
       connectCloudBackend(backend) {
         state.cloudBackend = backend;
+        state.cloudUser = backend?.user || null;
         if (backend?.counts && typeof backend.counts === 'object') {
           for (const [k, v] of Object.entries(backend.counts)) state.cloudUpvotes.set(k, Number(v || 0));
         }
         if (Array.isArray(backend?.userUpvotes)) state.cloudUserUpvotes = new Set(backend.userUpvotes);
-        renderAuthButton(backend?.user || null);
+        if (state.cloudUser && Array.isArray(backend?.userBookmarks)) {
+          state.cloudUserBookmarks = new Set(backend.userBookmarks);
+          mergeLocalBookmarksToCloud(state.cloudUser, state.cloudUserBookmarks);
+        } else if (!state.cloudUser) {
+          state.cloudUserBookmarks = null;
+          mergedBookmarksForUid = '';
+        }
+        renderAuthButton(state.cloudUser);
+        updateSavedBadges();
         renderCatalog();
         updateStageUpvoteBtn();
+        updateStageSaveBtn();
       },
-      setUser(user, userUpvotes = []) {
+      setUser(user, userUpvotes = [], userBookmarks = null) {
+        state.cloudUser = user || null;
         state.cloudUserUpvotes = new Set(userUpvotes);
-        renderAuthButton(user);
+        if (state.cloudUser && Array.isArray(userBookmarks)) {
+          state.cloudUserBookmarks = new Set(userBookmarks);
+          mergeLocalBookmarksToCloud(state.cloudUser, state.cloudUserBookmarks);
+        } else if (!state.cloudUser) {
+          state.cloudUserBookmarks = null;
+          mergedBookmarksForUid = '';
+        }
+        renderAuthButton(state.cloudUser);
+        updateSavedBadges();
         renderCatalog();
         updateStageUpvoteBtn();
+        updateStageSaveBtn();
       },
     };
 
@@ -2983,7 +3545,7 @@
         btn.innerHTML = `${user.photoURL ? `<img src="${escapeHtml(user.photoURL)}" alt=""/>` : ''}<span>${escapeHtml(user.displayName || t.signOut)}</span>`;
         btn.title = t.signOut;
       } else {
-        btn.textContent = t.signIn;
+        btn.innerHTML = `${ICON_SVG.googleG}<span>${escapeHtml(t.signIn)}</span>`;
         btn.title = t.signIn;
       }
     }
@@ -3006,22 +3568,31 @@
       renderCatalog();
       renderCreators();
       renderLiveStage();
-      if (pre.key) scrollSelectedTileIntoView(false);
     });
+
+    function updateSearchClearButtons() {
+      const hasVal = state.query.length > 0;
+      $('btnSearchClear').hidden = !hasVal;
+      $('btnSearchClearMobile').hidden = !hasVal;
+    }
 
     const onSearch = (val) => {
       state.query = val;
       $('searchInput').value = val;
       $('searchInputMobile').value = val;
+      updateSearchClearButtons();
       renderCatalog();
       renderLiveStage();
     };
     $('searchInput').addEventListener('input', (e) => onSearch(e.target.value));
     $('searchInputMobile').addEventListener('input', (e) => onSearch(e.target.value));
+    $('btnSearchClear').addEventListener('click', () => { onSearch(''); $('searchInput').focus(); });
+    $('btnSearchClearMobile').addEventListener('click', () => { onSearch(''); $('searchInputMobile').focus(); });
 
     document.querySelectorAll('[data-scope]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.scope = btn.dataset.scope;
+        const nextScope = btn.dataset.scope;
+        state.scope = (btn.id === 'btnMobileSaved' && state.scope === 'saved') ? 'all' : nextScope;
         renderCatalog();
         renderLiveStage();
       });
@@ -3036,6 +3607,7 @@
     $('btnClearAuthor').addEventListener('click', () => {
       state.author = '';
       renderCatalog();
+      renderCreators();
       renderLiveStage();
     });
 
@@ -3045,7 +3617,10 @@
     $('btnNextTheme').addEventListener('click', () => stepTheme(1));
 
     $('btnStageUpvote').addEventListener('click', () => {
-      if (state.activeUid) toggleUpvote(state.activeUid);
+      if (state.activeUid) toggleUpvote(state.activeUid, $('btnStageUpvote'));
+    });
+    $('btnStageSave').addEventListener('click', () => {
+      if (state.activeUid) toggleBookmark(state.activeUid, $('btnStageSave'));
     });
 
     $('btnCopyPrompt').addEventListener('click', () => {
@@ -3067,7 +3642,7 @@
       if (!th) return;
       const t = T();
       const msg = state.snippetTab === 'cli' ? t.copiedCli : state.snippetTab === 'sha' ? t.copiedSha : t.copiedPrompt;
-      copyText($('snippetPre').textContent, msg);
+      copyText($('snippetPre').textContent, msg, $('btnCopySnippet'));
     });
 
     $('btnCopyPrPrompt').addEventListener('click', () => {

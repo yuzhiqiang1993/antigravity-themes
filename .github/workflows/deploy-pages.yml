@@ -36,6 +36,7 @@ jobs:
           rm -rf _site
           mkdir -p _site
           cp site/index.html scripts/theme-locales.mjs _site/
+          if [ -f site/og-cover.png ]; then cp site/og-cover.png _site/og-cover.png; fi
           cp registry.json _site/registry.json
           cp -R themes dist i18n _site/
           touch _site/.nojekyll
