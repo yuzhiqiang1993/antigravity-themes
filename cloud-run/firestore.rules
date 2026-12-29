@@ -3,9 +3,11 @@ rules_version = '2';
 // Assumed Data Model:
 // - Collection themeUpvotes (ID: <author>__<slug>) -> fields: themeUid: string (required, size <= 160), count: int (required, >= 0), updatedAt: timestamp (required). No PII.
 // - Collection userUpvotes (ID: <uid>__<author>__<slug>) -> fields: userId: string (required, immutable, size <= 128), themeUid: string (required, immutable, size <= 160), createdAt: timestamp (required, immutable).
+// - Collection userBookmarks (ID: <uid>__<author>__<slug>) -> fields: userId: string (required, immutable, size <= 128), themeUid: string (required, immutable, size <= 160), createdAt: timestamp (required, immutable).
 // Access Matrix:
-// - Collection themeUpvotes -> get/list: any signed-in user (public aggregate counts for live onSnapshot; anonymous reads served via backend GET /api/upvotes); create/update/delete: server only via Firebase Admin SDK transaction (denied to clients).
+// - Collection themeUpvotes -> get/list: any signed-in user (public aggregate counts for live onSnapshot; anonymous reads served via cached backend GET /api/upvotes); create/update/delete: server only via Firebase Admin SDK transaction (denied to clients).
 // - Collection userUpvotes -> get/list: owner only (resource.data.userId == request.auth.uid, aligned with where('userId', '==', user.uid)); create/update/delete: server only via Firebase Admin SDK transaction (denied to clients).
+// - Collection userBookmarks -> get/list: owner only (resource.data.userId == request.auth.uid, aligned with where('userId', '==', user.uid)); create/update/delete: server only via Firebase Admin SDK transaction (denied to clients).
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -23,6 +25,11 @@ service cloud.firestore {
     }
 
     match /userUpvotes/{voteId} {
+      allow get, list: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    match /userBookmarks/{bookmarkId} {
       allow get, list: if isAuthenticated() && resource.data.userId == request.auth.uid;
       allow create, update, delete: if false;
     }

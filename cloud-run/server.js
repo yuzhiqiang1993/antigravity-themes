@@ -19,6 +19,9 @@ const FIRESTORE_DATABASE_ID = process.env.FIRESTORE_DATABASE_ID || 'antigravity-
 const UPSTREAM_BASE = (process.env.UPSTREAM_BASE || 'https://yuzhiqiang1993.github.io/antigravity-themes').replace(/\/+$/, '');
 
 const CACHE_TTL_MS = Math.max(10_000, Number(process.env.CACHE_TTL_MS || 5 * 60 * 1000));
+const UPVOTE_COUNTS_TTL_MS = Math.max(5_000, Number(process.env.UPVOTE_COUNTS_TTL_MS || 20 * 1000));
+const WRITE_RATE_WINDOW_MS = 60 * 1000;
+const WRITE_RATE_MAX = 30;
 const MAX_CACHE_ENTRIES = 256;
 const MAX_CACHE_BYTES = 64 * 1024 * 1024; // 64 MiB hard cap for 512 MiB Cloud Run instances
 const MAX_SINGLE_CACHE_BYTES = 8 * 1024 * 1024; // 8 MiB per cached asset
@@ -69,13 +72,17 @@ class BoundedTtlCache {
     const entry = this.store.get(key);
     if (!entry) return null;
     if (Date.now() >= entry.expiresAt) {
-      this._deleteKey(key);
       return null;
     }
     // Refresh LRU position
     this.store.delete(key);
     this.store.set(key, entry);
     return entry.value;
+  }
+
+  getStale(key) {
+    const entry = this.store.get(key);
+    return entry ? entry.value : null;
   }
 
   set(key, value) {
@@ -203,6 +210,11 @@ async function fetchAssetWithFallback(cacheKey, upstreamRelPath, localRelPath) {
     }
   }
 
+  const stale = cache.getStale(cacheKey);
+  if (stale) {
+    return { ...stale, source: 'stale' };
+  }
+
   return null;
 }
 
@@ -270,11 +282,22 @@ async function loadSiteHtml() {
     return { html: localHtml, source: 'fallback' };
   }
 
+  const stale = cache.getStale(cacheKey);
+  if (stale?.body) {
+    return { html: stale.body.toString('utf8'), source: 'stale' };
+  }
+
   if (lastKnownGoodSiteHtml) {
-    return { html: lastKnownGoodSiteHtml, source: 'fallback' };
+    return { html: lastKnownGoodSiteHtml, source: 'stale' };
   }
 
   return null;
+}
+
+const RASTER_IMAGE_RE = /\.(?:png|jpe?g|webp)$/i;
+
+function isRasterImagePath(relPath) {
+  return RASTER_IMAGE_RE.test(String(relPath || '').trim());
 }
 
 async function loadRegistryJson() {
@@ -318,7 +341,23 @@ function findThemeInRegistry(registry, queryValue) {
 }
 
 function rewriteThemeMetaTags(html, theme, origin) {
-  if (!theme) return html;
+  const defaultOgImage = `${origin}/og-cover.png`;
+
+  if (!theme) {
+    const safeUrl = escapeHtmlAttr(`${origin}/`);
+    const safeImage = escapeHtmlAttr(defaultOgImage);
+    let out = html;
+    if (!/property="og:url"/i.test(out)) {
+      out = out.replace(
+        /(<meta\s+name="twitter:card"\s+content="[^"]*"\s*\/?>)/i,
+        `$1\n  <meta property="og:url" content="${safeUrl}"/>\n  <meta property="og:image" content="${safeImage}"/>\n  <meta name="twitter:image" content="${safeImage}"/>`,
+      );
+    } else {
+      out = out.replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image" content="${safeImage}"/>`);
+      out = out.replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:image" content="${safeImage}"/>`);
+    }
+    return out;
+  }
 
   const displayName = String(theme.display_name || theme.name || theme.slug || 'Antigravity Theme').trim();
   const description = String(
@@ -327,8 +366,10 @@ function rewriteThemeMetaTags(html, theme, origin) {
   ).trim();
   const title = `${displayName} — Antigravity Themes`;
   const pageUrl = `${origin}/?theme=${encodeURIComponent(theme.slug || theme.uid)}`;
-  const coverPath = String(theme.cover_light_path || theme.cover_path || theme.cover_dark_path || '').replace(/^\/+/, '');
-  const imageUrl = coverPath ? `${origin}/${coverPath}` : '';
+  const rawCoverPath = [theme.cover_light_path, theme.cover_path, theme.cover_dark_path]
+    .map((p) => String(p || '').replace(/^\/+/, ''))
+    .find((p) => isRasterImagePath(p));
+  const imageUrl = rawCoverPath ? `${origin}/${rawCoverPath}` : defaultOgImage;
 
   const safeTitle = escapeHtmlAttr(title);
   const safeDesc = escapeHtmlAttr(description);
@@ -344,12 +385,15 @@ function rewriteThemeMetaTags(html, theme, origin) {
     `<meta property="og:description" content="${safeDesc}"/>`,
   );
 
+  // Strip any existing static og:image / twitter:image before inserting per-theme tags
+  out = out.replace(/\s*<meta\s+(?:property="og:(?:url|image)"|name="twitter:(?:title|description|image)")\s+content="[^"]*"\s*\/?>/gi, '');
+
   const extraTags = [
     `  <meta property="og:url" content="${safeUrl}"/>`,
-    ...(safeImage ? [`  <meta property="og:image" content="${safeImage}"/>`] : []),
+    `  <meta property="og:image" content="${safeImage}"/>`,
     `  <meta name="twitter:title" content="${safeTitle}"/>`,
     `  <meta name="twitter:description" content="${safeDesc}"/>`,
-    ...(safeImage ? [`  <meta name="twitter:image" content="${safeImage}"/>`] : []),
+    `  <meta name="twitter:image" content="${safeImage}"/>`,
   ].join('\n');
 
   out = out.replace(
@@ -380,6 +424,68 @@ function isValidThemeUid(value) {
 
 function toThemeDocId(themeUid) {
   return themeUid.replace(/\//g, '__');
+}
+
+// Short-lived in-memory cache for aggregate upvote counts (eliminates full-collection Firestore reads on anonymous page loads)
+let upvoteCountsCache = { data: null, expiresAt: 0 };
+
+async function getAggregateUpvoteCounts() {
+  const now = Date.now();
+  if (upvoteCountsCache.data && now < upvoteCountsCache.expiresAt) {
+    return { ...upvoteCountsCache.data };
+  }
+  const countsSnap = await db.collection('themeUpvotes').get();
+  const counts = {};
+  countsSnap.forEach((doc) => {
+    const data = doc.data();
+    const uid = typeof data?.themeUid === 'string' ? data.themeUid : '';
+    const count = Math.max(0, Math.floor(Number(data?.count || 0)));
+    if (uid && count > 0) {
+      counts[uid] = count;
+    }
+  });
+  upvoteCountsCache = { data: counts, expiresAt: now + UPVOTE_COUNTS_TTL_MS };
+  return { ...counts };
+}
+
+function patchUpvoteCountsCache(themeUid, nextCount) {
+  if (!upvoteCountsCache.data) return;
+  if (nextCount > 0) {
+    upvoteCountsCache.data[themeUid] = nextCount;
+  } else {
+    delete upvoteCountsCache.data[themeUid];
+  }
+}
+
+// Lightweight per-user in-memory sliding window rate limiter for write endpoints
+const userWriteWindows = new Map();
+
+function checkUserWriteRateLimit(userId) {
+  const now = Date.now();
+  const cutoff = now - WRITE_RATE_WINDOW_MS;
+  const recent = (userWriteWindows.get(userId) || []).filter((ts) => ts > cutoff);
+  if (recent.length >= WRITE_RATE_MAX) {
+    userWriteWindows.set(userId, recent);
+    return false;
+  }
+  recent.push(now);
+  userWriteWindows.set(userId, recent);
+  if (userWriteWindows.size > 1000) {
+    for (const [uid, arr] of userWriteWindows) {
+      if (!arr.length || arr[arr.length - 1] <= cutoff) userWriteWindows.delete(uid);
+    }
+  }
+  return true;
+}
+
+async function verifyThemeExistsInRegistry(themeUid) {
+  const registry = await loadRegistryJson();
+  if (!registry || !Array.isArray(registry.themes) || registry.themes.length === 0) {
+    // Allow gracefully if registry is temporarily unreachable; format check still applies.
+    return true;
+  }
+  const target = themeUid.toLowerCase();
+  return registry.themes.some((t) => String(t?.uid || '').toLowerCase() === target);
 }
 
 function sendProxiedAsset(res, asset, { isAgtheme = false, filename = '' } = {}) {
@@ -437,33 +543,34 @@ app.get('/cloud-bridge.js', async (_req, res) => {
   }
 });
 
-// Upvotes API (Firestore database: antigravity-themes-db)
+// Upvotes & Bookmarks API (Firestore database: antigravity-themes-db)
 app.get('/api/upvotes', async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   try {
-    const countsSnap = await db.collection('themeUpvotes').get();
-    const counts = {};
-    countsSnap.forEach((doc) => {
-      const data = doc.data();
-      const uid = typeof data?.themeUid === 'string' ? data.themeUid : '';
-      const count = Math.max(0, Math.floor(Number(data?.count || 0)));
-      if (uid && count > 0) {
-        counts[uid] = count;
-      }
-    });
+    const counts = await getAggregateUpvoteCounts();
 
     let authenticated = false;
     const userUpvotes = [];
+    const userBookmarks = [];
     const token = extractBearerToken(req);
     if (token) {
       try {
         const decoded = await adminAuth.verifyIdToken(token);
         authenticated = true;
-        const userVotesSnap = await db.collection('userUpvotes').where('userId', '==', decoded.uid).get();
+        const [userVotesSnap, userBookmarksSnap] = await Promise.all([
+          db.collection('userUpvotes').where('userId', '==', decoded.uid).get(),
+          db.collection('userBookmarks').where('userId', '==', decoded.uid).get(),
+        ]);
         userVotesSnap.forEach((doc) => {
           const data = doc.data();
           if (typeof data?.themeUid === 'string' && data.themeUid) {
             userUpvotes.push(data.themeUid);
+          }
+        });
+        userBookmarksSnap.forEach((doc) => {
+          const data = doc.data();
+          if (typeof data?.themeUid === 'string' && data.themeUid) {
+            userBookmarks.push(data.themeUid);
           }
         });
       } catch {
@@ -472,7 +579,7 @@ app.get('/api/upvotes', async (req, res) => {
       }
     }
 
-    return res.status(200).json({ counts, userUpvotes, authenticated });
+    return res.status(200).json({ counts, userUpvotes, userBookmarks, authenticated });
   } catch (err) {
     console.error('GET /api/upvotes failed:', err);
     return res.status(500).json({ error: 'Failed to load upvotes' });
@@ -494,9 +601,16 @@ app.post('/api/upvotes/toggle', async (req, res) => {
     return res.status(401).json({ error: 'Invalid or expired authentication token' });
   }
 
+  if (!checkUserWriteRateLimit(decoded.uid)) {
+    return res.status(429).json({ error: 'Too many requests. Please try again in a moment.' });
+  }
+
   const themeUid = typeof req.body?.themeUid === 'string' ? req.body.themeUid.trim() : '';
   if (!isValidThemeUid(themeUid)) {
     return res.status(400).json({ error: 'Invalid themeUid' });
+  }
+  if (!(await verifyThemeExistsInRegistry(themeUid))) {
+    return res.status(404).json({ error: 'Theme not found in registry' });
   }
 
   const userId = decoded.uid;
@@ -537,6 +651,8 @@ app.post('/api/upvotes/toggle', async (req, res) => {
       return { upvoted: true, count: nextCount };
     });
 
+    patchUpvoteCountsCache(themeUid, result.count);
+
     return res.status(200).json({
       themeUid,
       count: result.count,
@@ -545,6 +661,68 @@ app.post('/api/upvotes/toggle', async (req, res) => {
   } catch (err) {
     console.error('POST /api/upvotes/toggle failed:', err);
     return res.status(500).json({ error: 'Failed to update upvote' });
+  }
+});
+
+app.post('/api/bookmarks/toggle', async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+
+  const token = extractBearerToken(req);
+  if (!token) {
+    return res.status(401).json({ error: 'Sign in with Google to sync bookmarks' });
+  }
+
+  let decoded;
+  try {
+    decoded = await adminAuth.verifyIdToken(token);
+  } catch {
+    return res.status(401).json({ error: 'Invalid or expired authentication token' });
+  }
+
+  if (!checkUserWriteRateLimit(decoded.uid)) {
+    return res.status(429).json({ error: 'Too many requests. Please try again in a moment.' });
+  }
+
+  const themeUid = typeof req.body?.themeUid === 'string' ? req.body.themeUid.trim() : '';
+  if (!isValidThemeUid(themeUid)) {
+    return res.status(400).json({ error: 'Invalid themeUid' });
+  }
+  if (!(await verifyThemeExistsInRegistry(themeUid))) {
+    return res.status(404).json({ error: 'Theme not found in registry' });
+  }
+
+  const desiredSaved = typeof req.body?.saved === 'boolean' ? req.body.saved : null;
+  const userId = decoded.uid;
+  const bookmarkDocId = `${userId}__${toThemeDocId(themeUid)}`;
+  const bookmarkRef = db.collection('userBookmarks').doc(bookmarkDocId);
+
+  try {
+    const result = await db.runTransaction(async (tx) => {
+      const snap = await tx.get(bookmarkRef);
+      const nextSaved = desiredSaved === null ? !snap.exists : desiredSaved;
+      if (nextSaved) {
+        if (!snap.exists) {
+          tx.set(bookmarkRef, {
+            userId,
+            themeUid,
+            createdAt: FieldValue.serverTimestamp(),
+          });
+        }
+        return { saved: true };
+      }
+      if (snap.exists) {
+        tx.delete(bookmarkRef);
+      }
+      return { saved: false };
+    });
+
+    return res.status(200).json({
+      themeUid,
+      saved: result.saved,
+    });
+  } catch (err) {
+    console.error('POST /api/bookmarks/toggle failed:', err);
+    return res.status(500).json({ error: 'Failed to update bookmark' });
   }
 });
 
@@ -557,6 +735,12 @@ app.get('/registry.json', async (_req, res) => {
 
 app.get('/theme-locales.mjs', async (_req, res) => {
   const asset = await fetchAssetWithFallback('theme-locales.mjs', 'theme-locales.mjs', 'scripts/theme-locales.mjs');
+  if (!asset) return res.status(404).type('text/plain').send('Not Found');
+  return sendProxiedAsset(res, asset);
+});
+
+app.get('/og-cover.png', async (_req, res) => {
+  const asset = await fetchAssetWithFallback('og-cover.png', 'og-cover.png', 'site/og-cover.png');
   if (!asset) return res.status(404).type('text/plain').send('Not Found');
   return sendProxiedAsset(res, asset);
 });
@@ -598,14 +782,14 @@ async function handleGalleryPage(req, res) {
     }
 
     let html = siteResult.html;
+    const origin = getRequestOrigin(req);
     const themeQuery = typeof req.query?.theme === 'string' ? req.query.theme.trim() : '';
+    let matched = null;
     if (themeQuery) {
       const registry = await loadRegistryJson();
-      const matched = findThemeInRegistry(registry, themeQuery);
-      if (matched) {
-        html = rewriteThemeMetaTags(html, matched, getRequestOrigin(req));
-      }
+      matched = findThemeInRegistry(registry, themeQuery);
     }
+    html = rewriteThemeMetaTags(html, matched, origin);
 
     html = injectCloudBridge(html);
 

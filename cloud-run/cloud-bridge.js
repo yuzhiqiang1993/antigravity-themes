@@ -27,8 +27,10 @@ let auth = null;
 let db = null;
 let unsubCounts = null;
 let unsubUserVotes = null;
+let unsubUserBookmarks = null;
 let latestCounts = {};
 let latestUserUpvotes = [];
+let latestUserBookmarks = [];
 let latestMappedUser = null;
 
 function handleFirestoreError(error, operationType, path) {
@@ -202,12 +204,17 @@ function cleanupRealtimeListeners() {
     unsubUserVotes();
     unsubUserVotes = null;
   }
+  if (unsubUserBookmarks) {
+    unsubUserBookmarks();
+    unsubUserBookmarks = null;
+  }
 }
 
 function createBackendAdapter() {
   return {
     counts: latestCounts,
     userUpvotes: latestUserUpvotes,
+    userBookmarks: latestUserBookmarks,
     user: latestMappedUser,
     async toggleAuth() {
       if (!auth) return;
@@ -254,6 +261,35 @@ function createBackendAdapter() {
       }
       return { count: payload.count, upvoted: Boolean(payload.upvoted) };
     },
+    async toggleBookmark(themeUid, desiredSaved = null) {
+      const currentUser = auth?.currentUser;
+      if (!currentUser) return null;
+
+      const idToken = await currentUser.getIdToken();
+      const body = desiredSaved === null ? { themeUid } : { themeUid, saved: Boolean(desiredSaved) };
+      const res = await fetch('/api/bookmarks/toggle', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${idToken}`,
+        },
+        body: JSON.stringify(body),
+      });
+
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(payload?.error || `Bookmark sync failed (${res.status})`);
+      }
+
+      if (payload.saved) {
+        if (!latestUserBookmarks.includes(themeUid)) {
+          latestUserBookmarks = [...latestUserBookmarks, themeUid];
+        }
+      } else {
+        latestUserBookmarks = latestUserBookmarks.filter((uid) => uid !== themeUid);
+      }
+      return { saved: Boolean(payload.saved) };
+    },
   };
 }
 
@@ -291,7 +327,8 @@ async function bootstrap() {
 
     if (!fbUser) {
       latestUserUpvotes = [];
-      bridge.setUser(null, []);
+      latestUserBookmarks = [];
+      bridge.setUser(null, [], []);
       return;
     }
 
@@ -302,12 +339,13 @@ async function bootstrap() {
       const data = await fetchUpvotesFromApi(idToken);
       if (data && typeof data.counts === 'object') latestCounts = data.counts;
       if (Array.isArray(data?.userUpvotes)) latestUserUpvotes = data.userUpvotes;
+      if (Array.isArray(data?.userBookmarks)) latestUserBookmarks = data.userBookmarks;
     } catch (err) {
-      console.error('Failed to sync signed-in upvotes:', err);
+      console.error('Failed to sync signed-in upvotes/bookmarks:', err);
     }
 
     syncBridge(bridge);
-    bridge.setUser(latestMappedUser, latestUserUpvotes);
+    bridge.setUser(latestMappedUser, latestUserUpvotes, latestUserBookmarks);
 
     unsubCounts = onSnapshot(
       collection(db, 'themeUpvotes'),
@@ -336,9 +374,25 @@ async function bootstrap() {
           }
         });
         latestUserUpvotes = votes;
-        bridge.setUser(latestMappedUser, latestUserUpvotes);
+        bridge.setUser(latestMappedUser, latestUserUpvotes, latestUserBookmarks);
       },
       (err) => handleFirestoreError(err, OperationType.LIST, 'userUpvotes'),
+    );
+
+    unsubUserBookmarks = onSnapshot(
+      query(collection(db, 'userBookmarks'), where('userId', '==', fbUser.uid)),
+      (snap) => {
+        const bookmarks = [];
+        snap.forEach((doc) => {
+          const d = doc.data();
+          if (typeof d?.themeUid === 'string' && d.themeUid) {
+            bookmarks.push(d.themeUid);
+          }
+        });
+        latestUserBookmarks = bookmarks;
+        bridge.setUser(latestMappedUser, latestUserUpvotes, latestUserBookmarks);
+      },
+      (err) => handleFirestoreError(err, OperationType.LIST, 'userBookmarks'),
     );
   });
 }
