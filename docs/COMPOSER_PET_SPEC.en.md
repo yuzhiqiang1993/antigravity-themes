@@ -109,18 +109,19 @@ Row 3 Mood  │ Sleep │ Error │ Thk 0 │ Thk 1 │ Thk 2 │ Thk 3 │ Thk 
 | `effects.bubbles` | `boolean` | No | `true` | Trailing bubbles while moving (set `false` for land sprites) |
 | `effects.subagentSquad` | `boolean` | No | `true` | Spawn 1:1 mini-clones behind the sprite when subagents run |
 | `stationaryPoses` | `string[]` | No | `[]` | Optional pose whitelist (`"think"`, `"walk"`, `"reply"`, `"tool"`, `"subagent"`): pauses horizontal patrol, disables vertical bobbing, and hides travel bubbles. Also supported per stage inside `stages[]` (omit to inherit top-level, or pass `[]` to make that stage fully mobile) |
-| `captions` | `object` | No | Studio defaults | Supports the 12-locale BCP 47 allowlist (`en`, `zh-CN`, `zh-TW`, `ja`, `ko`, `fr`, `de`, `es`, `pt-BR`, `ru`, `id`, `vi`) with per-key fallback to `en`; plain text, `<= 36` chars each |
-| `stages` | `array` | No | `[]` | Optional evolution stages (up to 4): auto-switch sprite & captions by conversation turns (`minTurns`) or context usage (`minContextPct`), plus optional `stageUp` toast; resets on new chat |
+| `captions` | `object` | No | Studio defaults | Supports the 12-locale BCP 47 allowlist (`en`, `zh-CN`, `zh-TW`, `ja`, `ko`, `fr`, `de`, `es`, `pt-BR`, `ru`, `id`, `vi`) with per-key fallback to `en`; plain text, `<= 36` chars each (includes new-chat `greet` and single-line `tap`) |
+| `tapCaptions` | `object` | No | Built-in pool | Optional tap-interaction lines keyed by the 12-locale BCP 47 allowlist (`string[]`, up to 8 plain-text lines per locale, `<= 36` chars each); cycles randomly without immediate repeats when clicking the sprite; also supported per stage in `stages[]` |
+| `stages` | `array` | No | `[]` | Optional evolution stages (up to 4): auto-switch sprite, `captions` / `tapCaptions` by conversation turns (`minTurns`) or context usage (`minContextPct`), plus optional `stageUp` toast; resets on new chat |
 
 ---
 
-## 4. Caption Keys (22 States)
+## 4. Caption Keys (24 States + `tapCaptions`)
 
-Set `sleep` to show a caption while the sprite rests. Omit it to keep the bubble hidden at rest. Error messages take priority. The `typing` greeting appears while the user types and the sprite returns to rest after 1.35 seconds of inactivity or when the input is cleared. Thinking and deep thinking run at `0.4x`, while tool calls run at `1.1x`.
+Set `sleep` to show a caption while the sprite rests. Omit it to keep the bubble hidden at rest. Error messages take priority. Clicking the sprite triggers a brief spring hop and a 2.4s plain-text bubble (`tapCaptions` pool → `captions.tap` → built-in pool, without stealing composer focus). Switching into a genuinely new blank conversation plays a brief 1.8s `greet` wave (never on reload or history switch). The `typing` greeting appears while the user types and the sprite returns to rest after 1.35 seconds of inactivity or when the input is cleared. Thinking and deep thinking run at `0.4x`, while tool calls run at `1.1x`.
 
 All keys under `captions.<locale>` (e.g. `en`, `zh-CN`, `ja`) are optional. Braces mark placeholders.
 
-- **Rest, input and execution** · `sleep`, `typing`, `thinking`, `deepThinking` (`{sec}`), `idea`, `stageUp`, `working`, `toolFallback`, `compacting`
+- **Rest, greeting, tap, input and execution** · `sleep`, `greet`, `tap`, `typing`, `thinking`, `deepThinking` (`{sec}`), `idea`, `stageUp`, `working`, `toolFallback`, `compacting`
 - Streaming & retries: `replying`, `replySpeed` (`{tps}`), `replyTurbo` (`{tps}`), `waitConfirm`, `switching`, `switched`, `retrying`
 - Errors: `errQuota`, `errRate`, `errCtx`, `errAuth`, `errBusy`, `errNet`, `errGeneric`
 

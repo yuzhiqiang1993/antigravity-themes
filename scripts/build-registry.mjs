@@ -64,6 +64,7 @@ const PET_SPRITE_COLS = 8;
 const PET_MIN_FRAME_SIZE = 16;
 const MAX_PET_NAME_CHARS = 48;
 const MAX_PET_CAPTION_CHARS = 36;
+const MAX_PET_TAP_CAPTIONS = 8;
 const MAX_PET_STAGES = 4;
 const MAX_PET_STAGE_ID_CHARS = 24;
 const MAX_PET_STAGE_TURNS = 999;
@@ -72,6 +73,8 @@ const MAX_THEMES_PER_PACK = 32;
 
 const ALLOWED_PET_CAPTION_KEYS = new Set([
   'sleep',
+  'greet',
+  'tap',
   'typing',
   'waiting',
   'thinking',
@@ -575,6 +578,37 @@ function validatePetCaptionsObject(rawCaptions, fieldLabel, errors) {
   }
 }
 
+function validatePetTapCaptionsObject(rawTapCaptions, fieldLabel, errors) {
+  if (rawTapCaptions === undefined) return;
+  if (!rawTapCaptions || typeof rawTapCaptions !== 'object' || Array.isArray(rawTapCaptions)) {
+    errors.push(`${fieldLabel} must be an object keyed by supported BCP 47 locales`);
+    return;
+  }
+  const allowedList = ALLOWED_LOCALES.join(', ');
+  for (const [loc, list] of Object.entries(rawTapCaptions)) {
+    const norm = normalizeLocaleTag(loc);
+    if (!norm) {
+      errors.push(`${fieldLabel}: unsupported locale "${loc}" (allowed: ${allowedList})`);
+      continue;
+    }
+    if (!Array.isArray(list)) {
+      errors.push(`${fieldLabel}.${loc} must be an array of strings`);
+      continue;
+    }
+    if (list.length > MAX_PET_TAP_CAPTIONS) {
+      errors.push(`${fieldLabel}.${loc} exceeds ${MAX_PET_TAP_CAPTIONS} entries`);
+      continue;
+    }
+    list.forEach((v, idx) => {
+      if (typeof v !== 'string' || hasControlChars(v)) {
+        errors.push(`${fieldLabel}.${loc}[${idx}] must be a plain string without control characters`);
+      } else if (Array.from(v.trim()).length > MAX_PET_CAPTION_CHARS) {
+        errors.push(`${fieldLabel}.${loc}[${idx}] exceeds ${MAX_PET_CAPTION_CHARS} characters`);
+      }
+    });
+  }
+}
+
 function validateComposerPet(packDir, rawPet, errors) {
   if (rawPet === undefined || rawPet === null) return false;
   if (typeof rawPet !== 'object' || Array.isArray(rawPet)) {
@@ -686,6 +720,7 @@ function validateComposerPet(packDir, rawPet, errors) {
   validateStationaryPoses(rawPet.stationaryPoses, 'composerPet.stationaryPoses');
 
   validatePetCaptionsObject(rawPet.captions, 'composerPet.captions', errors);
+  validatePetTapCaptionsObject(rawPet.tapCaptions, 'composerPet.tapCaptions', errors);
 
   if (rawPet.stages !== undefined) {
     if (!Array.isArray(rawPet.stages)) {
@@ -746,6 +781,7 @@ function validateComposerPet(packDir, rawPet, errors) {
         }
         validateStationaryPoses(st.stationaryPoses, `${prefix}.stationaryPoses`);
         validatePetCaptionsObject(st.captions, `${prefix}.captions`, errors);
+        validatePetTapCaptionsObject(st.tapCaptions, `${prefix}.tapCaptions`, errors);
       });
     }
   }

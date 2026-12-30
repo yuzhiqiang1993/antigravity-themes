@@ -61,12 +61,21 @@ export function localizedEntries(...sources) {
 export function normalizeCaptionLocales(pet) {
   if (!pet) return;
   for (const stage of [pet, ...(Array.isArray(pet.stages) ? pet.stages : [])]) {
-    if (!stage?.captions) continue;
-    const captions = {};
-    for (const [raw, lines] of Object.entries(stage.captions)) {
-      const tag = normalizeLocaleTag(raw);
-      if (tag) captions[tag] = { ...captions[tag], ...lines };
+    if (stage?.captions) {
+      const captions = {};
+      for (const [raw, lines] of Object.entries(stage.captions)) {
+        const tag = normalizeLocaleTag(raw);
+        if (tag) captions[tag] = { ...captions[tag], ...lines };
+      }
+      stage.captions = captions;
     }
-    stage.captions = captions;
+    if (stage?.tapCaptions) {
+      const tapCaptions = {};
+      for (const [raw, list] of Object.entries(stage.tapCaptions)) {
+        const tag = normalizeLocaleTag(raw);
+        if (tag && Array.isArray(list)) tapCaptions[tag] = [...(tapCaptions[tag] || []), ...list];
+      }
+      stage.tapCaptions = tapCaptions;
+    }
   }
 }

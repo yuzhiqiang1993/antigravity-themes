@@ -142,20 +142,23 @@ Row 4 确认* │  f0   │  f1   │  f2   │  f3   │  f4   │  f5   │  f
 | `effects.bubbles` | `boolean` | 否 | `true` | 巡游/输出时身后是否冒小气泡（非水生角色建议设为 `false`） |
 | `effects.subagentSquad` | `boolean` | 否 | `true` | 后台有活跃子代理时是否在身后 1:1 排开迷你分身小队 |
 | `stationaryPoses` | `string[]` | 否 | `[]` | 可选原地动作白名单（允许 `"think"`、`"walk"`、`"reply"`、`"tool"`、`"subagent"`）：命中时暂停水平巡游位移、关闭上下漂浮并隐藏拖尾气泡；也支持在 `stages[]` 各阶段单独覆写（省略继承顶层，设为 `[]` 则该阶段全部移动） |
-| `captions` | `object` | 否 | Studio 默认词典 | 支持 12 种标准 BCP 47 语言键（`en`、`zh-CN`、`zh-TW`、`ja`、`ko`、`fr`、`de`、`es`、`pt-BR`、`ru`、`id`、`vi`），缺失项按回退链自动降级至 `en`；内部各文案键均为可选纯文本（单条 ≤ 36 字符） |
-| `stages` | `array` | 否 | `[]` | 可选成长/演进阶段（最多 4 阶）：随会话轮次（`minTurns`）或上下文占比（`minContextPct`）自动切换精灵图、独立 `captions` 与晋级提示 `stageUp`，切回新会话自动复位 |
+| `captions` | `object` | 否 | Studio 默认词典 | 支持 12 种标准 BCP 47 语言键（`en`、`zh-CN`、`zh-TW`、`ja`、`ko`、`fr`、`de`、`es`、`pt-BR`、`ru`、`id`、`vi`），缺失项按回退链自动降级至 `en`；内部各文案键均为可选纯文本（单条 ≤ 36 字符，含新会话登场 `greet` 与单条点击互动 `tap`） |
+| `tapCaptions` | `object` | 否 | Studio 默认短句池 | 可选多条轻点击互动台词：按 12 种 BCP 47 语言映射字符串数组（每语种最多 8 条、每条纯文本 ≤ 36 字符），点击精灵时随机轮换弹出（不连续重复）；支持在 `stages[]` 中按阶段覆写 |
+| `stages` | `array` | 否 | `[]` | 可选成长/演进阶段（最多 4 阶）：随会话轮次（`minTurns`）或上下文占比（`minContextPct`）自动切换精灵图、独立 `captions` / `tapCaptions` 与晋级提示 `stageUp`，切回新会话自动复位 |
 
 > **成长阶段协议（`stages`）说明**：每个阶段对象包含 `id`（1..24 位小写字母/数字/`-`/`_`）、触发阈值 `minTurns`（`1..999`）和/或 `minContextPct`（`1..100`，满足其一即晋级，高阶优先）、阶段精灵图（`sprite` / `spriteLight` / `spriteDark`）及可选的 `sheetLayout`、`rendering`、`displaySize`、`narrowSize`、`facing`、`groundOffsetY`、`stationaryPoses`（可按阶段自由指定哪些动作原地或设 `[]` 全移动，省略则继承顶层）和 `captions`（含专属晋级气泡 `stageUp`；未覆写的文案自动继承基础 `captions`）。旧版 Studio 会自动忽略 `stages` 并平滑降级显示基础形态。
 
 ---
 
-## 4. 状态机与可自定义台词键（22 项）
+## 4. 状态机与可自定义台词键（24 项 + 随机点击台词 `tapCaptions`）
 
 Studio HUD 会自动根据实时会话状态驱动速度、动作与气泡；作者可按角色人设自由覆写任意台词（未填项自动回退默认文案）：
 
 | 状态场景 | 引擎自动行为 | `captions` 键名 | 默认中文 | 默认英文 | 支持占位符 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 休息 | 原地休眠，配置后显示气泡，报错提示优先 | `sleep` | 无 | 无 | 无 |
+| 新会话登场 | 切入真正的新空白会话时播放 1.8 秒简短挥手与招呼气泡（重载或切历史会话不触发） | `greet` | `新会话，随时待命` | `Fresh chat, ready!` | 无 |
+| 轻点击互动 | 点击精灵本体触发轻跃动 + 2.4 秒纯文本气泡（优先从 `tapCaptions` 随机轮换，其次读 `captions.tap`，未配置时回退默认短句池） | `tap` / `tapCaptions` | 默认 3 句轮换 | 默认 3 句轮换 | 无 |
 | 空闲时输入文字 | 原地探头，停打 1.35 秒或清空输入框后恢复休息状态 | `typing` | `准备干点什么大事？` | `Got big plans?` | 无 |
 | 模型思考（0~14s） | `0.4x` 慢走 + Row 3 思考帧 | `thinking` | `思考中…` | `Thinking…` | 无 |
 | 深度思考（≥ 15s） | `0.4x` 慢走 + 每秒更新 | `deepThinking` | `深度思考 · {sec}s` | `Deep thinking · {sec}s` | `{sec}` |
