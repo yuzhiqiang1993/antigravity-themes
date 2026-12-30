@@ -176,7 +176,7 @@ Issue submissions skip automated CI checks and preview cards. Only if you cannot
 | # | Theme | Installs | Likes |
 | :---: | :--- | ---: | ---: |
 | 1 | [Forest Calico](dist/forest-calico-c9be0801.agtheme) | 20 | 8 |
-| 2 | [Octo’s on Break](dist/antigravity-studio-4a215d63.agtheme) | 22 | 8 |
+| 2 | [Octo’s on Break](dist/antigravity-studio-4a215d63.agtheme) | 23 | 8 |
 | 3 | [Dev Evolution](dist/dev-evolution-972f8faf.agtheme) | 12 | 3 |
 | 4 | [Celestial Moon Gate](dist/celestial-moon-gate-74595d18.agtheme) | 6 | 2 |
 | 5 | [Dragon Palace Azure](dist/dragon-palace-azure-629003d8.agtheme) | 5 | 3 |
