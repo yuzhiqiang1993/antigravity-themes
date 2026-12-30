@@ -194,7 +194,11 @@ function isOpaqueHex(v) {
   return typeof v === 'string' && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v.trim());
 }
 
-function sanitizeLocaleWallpapers(rawWallpapers, packDir, fieldPrefix, errors) {
+function isAnimatedSvgContent(text) {
+  return /@keyframes\b/i.test(text) || /<(?:animate|animateTransform|animateMotion|set)\b/i.test(text);
+}
+
+function sanitizeLocaleWallpapers(rawWallpapers, packDir, fieldPrefix, errors, onAnimated) {
   if (rawWallpapers === undefined || rawWallpapers === null) return null;
   if (typeof rawWallpapers !== 'object' || Array.isArray(rawWallpapers)) {
     errors.push(`${fieldPrefix}.wallpapers must be an object keyed by mode ("light", "dark", "*") or variant id`);
@@ -223,6 +227,7 @@ function sanitizeLocaleWallpapers(rawWallpapers, packDir, fieldPrefix, errors) {
       }
       const valid = validateWallpaper(packDir, relSrc, errors);
       if (valid) {
+        if (valid.animated && typeof onAnimated === 'function') onAnimated();
         cleanSlots[slot] = valid.normalized;
       }
     }
@@ -233,7 +238,7 @@ function sanitizeLocaleWallpapers(rawWallpapers, packDir, fieldPrefix, errors) {
   return Object.keys(out).length > 0 ? out : null;
 }
 
-function sanitizeLocaleEntry(raw, packDir = '', fieldPrefix = 'i18n', errors = null) {
+function sanitizeLocaleEntry(raw, packDir = '', fieldPrefix = 'i18n', errors = null, onAnimated = null) {
   if (!raw || typeof raw !== 'object') return null;
   const displayName = String(raw.displayName ?? raw.display_name ?? '').trim().slice(0, 120);
   const description = String(raw.description ?? '').trim().slice(0, 400);
@@ -248,7 +253,7 @@ function sanitizeLocaleEntry(raw, packDir = '', fieldPrefix = 'i18n', errors = n
   }
   const wallpapers =
     packDir && Array.isArray(errors) && raw.wallpapers !== undefined
-      ? sanitizeLocaleWallpapers(raw.wallpapers, packDir, fieldPrefix, errors)
+      ? sanitizeLocaleWallpapers(raw.wallpapers, packDir, fieldPrefix, errors, onAnimated)
       : null;
   const out = {};
   if (displayName) out.displayName = displayName;
@@ -262,7 +267,7 @@ function sanitizeLocaleEntry(raw, packDir = '', fieldPrefix = 'i18n', errors = n
  * 合并 manifest.i18n、meta.i18n 与旧版 meta.json 扁平字段（display_name_en/zh、description_en/zh、label_zh），
  * 生成规范化 BCP 47 i18n 字典（含可选的多语言壁纸路径映射），确保写入 .agtheme/plugin.json 后全语种离线可用。
  */
-function buildNormalizedPackI18n(manifest, meta, variants, slug, packDir, errors) {
+function buildNormalizedPackI18n(manifest, meta, variants, slug, packDir, errors, onAnimated = null) {
   const merged = {};
   const allowedList = ALLOWED_LOCALES.join(', ');
   const addEntry = (rawLocale, rawEntry, sourceLabel = 'i18n') => {
@@ -271,7 +276,7 @@ function buildNormalizedPackI18n(manifest, meta, variants, slug, packDir, errors
       errors.push(`Unsupported locale key in ${sourceLabel}: "${rawLocale}" (allowed: ${allowedList})`);
       return;
     }
-    const clean = sanitizeLocaleEntry(rawEntry, packDir, `${sourceLabel}.${tag}`, errors);
+    const clean = sanitizeLocaleEntry(rawEntry, packDir, `${sourceLabel}.${tag}`, errors, onAnimated);
     if (!clean) return;
     merged[tag] = merged[tag] ? mergeLocaleEntry(merged[tag], clean) : clean;
   };
@@ -373,7 +378,7 @@ function validateWallpaper(packDir, relSrc, errors) {
         return null;
       }
     }
-    return { normalized, ext, size: raw.length };
+    return { normalized, ext, size: raw.length, animated: isAnimatedSvgContent(text) };
   }
   if (['.webp', '.png', '.jpg', '.jpeg'].includes(ext)) {
     if (raw.length === 0 || raw.length > MAX_RASTER_BYTES) {
@@ -391,7 +396,7 @@ function validateWallpaper(packDir, relSrc, errors) {
       errors.push(`Wallpaper file header does not match extension ${ext}: ${relSrc}`);
       return null;
     }
-    return { normalized, ext, size: raw.length };
+    return { normalized, ext, size: raw.length, animated: false };
   }
   errors.push(`Unsupported wallpaper extension ${ext}: ${relSrc}`);
   return null;
@@ -1294,6 +1299,7 @@ function parseThemeCandidate(candidate, studioStats, existingMeta, fallbackNowIs
   let hasLight = false;
   let hasDark = false;
   let hasWallpaper = false;
+  let hasAnimatedWallpaper = false;
 
   for (const fileName of themeFiles) {
     const raw = fs.readFileSync(path.join(themesDir, fileName));
@@ -1364,6 +1370,7 @@ function parseThemeCandidate(candidate, studioStats, existingMeta, fallbackNowIs
         if (valid) {
           variantHasWP = true;
           hasWallpaper = true;
+          if (valid.animated) hasAnimatedWallpaper = true;
           wallpaperFiles.push({ slot, src: valid.normalized, ext: valid.ext, size: valid.size });
           if (slot === 'home' && !variantHomeSrc) {
             variantHomeSrc = valid.normalized;
@@ -1426,7 +1433,9 @@ function parseThemeCandidate(candidate, studioStats, existingMeta, fallbackNowIs
   }
 
   const hasComposerPet = validateComposerPet(packDir, manifest.composerPet, errors);
-  const i18n = buildNormalizedPackI18n(manifest, meta, variants, slug, packDir, errors);
+  const i18n = buildNormalizedPackI18n(manifest, meta, variants, slug, packDir, errors, () => {
+    hasAnimatedWallpaper = true;
+  });
   if (errors.length > 0) return { errors };
 
   const repoUrl =
@@ -1472,6 +1481,7 @@ function parseThemeCandidate(candidate, studioStats, existingMeta, fallbackNowIs
       hasLight,
       hasDark,
       hasWallpaper,
+      hasAnimatedWallpaper,
       hasComposerPet,
       coverRel,
       coverRendering,
@@ -1568,6 +1578,7 @@ function finalizeThemePack(parsed) {
     hasLight,
     hasDark,
     hasWallpaper,
+    hasAnimatedWallpaper,
     hasComposerPet,
     coverRel,
     coverRendering,
@@ -1653,6 +1664,7 @@ function finalizeThemePack(parsed) {
     has_light: hasLight,
     has_dark: hasDark,
     has_wallpaper: hasWallpaper,
+    has_animated_wallpaper: Boolean(hasAnimatedWallpaper),
     has_composer_pet: Boolean(hasComposerPet),
     cover_path: coverRel,
     cover_rendering: coverRendering,
