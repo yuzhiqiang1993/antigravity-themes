@@ -82,7 +82,7 @@ https://github.com/user-attachments/assets/6da5cdd1-61fa-4c66-b19d-dded673cbc84
 ## このテーマ集でできること
 
 - **スクリプト不要の `.agtheme` パッケージ**。テーマ内に JavaScript は含みません。CI が各 PR でライト／ダーク両モード、WCAG AA の最低コントラスト基準、SVG の安全性を厳密に検証します。
-- **画面幅に追従する壁紙とクライアント連携**。CSS だけで SVG 壁紙を余白に合わせて伸縮させます。[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.ja.md) と組み合わせると、会話欄の幅、コントラストに応じた不透明度、表示言語を連動できます。
+- **画面幅に追従する壁紙とクライアント連携**。CSS だけで SVG 壁紙を余白に合わせて伸縮させます。[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.ja.md) と組み合わせると、会話欄の幅、コントラストに応じた不透明度、表示言語を連動できます。
 - **宣言的なマスコットと AI による PR 作成**。スプライトシート 1 枚と少量の JSON で、Composer HUD の状態に反応するマスコットやサブエージェントに対応する小隊を動かせます。AI コーディングアシスタントに [AGENTS.md](AGENTS.md) を読ませて、インストールや PR 作成を依頼できます。マージ後は自動公開されます。
 
 <details>
@@ -111,7 +111,7 @@ https://github.com/user-attachments/assets/6da5cdd1-61fa-4c66-b19d-dded673cbc84
 
 ### 1. Antigravity Studio からインストール（推奨、マスコットも利用可能）
 
-1. [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.ja.md) で **カスタマイズ → 外観テーマ → テーマギャラリー**を開き、**Dev Evolution** などのテーマを選んで**インストール**をクリックします。**プレビュー・編集**で配色や壁紙を調整し、`.agtheme` を書き出すこともできます。
+1. [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.ja.md) で **カスタマイズ → 外観テーマ → テーマギャラリー**を開き、**Dev Evolution** などのテーマを選んで**インストール**をクリックします。**プレビュー・編集**で配色や壁紙を調整し、`.agtheme` を書き出すこともできます。
 2. **インストール済み**で**今すぐ適用**を選び、**Composer HUD** を有効にすると、入力欄の上にマスコットが現れます。
 
 <a name="2-let-an-ai-agent-install-it"></a>
@@ -184,7 +184,7 @@ Issue 投稿では自動の CI 検証やプレビューカードは作成され�
 
 ## 連携アプリ Antigravity Studio
 
-同じ作者が開発するローカルのデスクトップツール **[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.ja.md)** は macOS / Windows / Linux に対応します。
+同じ作者が開発するローカルのデスクトップツール **[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.ja.md)** は macOS / Windows / Linux に対応します。
 
 - **テーマ編集と Composer HUD**。このリポジトリのテーマをワンクリックでインストール・更新し、配色や壁紙をリアルタイムで調整して書き出せます。入力欄の上にはマスコットと速度表示バーを追加できます。
 - **アカウントプールと BYOK プロキシ**。App / IDE / CLI / VS Code を自動接続し、レート制限時にはアカウントを切り替えます。自分の API Key で 30 種以上の外部・ローカルモデル用プリセットを使えます。

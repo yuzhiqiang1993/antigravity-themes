@@ -82,7 +82,7 @@ El paquete incluye textos en chino y en inglés de Estados Unidos, adaptados a s
 ## Qué ofrece este registro
 
 - **Paquetes `.agtheme` declarativos**. Los temas no contienen JavaScript. Cada PR debe incluir variantes clara y oscura, cumplir los mínimos de contraste WCAG AA y superar la validación estricta de seguridad de SVG en CI.
-- **Fondos adaptables y sincronización con el cliente**. Los fondos SVG se ajustan mediante CSS al espacio disponible en portátiles y paneles anchos. Con [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.es.md) sincronizan el ancho de la conversación, la opacidad según el contraste y la selección de idioma.
+- **Fondos adaptables y sincronización con el cliente**. Los fondos SVG se ajustan mediante CSS al espacio disponible en portátiles y paneles anchos. Con [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.es.md) sincronizan el ancho de la conversación, la opacidad según el contraste y la selección de idioma.
 - **Mascotas declarativas y contribuciones con IA**. Una hoja de sprites y unas líneas de JSON permiten reaccionar a los estados de Composer HUD y crear una mascota por subagente. Pide a tu asistente de programación que siga [AGENTS.md](AGENTS.md) para instalar un tema o preparar un PR.
 
 <details>
@@ -111,7 +111,7 @@ El paquete incluye textos en chino y en inglés de Estados Unidos, adaptados a s
 
 ### 1. Con Antigravity Studio, recomendado para activar las mascotas
 
-1. Abre [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.es.md) y entra en **Personalizar → Temas → Galería**. Elige **Dev Evolution** u otro paquete y pulsa **Instalar**. Con **Vista previa y edición** también puedes modificar los colores y fondos antes de exportar un `.agtheme`.
+1. Abre [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.es.md) y entra en **Personalizar → Temas → Galería**. Elige **Dev Evolution** u otro paquete y pulsa **Instalar**. Con **Vista previa y edición** también puedes modificar los colores y fondos antes de exportar un `.agtheme`.
 2. En **Instalados**, pulsa **Aplicar ahora** y activa **Composer HUD** para mostrar la mascota interactiva sobre el cuadro del prompt.
 
 <a name="2-let-an-ai-agent-install-it"></a>
@@ -182,7 +182,7 @@ El listado de quienes mantienen el registro se encuentra en la [sección de crea
 
 ## Aplicación complementaria Antigravity Studio
 
-**[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.es.md)** es la aplicación de escritorio local del mismo autor, disponible para macOS / Windows / Linux.
+**[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.es.md)** es la aplicación de escritorio local del mismo autor, disponible para macOS / Windows / Linux.
 
 - **Taller de temas y Composer HUD**. Instala y actualiza temas con un clic, edita colores y fondos en tiempo real, exporta tus cambios y muestra mascotas interactivas sobre el cuadro del prompt.
 - **Grupo de cuentas y proxy BYOK**. Conecta App / IDE / CLI / VS Code, cambia de cuenta ante límites de solicitudes y admite más de 30 preajustes de modelos externos o locales con tu propia API Key.

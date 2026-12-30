@@ -82,7 +82,7 @@ Gói có sẵn lời thoại tiếng Trung và tiếng Anh Mỹ theo ngữ cản
 ## Kho chủ đề cung cấp những gì
 
 - **Gói `.agtheme` thuần khai báo**. Không có JavaScript bên trong chủ đề. Mỗi PR đều được CI kiểm tra đủ chế độ sáng/tối, ngưỡng tương phản WCAG AA và làm sạch SVG nghiêm ngặt.
-- **Hình nền co giãn và đồng bộ với ứng dụng**. Hình nền SVG dùng CSS để thích ứng từ màn hình laptop đến khung rộng. Kết hợp với [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.vi.md) để tự đồng bộ chiều rộng hội thoại, độ mờ theo mức tương phản và ngôn ngữ giao diện.
+- **Hình nền co giãn và đồng bộ với ứng dụng**. Hình nền SVG dùng CSS để thích ứng từ màn hình laptop đến khung rộng. Kết hợp với [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.vi.md) để tự đồng bộ chiều rộng hội thoại, độ mờ theo mức tương phản và ngôn ngữ giao diện.
 - **Linh vật không cần JS và quy trình PR cho AI**. Một sprite sheet cùng vài dòng JSON đủ tạo phản ứng trực tiếp trong Composer HUD và nhóm linh vật đi theo tác nhân phụ theo tỷ lệ 1:1. Đưa [AGENTS.md](AGENTS.md) cho trợ lý lập trình AI để cài đặt hoặc gửi PR. Gói được tự phát hành khi PR hợp nhất.
 
 <details>
@@ -112,7 +112,7 @@ Gói có sẵn lời thoại tiếng Trung và tiếng Anh Mỹ theo ngữ cản
 
 Đây là cách được đề xuất.
 
-1. Mở [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.vi.md), vào **Tùy chỉnh → Chủ đề → Thư viện chủ đề**, chọn **Dev Evolution** hoặc gói khác rồi nhấn **Cài đặt**. Có thể chọn **Xem trước và sửa** để chỉnh màu, hình nền rồi xuất `.agtheme`.
+1. Mở [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.vi.md), vào **Tùy chỉnh → Chủ đề → Thư viện chủ đề**, chọn **Dev Evolution** hoặc gói khác rồi nhấn **Cài đặt**. Có thể chọn **Xem trước và sửa** để chỉnh màu, hình nền rồi xuất `.agtheme`.
 2. Trong **Đã cài**, nhấn **Áp dụng ngay**, sau đó bật **Composer HUD** để linh vật tương tác xuất hiện phía trên ô nhập.
 
 ### 2. Nhờ trợ lý AI cài đặt
@@ -183,7 +183,7 @@ Danh sách hiện tại nằm trong [mục người duy trì của README chính
 
 ## Ứng dụng đồng hành Antigravity Studio
 
-**[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.vi.md)** là ứng dụng máy tính cục bộ do cùng tác giả duy trì, hỗ trợ macOS / Windows / Linux.
+**[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.vi.md)** là ứng dụng máy tính cục bộ do cùng tác giả duy trì, hỗ trợ macOS / Windows / Linux.
 
 - **Xưởng chủ đề và Composer HUD**. Cài đặt, cập nhật bằng một lần nhấp, chỉnh bảng màu và hình nền trực quan, cùng linh vật Composer tương tác ngay phía trên ô nhập.
 - **Nhóm tài khoản và proxy BYOK**. Tự kết nối App / IDE / CLI / VS Code, chuyển tài khoản khi bị giới hạn và hỗ trợ hơn 30 cấu hình sẵn cho mô hình tùy chỉnh hoặc cục bộ.

@@ -82,7 +82,7 @@ O tema traz textos em chinês e inglês dos Estados Unidos, com humor de escrit�
 ## O que este catálogo oferece
 
 - **Pacotes declarativos `.agtheme`**. Os temas não contêm JavaScript. A CI exige variantes claras e escuras, contraste mínimo WCAG AA e sanitização rigorosa de SVG em cada PR.
-- **Fundos fluidos e sincronização com o cliente**. Fundos SVG em CSS se ajustam à largura de notebooks e painéis amplos. A integração com [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.pt-BR.md) sincroniza a largura da conversa, a opacidade conforme o contraste e a troca de idioma.
+- **Fundos fluidos e sincronização com o cliente**. Fundos SVG em CSS se ajustam à largura de notebooks e painéis amplos. A integração com [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.pt-BR.md) sincroniza a largura da conversa, a opacidade conforme o contraste e a troca de idioma.
 - **Mascotes sem JavaScript e PRs com ajuda de IA**. Uma sprite sheet e algumas linhas de JSON criam reações ao vivo no Composer HUD e uma equipe visual com um mascote por subagente. Peça a um assistente de programação para seguir [AGENTS.md](AGENTS.md), instalar o tema ou abrir um PR. Os temas são publicados automaticamente após a mesclagem.
 
 <details>
@@ -112,7 +112,7 @@ O tema traz textos em chinês e inglês dos Estados Unidos, com humor de escrit�
 
 ### 1. Com Antigravity Studio, recomendado para ativar os mascotes
 
-1. Abra [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.pt-BR.md) e acesse **Personalizar → Temas → Galeria**. Escolha **Dev Evolution** ou outro pacote e clique em **Instalar**. Você também pode usar **Visualizar e editar** para ajustar cores e fundos e exportar `.agtheme`.
+1. Abra [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.pt-BR.md) e acesse **Personalizar → Temas → Galeria**. Escolha **Dev Evolution** ou outro pacote e clique em **Instalar**. Você também pode usar **Visualizar e editar** para ajustar cores e fundos e exportar `.agtheme`.
 2. Em **Instalados**, clique em **Aplicar agora** e ative o **Composer HUD** para exibir o mascote interativo acima do campo de mensagem.
 
 <a name="2-let-an-ai-agent-install-it"></a>
@@ -183,7 +183,7 @@ Os mantenedores também estão identificados na [seção de criadores](README.md
 
 ## Aplicativo complementar Antigravity Studio
 
-O **[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.pt-BR.md)** é um aplicativo local de desktop do mesmo autor, disponível para macOS / Windows / Linux.
+O **[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.pt-BR.md)** é um aplicativo local de desktop do mesmo autor, disponível para macOS / Windows / Linux.
 
 - **Oficina de temas e Composer HUD**. Instale e atualize temas com um clique, edite paletas e fundos visualmente, exporte pacotes e use mascotes interativos e indicadores de velocidade acima do campo de mensagem.
 - **Grupo de contas e proxy BYOK**. Conecte App / IDE / CLI / VS Code automaticamente, alterne entre contas ao atingir limites e use mais de 30 predefinições de modelos externos ou locais.

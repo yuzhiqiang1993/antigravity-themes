@@ -222,6 +222,11 @@ Studio 的主窗口、托盘与 Composer HUD 支持 10 种界面语言。主题�
 - **多账号池 & BYOK 代理**：自动接入 App / IDE / CLI / VS Code，撞限流自动切号，支持自带 Key 接 30+ 模型预设。
 - **子代理分流 & 本地统计**：按子代理角色分流省主力额度，跨端汇总会话记录、本地核算用量与加密同步。
 
+```bash
+# macOS (Homebrew)
+brew install --cask --no-quarantine yuzhiqiang1993/tap/antigravity-studio
+```
+
 [下载最新版本](https://github.com/yuzhiqiang1993/antigravity-studio/releases/latest) · [在线使用指南](https://yuzhiqiang1993.github.io/antigravity-studio/)
 
 ## 内容政策与下架通道

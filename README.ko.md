@@ -82,7 +82,7 @@ https://github.com/user-attachments/assets/6da5cdd1-61fa-4c66-b19d-dded673cbc84
 ## 이 저장소가 제공하는 것
 
 - **선언형 `.agtheme` 패키지** 테마 안에 JavaScript가 들어가지 않습니다. 모든 PR에서 CI가 라이트·다크 모드, WCAG AA 최소 대비, SVG 안전성 규칙을 검사합니다.
-- **반응형 배경화면과 클라이언트 연동** CSS 기반 SVG 배경화면이 노트북 화면부터 넓은 패널까지 남는 공간에 맞춰 조절됩니다. [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.ko.md)와 함께 대화 영역 너비, 대비에 따른 불투명도, 10개 UI 언어 전환을 자동으로 연동합니다.
+- **반응형 배경화면과 클라이언트 연동** CSS 기반 SVG 배경화면이 노트북 화면부터 넓은 패널까지 남는 공간에 맞춰 조절됩니다. [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.ko.md)와 함께 대화 영역 너비, 대비에 따른 불투명도, 10개 UI 언어 전환을 자동으로 연동합니다.
 - **JavaScript 없는 마스코트와 AI를 통한 PR** 스프라이트 시트 하나와 간단한 JSON으로 Composer HUD의 실시간 반응과 하위 에이전트별 분신을 구현합니다. AI 코딩 도구에 [AGENTS.md](AGENTS.md)를 읽도록 요청하면 설치하거나 PR을 제출할 수 있으며, 병합 후 자동으로 배포됩니다.
 
 <details>
@@ -111,7 +111,7 @@ https://github.com/user-attachments/assets/6da5cdd1-61fa-4c66-b19d-dded673cbc84
 
 권장 방법이며 인터랙티브 Composer 마스코트도 사용할 수 있습니다.
 
-1. [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.ko.md)에서 **사용자 지정 → 외관 테마 → 테마 갤러리**를 열고 **Dev Evolution**이나 원하는 테마의 **설치**를 누릅니다. **미리보기·편집**에서 색상과 배경화면을 바꾼 뒤 `.agtheme`로 내보낼 수도 있습니다.
+1. [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.ko.md)에서 **사용자 지정 → 외관 테마 → 테마 갤러리**를 열고 **Dev Evolution**이나 원하는 테마의 **설치**를 누릅니다. **미리보기·편집**에서 색상과 배경화면을 바꾼 뒤 `.agtheme`로 내보낼 수도 있습니다.
 2. **설치됨**에서 **지금 적용**을 누르고 **Composer HUD**를 켜면 입력창 위에 마스코트가 나타납니다.
 
 ### 2. AI 도구에 설치 요청하기
@@ -180,7 +180,7 @@ Issue 제출에는 자동 CI 검사와 미리보기 카드가 제공되지 않�
 
 ## 함께 쓰는 Antigravity Studio
 
-같은 개발자가 관리하는 로컬 데스크톱 도구 **[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.ko.md)**는 macOS / Windows / Linux를 지원합니다.
+같은 개발자가 관리하는 로컬 데스크톱 도구 **[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.ko.md)**는 macOS / Windows / Linux를 지원합니다.
 
 - **테마 작업실과 Composer HUD** 테마를 한 번에 설치·업데이트하고 색상과 배경화면을 실시간으로 편집하고 내보냅니다. 입력창 위에서는 인터랙티브 마스코트와 속도 상태 표시줄이 동작합니다.
 - **다중 계정 풀과 BYOK 프록시** App / IDE / CLI / VS Code를 자동 연결하고 요청 제한이 발생하면 계정을 전환합니다. 30개 이상의 외부·로컬 모델 프리셋을 지원합니다.

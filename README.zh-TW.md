@@ -82,7 +82,7 @@ https://github.com/user-attachments/assets/94f94724-3ab0-49b6-a300-ab9844996e55
 ## 這個主題庫提供什麼
 
 - **純宣告式 `.agtheme` 套件** — 主題不含 JavaScript。每個 PR 都會經過 CI，檢查淺色與深色雙模式、WCAG AA 最低對比度及嚴格的 SVG 安全清理。
-- **自適應桌布與用戶端同步** — 純 CSS SVG 會隨視窗剩餘空間縮放，適用筆電與寬螢幕。搭配 [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.zh-TW.md)，可同步對話寬度、對比度透明度與語言切換。
+- **自適應桌布與用戶端同步** — 純 CSS SVG 會隨視窗剩餘空間縮放，適用筆電與寬螢幕。搭配 [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.zh-TW.md)，可同步對話寬度、對比度透明度與語言切換。
 - **無腳本精靈與 AI 投稿流程** — 一張精靈圖集加幾行 JSON，即可呈現 Composer HUD 即時互動與 1:1 子代理小隊。讓 AI 程式設計助手閱讀 [AGENTS.md](AGENTS.md)，即可協助安裝或提交 PR，合併後自動發布。
 
 <details>
@@ -111,7 +111,7 @@ https://github.com/user-attachments/assets/94f94724-3ab0-49b6-a300-ab9844996e55
 
 ### 1. 使用 Antigravity Studio（推薦，可啟用互動精靈）
 
-1. 開啟 [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.zh-TW.md)，前往 **應用程式自訂 → 外觀主題 → 主題廣場**，選擇 **Dev Evolution** 或其他主題，點選 **安裝**。也可使用 **預覽編輯** 調整配色與桌布，再匯出 `.agtheme`。
+1. 開啟 [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.zh-TW.md)，前往 **應用程式自訂 → 外觀主題 → 主題廣場**，選擇 **Dev Evolution** 或其他主題，點選 **安裝**。也可使用 **預覽編輯** 調整配色與桌布，再匯出 `.agtheme`。
 2. 切換到 **已安裝**，點選 **立即套用**，再開啟 **Composer HUD**，輸入框上方的互動精靈就會開始活動。
 
 <a name="2-let-an-ai-agent-install-it"></a>
@@ -182,7 +182,7 @@ Issue 投稿不會執行自動 CI 檢查或產生預覽卡，後續更新也較�
 
 ## 配套應用程式 Antigravity Studio
 
-同一位作者維護的本機桌面工具 **[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.zh-TW.md)**，支援 macOS / Windows / Linux。
+同一位作者維護的本機桌面工具 **[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.zh-TW.md)**，支援 macOS / Windows / Linux。
 
 - **主題工坊與 Composer HUD** — 一鍵安裝或更新主題，視覺化編輯配色與桌布，並在輸入框上方顯示即時互動精靈。
 - **多帳號池與 BYOK 代理** — 自動接入 App / IDE / CLI / VS Code，觸發流量限制時自動切換帳號，支援超過 30 種自訂與本機模型預設。

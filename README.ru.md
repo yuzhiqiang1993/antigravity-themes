@@ -82,7 +82,7 @@ https://github.com/user-attachments/assets/6da5cdd1-61fa-4c66-b19d-dded673cbc84
 ## Что предлагает каталог
 
 - **Декларативные пакеты `.agtheme`.** Темы не содержат JavaScript. При каждом PR CI проверяет наличие светлого и тёмного вариантов, минимальный контраст WCAG AA и безопасность SVG.
-- **Адаптивные обои и синхронизация с клиентом.** SVG на чистом CSS подстраивается под экраны ноутбуков и широкие панели. В связке с [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.ru.md) синхронизируются ширина диалога, прозрачность с учётом контраста и переключение языка интерфейса.
+- **Адаптивные обои и синхронизация с клиентом.** SVG на чистом CSS подстраивается под экраны ноутбуков и широкие панели. В связке с [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.ru.md) синхронизируются ширина диалога, прозрачность с учётом контраста и переключение языка интерфейса.
 - **Маскоты без JavaScript и PR с помощью ИИ.** Достаточно спрайт-листа и нескольких строк JSON, чтобы маскот реагировал на события Composer HUD, а каждому субагенту соответствовал один персонаж. Дайте ИИ-помощнику [AGENTS.md](AGENTS.md), чтобы он установил тему или подготовил PR.
 
 <details>
@@ -110,7 +110,7 @@ https://github.com/user-attachments/assets/6da5cdd1-61fa-4c66-b19d-dded673cbc84
 
 ### 1. Через Antigravity Studio с поддержкой маскотов
 
-1. Откройте [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.ru.md) и перейдите в **Персонализация → Темы → Галерея**. Найдите **Dev Evolution** или другую тему и нажмите **Установить**. Кнопка **Просмотр и правка** позволяет изменить цвета и обои, а затем экспортировать `.agtheme`.
+1. Откройте [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.ru.md) и перейдите в **Персонализация → Темы → Галерея**. Найдите **Dev Evolution** или другую тему и нажмите **Установить**. Кнопка **Просмотр и правка** позволяет изменить цвета и обои, а затем экспортировать `.agtheme`.
 2. Во вкладке **Установленные** нажмите **Применить** и включите **Composer HUD**. Маскот появится над полем ввода. Это рекомендуемый способ установки.
 
 ### 2. С помощью ИИ-помощника
@@ -179,7 +179,7 @@ https://github.com/user-attachments/assets/6da5cdd1-61fa-4c66-b19d-dded673cbc84
 
 ## Приложение Antigravity Studio
 
-Локальный настольный инструмент того же автора **[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.ru.md)** работает в macOS, Windows и Linux.
+Локальный настольный инструмент того же автора **[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.ru.md)** работает в macOS, Windows и Linux.
 
 - **Редактор тем и Composer HUD.** Установка и обновление тем одним нажатием, настройка цветов и обоев с предпросмотром, интерактивные маскоты над полем ввода.
 - **Пул аккаунтов и BYOK-прокси.** Подключение App / IDE / CLI / VS Code, смена аккаунта при ограничении запросов и более 30 готовых настроек для внешних и локальных моделей.

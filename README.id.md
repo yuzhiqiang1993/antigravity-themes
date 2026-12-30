@@ -82,7 +82,7 @@ Paket sudah menyertakan teks Mandarin dan Inggris AS yang disesuaikan dengan bud
 ## Isi repositori ini
 
 - **Paket `.agtheme` sepenuhnya deklaratif** — Tema tidak memuat JavaScript. Setiap PR diperiksa CI untuk memastikan varian terang dan gelap, batas minimum kontras WCAG AA, serta sanitasi SVG yang ketat.
-- **Latar responsif dan sinkronisasi klien** — SVG berbasis CSS menyesuaikan ukuran dari layar laptop hingga panel lebar. Dengan [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.id.md), lebar percakapan, opasitas kontras, dan pilihan bahasa mengikuti klien secara otomatis.
+- **Latar responsif dan sinkronisasi klien** — SVG berbasis CSS menyesuaikan ukuran dari layar laptop hingga panel lebar. Dengan [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.id.md), lebar percakapan, opasitas kontras, dan pilihan bahasa mengikuti klien secara otomatis.
 - **Maskot tanpa JS dan kontribusi melalui AI** — Satu sprite sheet dan beberapa baris JSON cukup untuk membuat maskot bereaksi terhadap Composer HUD serta menampilkan satu maskot mini per subagen. Minta asisten pemrograman AI mengikuti [AGENTS.md](AGENTS.md) untuk memasang tema atau membuat PR.
 
 <details>
@@ -112,7 +112,7 @@ Paket sudah menyertakan teks Mandarin dan Inggris AS yang disesuaikan dengan bud
 
 ### 1. Melalui Antigravity Studio, cara yang disarankan untuk memakai maskot Composer
 
-1. Buka [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.id.md) lalu masuk ke **Kustomisasi → Tema → Galeri tema**. Pilih **Dev Evolution** atau paket lain dan klik **Pasang**. Untuk mengubah warna atau latar sebelum mengekspor `.agtheme`, pilih **Pratinjau dan edit**.
+1. Buka [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.id.md) lalu masuk ke **Kustomisasi → Tema → Galeri tema**. Pilih **Dev Evolution** atau paket lain dan klik **Pasang**. Untuk mengubah warna atau latar sebelum mengekspor `.agtheme`, pilih **Pratinjau dan edit**.
 2. Di **Terpasang**, klik **Terapkan sekarang**, lalu aktifkan **Composer HUD** agar maskot interaktif muncul di atas kolom pesan.
 
 <a name="2-let-an-ai-agent-install-it"></a>
@@ -183,7 +183,7 @@ Daftar pengelola proyek dan kontribusinya juga tersedia di [bagian kreator pada 
 
 ## Aplikasi pendamping Antigravity Studio
 
-**[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.id.md)** adalah aplikasi desktop lokal dari penulis yang sama untuk macOS, Windows, dan Linux.
+**[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/readme/README.id.md)** adalah aplikasi desktop lokal dari penulis yang sama untuk macOS, Windows, dan Linux.
 
 - **Lokakarya tema dan Composer HUD** — Pasang atau perbarui tema sekali klik, edit palet serta latar secara visual, dan tampilkan maskot Composer interaktif di atas kolom pesan.
 - **Grup multiakun dan proksi BYOK** — Terhubung otomatis ke App / IDE / CLI / VS Code, berganti akun saat terkena batas permintaan, dan mendukung lebih dari 30 prasetel model kustom maupun lokal.

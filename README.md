@@ -80,7 +80,7 @@ Ships with localized Chinese and native US-English workplace copy out of the box
 ## What this registry provides
 
 - **Pure declarative `.agtheme` packs**: Zero JavaScript inside themes. CI enforces Light + Dark variants, WCAG AA contrast floors, and strict SVG sanitization on every PR.
-- **Fluid wallpapers &amp; host sync**: Pure-CSS fluid SVG wallpapers scale cleanly across laptop and wide panes, pairing with [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.en.md) to auto-sync conversation width, contrast opacity, and 10-locale switching.
+- **Fluid wallpapers &amp; host sync**: Pure-CSS fluid SVG wallpapers scale cleanly across laptop and wide panes, pairing with [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio) to auto-sync conversation width, contrast opacity, and 10-locale switching.
 - **Zero-JS sprites &amp; AI-friendly PRs**: Add a sprite sheet and a few JSON lines to drive live Composer HUD reactions and 1:1 subagent squads. Point any AI coding agent at [AGENTS.md](AGENTS.md) to install or submit a PR.
 
 <details>
@@ -107,7 +107,7 @@ Ships with localized Chinese and native US-English workplace copy out of the box
 
 ### 1. With Antigravity Studio (recommended, unlocks Composer Sprites)
 
-1. Open [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.en.md) → **Customize → Themes → Discover**, pick **Dev Evolution** (or any pack), and click **Install** (or **Preview & Tune** to remix colors/wallpapers and export `.agtheme`).
+1. Open [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio) → **Customize → Themes → Discover**, pick **Dev Evolution** (or any pack), and click **Install** (or **Preview & Tune** to remix colors/wallpapers and export `.agtheme`).
 2. Click **Apply Now** under **Installed**, then switch on **Composer HUD** to wake up the interactive sprite above your prompt bar.
 
 ### 2. Let an AI agent install it
@@ -212,13 +212,18 @@ Issue submissions skip automated CI checks and preview cards. Only if you cannot
 
 Studio offers 10 interface languages across its main window, tray, and Composer HUD. Theme packs can also include French and German. Names, descriptions, wallpapers, and sprite captions use the translations supplied with each pack and fall back individually when a translation is missing.
 
-Local desktop companion by the same author **[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.en.md)** (macOS / Windows / Linux):
+Local desktop companion by the same author **[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio)** (macOS / Windows / Linux):
 
 - **Theme workshop & Composer HUD**: One-click installs/updates, visual palette/wallpaper editing, and live interactive Composer Sprites above your prompt bar.
 - **Multi-account pool & BYOK proxy**: Auto-connects App / IDE / CLI / VS Code, rotates accounts on rate limits, and routes 30+ custom/local model presets.
 - **Subagent routing & local analytics**: Route subagents to lighter models, browse cross-client history, track local token spend, and sync encrypted configs.
 
-[Download latest release](https://github.com/yuzhiqiang1993/antigravity-studio/releases/latest) · [User Guide](https://yuzhiqiang1993.github.io/antigravity-studio/)
+```bash
+# macOS (Homebrew)
+brew install --cask --no-quarantine yuzhiqiang1993/tap/antigravity-studio
+```
+
+[Download latest release](https://github.com/yuzhiqiang1993/antigravity-studio/releases/latest) · [User Guide](https://yuzhiqiang1993.github.io/antigravity-studio/en/)
 
 ## Content Policy & Takedown
 
