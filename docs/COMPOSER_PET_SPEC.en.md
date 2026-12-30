@@ -129,7 +129,7 @@ All keys under `captions.<locale>` (e.g. `en`, `zh-CN`, `ja`) are optional. Brac
 ## 5. Security & CI Limits
 
 1. **Zero script / plain text only**: `captions` render via `textContent`; control characters are rejected and each caption must be `<= 36` chars.
-2. **Format & magic bytes**: `.png` or `.webp` only (`<= 160 KiB`, width & height `<= 1024 px`), magic bytes must match extension, and dimensions must divide cleanly into square frames (`>= 16px`, 4/5/8/10 rows × 8 cols). State transitions and turnarounds automatically play subtle squash-and-stretch spring transitions in the engine (disabled when `prefers-reduced-motion` is on).
+2. **Format & magic bytes**: `.png` or `.webp` only (`<= 512 KiB`, width & height `<= 1024 px`), magic bytes must match extension, and dimensions must divide cleanly into square frames (`>= 16px`, 4/5/8/10 rows × 8 cols). State transitions and turnarounds automatically play subtle squash-and-stretch spring transitions in the engine (disabled when `prefers-reduced-motion` is on).
 3. **Path confinement**: Relative paths under `assets/` only (no `..`, absolute paths, URLs, or symlinks).
 4. **Validate locally**: Run `node scripts/build-registry.mjs --check`. Reference samples: [`themes/yuzhiqiang1993/antigravity-studio/`](../themes/yuzhiqiang1993/antigravity-studio/) and [`themes/yuzhiqiang1993/shiba-on-duty/`](../themes/yuzhiqiang1993/shiba-on-duty/).
 

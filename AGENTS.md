@@ -166,7 +166,7 @@ themes/<github-handle>/<theme-slug>/
 Themes can optionally ship an interactive pixel-art or illustrated sprite (creatures or humanoids) that patrols above the Antigravity App composer bar via Antigravity Studio's Composer HUD — **zero JavaScript required**. See [`docs/COMPOSER_PET_SPEC.en.md`](docs/COMPOSER_PET_SPEC.en.md) ([中文版](docs/COMPOSER_PET_SPEC.md)) and the reference pack `themes/yuzhiqiang1993/antigravity-studio/` for the full grid map and templates.
 
 - **Minimal setup**: add `"composerPet": { "version": 1, "sprite": "assets/pet.png" }` to `plugin.json`.
-- **Sprite sheets**: `.png` or `.webp` only (`<= 160 KiB`, max `1024x1024`, square frames `>= 16px`, magic bytes verified):
+- **Sprite sheets**: `.png` or `.webp` only (`<= 512 KiB`, max `1024x1024`, square frames `>= 16px`, magic bytes verified):
   - `single-4x8` (`width:height = 2:1`, e.g., `512x256` / `1024x512`): 4 rows × 8 cols (`Row 0` idle/typing, `Row 1` walk/reply, `Row 2` tool/wave, `Row 3` col 0 sleep, col 1 error, cols 2..7 thinking 6-frame loop with 1→2→3 dots above the head).
   - `single-5x8` (`width:height = 8:5`, e.g., `512x320` / `1024x640`): adds optional `Row 4` dedicated to stationary `waitConfirm` so tool-work and wait-confirm use completely distinct animations.
   - `dual-8x8` (`1:1`, e.g., `512x512`) or `dual-10x8` (`4:5`, e.g., `512x640`): first half light mode, second half dark mode.

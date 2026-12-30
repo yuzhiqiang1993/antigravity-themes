@@ -1598,7 +1598,7 @@ function renderHtml(initialPack) {
         : ((st?.spriteDark || (!st && pet?.spriteDark)) ? 'spriteDark' : 'sprite');
       const spKey = st ? ('stage:' + st.id + ':' + baseKey) : baseKey;
       const bytes = b.spriteMeta?.[spKey]?.bytes || 0;
-      const kib = bytes ? (bytes / 1024).toFixed(1) + ' KiB / 160 KiB' : '—';
+      const kib = bytes ? (bytes / 1024).toFixed(1) + ' KiB / 512 KiB' : '—';
       const fw = app.spriteInfo.natW ? (app.spriteInfo.natW / 8) + '×' + (app.spriteInfo.natW / 8) + ' px' : '—';
       $('metaKv').innerHTML = [
         ['主题目录', b.relPath],
