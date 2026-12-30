@@ -1,0 +1,13 @@
+{
+  "install": "npm ci --prefix cloud-run --no-audit --no-fund && node --test scripts/theme-locales.test.mjs && node scripts/build-registry.mjs --check",
+  "terminals": [
+    {
+      "name": "Theme Preview",
+      "command": "node scripts/preview-local.mjs --port 4173 --no-open"
+    },
+    {
+      "name": "Cloud Run Gallery",
+      "command": "PREFER_LOCAL_HTML=1 PORT=8080 node cloud-run/server.js"
+    }
+  ]
+}
