@@ -25,6 +25,9 @@
         50% { transform: translate(16px, 28px); opacity: 0.75; }
         100% { transform: translate(0, 74px); opacity: 0.1; }
       }
+      @media (prefers-reduced-motion: reduce) {
+        .aurora, .snow { animation: none; }
+      }
     </style>
   </defs>
   <rect width="1600" height="900" fill="url(#nsdSky)"/>

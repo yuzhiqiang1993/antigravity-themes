@@ -335,14 +335,43 @@ function escapeHtmlAttr(value) {
     .replace(/"/g, '&quot;');
 }
 
+const DEFAULT_PUBLIC_ORIGIN = 'https://agy-theme-hub.cloud.run';
+const EXTRA_ALLOWED_HOSTS = String(process.env.ALLOWED_PUBLIC_HOSTS || '')
+  .split(',')
+  .map((h) => h.trim().toLowerCase())
+  .filter(Boolean);
+
+function isAllowedPublicHost(host) {
+  if (!host || /[\s/\\@?#]/.test(host)) return false;
+  const lower = host.toLowerCase();
+  const bare = lower.replace(/:\d+$/, '');
+  if (
+    bare === 'agy-theme-hub.cloud.run' ||
+    bare === 'yuzhiqiang1993.github.io' ||
+    bare === 'localhost' ||
+    bare === '127.0.0.1' ||
+    EXTRA_ALLOWED_HOSTS.includes(bare) ||
+    EXTRA_ALLOWED_HOSTS.includes(lower)
+  ) {
+    return true;
+  }
+  return /^[a-z0-9-]+\.[a-z0-9-]+\.a\.run\.app$/.test(bare) || /^antigravity-themes-[a-z0-9-]+\.a\.run\.app$/.test(bare);
+}
+
 function getRequestOrigin(req) {
   const protoHeader = req.headers['x-forwarded-proto'];
-  const proto = (Array.isArray(protoHeader) ? protoHeader[0] : protoHeader || req.protocol || 'https')
+  const rawProto = (Array.isArray(protoHeader) ? protoHeader[0] : protoHeader || req.protocol || 'https')
     .split(',')[0]
-    .trim();
-  const hostHeader = req.headers['x-forwarded-host'] || req.get('host') || 'agy-theme-hub.cloud.run';
+    .trim()
+    .toLowerCase();
+  const proto = rawProto === 'http' || rawProto === 'https' ? rawProto : 'https';
+  const hostHeader = req.headers['x-forwarded-host'] || req.get('host') || '';
   const host = (Array.isArray(hostHeader) ? hostHeader[0] : hostHeader).split(',')[0].trim();
-  return `${proto}://${host}`;
+  if (!isAllowedPublicHost(host)) {
+    return DEFAULT_PUBLIC_ORIGIN;
+  }
+  const safeProto = host.startsWith('localhost') || host.startsWith('127.0.0.1') ? proto : 'https';
+  return `${safeProto}://${host}`;
 }
 
 function findThemeInRegistry(registry, queryValue) {

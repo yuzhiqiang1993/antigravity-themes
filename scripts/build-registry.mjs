@@ -54,7 +54,7 @@ const GUARD_REPORT_PATH = readArgValue('--guard-report');
 const GUARD_JSON_PATH = readArgValue('--guard-json');
 const GUARD_FAILED = process.argv.includes('--guard-failed');
 
-const MAX_MANIFEST_BYTES = 32 * 1024;
+const MAX_MANIFEST_BYTES = 64 * 1024;
 const MAX_THEME_JSON_BYTES = 64 * 1024;
 const MAX_SVG_BYTES = 512 * 1024;
 const MAX_RASTER_BYTES = 4 * 1024 * 1024;
@@ -68,7 +68,8 @@ const MAX_PET_TAP_CAPTIONS = 8;
 const MAX_PET_STAGES = 4;
 const MAX_PET_STAGE_ID_CHARS = 24;
 const MAX_PET_STAGE_TURNS = 999;
-const MAX_ARCHIVE_BYTES = 20 * 1024 * 1024;
+const MAX_ARCHIVE_BYTES = 8 * 1024 * 1024;
+const MAX_ARCHIVE_FILES = 64;
 const MAX_THEMES_PER_PACK = 32;
 
 const ALLOWED_PET_CAPTION_KEYS = new Set([
@@ -332,6 +333,30 @@ function getLocaleVariantLabel(i18n, locale, mode) {
   return String(entry.labels?.[mode] || entry.labels?.['*'] || entry.displayName || '').trim();
 }
 
+function normalizeSvgStyleForScan(rawCss) {
+  const withoutComments = String(rawCss || '').replace(/\/\*[\s\S]*?\*\//g, '');
+  let out = '';
+  for (let i = 0; i < withoutComments.length; i++) {
+    const ch = withoutComments[i];
+    if (ch !== '\\' || i + 1 >= withoutComments.length) {
+      out += ch;
+      continue;
+    }
+    const rest = withoutComments.slice(i + 1);
+    const hexMatch = /^([0-9a-fA-F]{1,6})[ \t\r\n\f]?/.exec(rest);
+    if (hexMatch) {
+      const cp = Number.parseInt(hexMatch[1], 16);
+      if (cp > 0 && cp <= 0x10ffff) out += String.fromCodePoint(cp);
+      i += hexMatch[0].length;
+      continue;
+    }
+    const next = withoutComments[i + 1];
+    if (next !== '\n' && next !== '\r') out += next;
+    i += 1;
+  }
+  return out;
+}
+
 function validateWallpaper(packDir, relSrc, errors) {
   const trimmed = String(relSrc || '').trim();
   if (!trimmed || trimmed.includes('://') || trimmed.startsWith('/') || trimmed.startsWith('\\')) {
@@ -361,19 +386,26 @@ function validateWallpaper(packDir, relSrc, errors) {
       return null;
     }
     const text = raw.toString('utf8');
-    if (!/<svg\b[^>]*xmlns=["']http:\/\/www\.w3\.org\/2000\/svg["']/i.test(text)) {
-      errors.push(`SVG missing standard xmlns root: ${relSrc}`);
+    if (!/<svg\b[^>]*xmlns=["']http:\/\/www\.w3\.org\/2000\/svg["']/i.test(text) || !/<\/svg\s*>/i.test(text)) {
+      errors.push(`SVG missing standard xmlns root or closing </svg>: ${relSrc}`);
       return null;
     }
     const forbidden = [
       /<script\b/i,
       /<foreignObject\b/i,
+      /<iframe\b/i,
+      /<object\b/i,
+      /<embed\b/i,
       /\son[a-z]+\s*=/i,
       /javascript\s*:/i,
+      /vbscript\s*:/i,
+      /file\s*:/i,
+      /data\s*:\s*image\/svg\+xml/i,
+      /data\s*:\s*text\/html/i,
       /<!ENTITY\b/i,
-      /<!DOCTYPE\b[^>]+\[/i,
-      /(?:href|src)\s*=\s*["']\s*https?:\/\//i,
-      /url\(\s*["']?\s*https?:\/\//i,
+      /<!DOCTYPE\b/i,
+      /(?:href|src)\s*=\s*["']\s*(?:https?:)?\/\//i,
+      /url\(\s*["']?\s*(?:https?:)?\/\//i,
     ];
     for (const pattern of forbidden) {
       if (pattern.test(text)) {
@@ -381,7 +413,26 @@ function validateWallpaper(packDir, relSrc, errors) {
         return null;
       }
     }
-    return { normalized, ext, size: raw.length, animated: isAnimatedSvgContent(text) };
+    const styleMatches = text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi);
+    const styleForbidden = [
+      /@import\b/i,
+      /image-set\s*\(/i,
+      /url\(\s*["']?\s*(?:https?:\/\/|\/\/|javascript:|vbscript:|file:|data:\s*image\/svg\+xml|data:\s*text\/html)/i,
+    ];
+    for (const match of styleMatches) {
+      const normalizedCss = normalizeSvgStyleForScan(match[1]);
+      for (const pattern of styleForbidden) {
+        if (pattern.test(normalizedCss)) {
+          errors.push(`SVG <style> failed security scan (${pattern}): ${relSrc}`);
+          return null;
+        }
+      }
+    }
+    const animated = isAnimatedSvgContent(text);
+    if (animated && !/prefers-reduced-motion/i.test(text)) {
+      console.warn(`! warning: animated SVG lacks @media (prefers-reduced-motion: reduce): ${path.relative(REPO_ROOT, resolved)}`);
+    }
+    return { normalized, ext, size: raw.length, animated };
   }
   if (['.webp', '.png', '.jpg', '.jpeg'].includes(ext)) {
     if (raw.length === 0 || raw.length > MAX_RASTER_BYTES) {
@@ -1455,6 +1506,7 @@ function parseThemeCandidate(candidate, studioStats, existingMeta, fallbackNowIs
     variantDocs.push({ fileName, doc, rawVariantId, scopedId, mode, label, wallpaperFiles });
     variants.push({
       id: scopedId,
+      file: fileName,
       label,
       label_zh: meta.label_zh || '',
       mode,
@@ -1660,6 +1712,9 @@ function finalizeThemePack(parsed) {
   }
 
   const packFiles = collectPackFiles(candidate.packDir, overrides);
+  if (packFiles.length > MAX_ARCHIVE_FILES) {
+    return { errors: [`Archive contains too many files (${packFiles.length} > ${MAX_ARCHIVE_FILES})`] };
+  }
   const zipBuf = buildDeterministicZip(packFiles);
   if (zipBuf.length > MAX_ARCHIVE_BYTES) {
     return { errors: [`Archive exceeds ${MAX_ARCHIVE_BYTES} bytes (${zipBuf.length})`] };

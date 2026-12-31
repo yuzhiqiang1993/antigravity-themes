@@ -17,6 +17,9 @@
         50% { transform: translate(22px, 28px) rotate(18deg); opacity: 0.62; }
         100% { transform: translate(0px, -14px) rotate(-10deg); opacity: 0.25; }
       }
+      @media (prefers-reduced-motion: reduce) {
+        .petal { animation: none; }
+      }
     </style>
   </defs>
   <rect width="1600" height="900" fill="#faf5f2"/>
