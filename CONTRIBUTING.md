@@ -133,8 +133,8 @@ PR 提交后，CI（`node scripts/build-registry.mjs --check`）会自动运行�
 4. **避免占用内置保留名**：`themes/*.json` 中的 `label` 不能与 Antigravity 官方内置预设同名（例如 `Default`、`Catppuccin`、`Everforest`、`Gruvbox Material`、`One Dark Pro`、`Tokyo Night`、`Solarized Dark` 等）。
 5. **壁纸与体积限制**：
    - 允许 `svg`、`png`、`webp`、`jpg`、`jpeg`；图片魔数需与扩展名匹配。
-   - 单张 SVG 不超过 512 KB，光栅图不超过 4 MB，单个主题包归档不超过 20 MB。
-   - SVG 内严禁包含 `<script>`、`javascript:`、`foreignObject`、`on*=` 事件、`<!DOCTYPE` 或外部资源 `href`/`url(...)`（仅允许静态图形与纯 CSS `@keyframes` 动画，推荐配合 `@media (prefers-reduced-motion: reduce)`）。
+   - 单张 SVG 不超过 512 KiB，光栅图不超过 4 MiB，单个主题包归档不超过 8 MiB（且不超过 64 个文件）。
+   - SVG 内严禁包含 `<script>`、`javascript:`、`vbscript:`、`file:`、`data:image/svg+xml`、`data:text/html`、`foreignObject`、`<iframe>`/`<object>`/`<embed>`、`on*=` 事件、`<!DOCTYPE`、`<!ENTITY`、CSS `@import`/`image-set(` 或外部资源 `href`/`url(...)`（仅允许静态图形与纯 CSS `@keyframes` 动画，推荐配合 `@media (prefers-reduced-motion: reduce)`）。
 6. **必须有合法色板与 WCAG AA 对比度（CI 硬门禁）**：`seeds` 需提供有效的不透明十六进制 `background`、`foreground`、`primary`（建议完整补齐 `primaryForeground`、`codeForeground` 与 18 项 `syntax` token）。CI 强制检查正文对比度 `>= 4.5:1`、按钮对比度 `>= 4.5:1`、注释对比度 `>= 3.0:1`。
 7. **语义化版本号递增**：`plugin.json` 中的 `version` 需采用 `major.minor.patch` 格式（如 `1.0.0`）。更新已有主题时必须调高版本号，否则 CI 会拦截。
 8. **内容与版权责任（原创优先 + 投诉即删）**：
@@ -142,7 +142,7 @@ PR 提交后，CI（`node scripts/build-registry.mjs --check`）会自动运行�
    - 创作者须自行对所提交素材的权属负责；若主题涉及第三方 IP 元素，创作者应自行取得相应许可（或确认符合权利方授权条款）并在说明中体现非官方致敬性质，不得暗示官方合作或授权。
    - **严格禁止**直接搬运官方原画、立绘、截图或游戏解包资源，禁止擅用官方商标/Logo，禁止 NSFW、广告引流或低质灌水。
    - 如收到权利人有效版权投诉（[版权申诉 / 下架表单](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=takedown-request.yml)），核实后将第一时间下架并清理归档与 CDN 缓存。
-9. **可选：输入框互动精灵（`composerPet`）**：想要像官方 Studio 主题一样在输入框上沿拥有随思考/编辑文件/飙速输出/等待确认/多子代理实时联动的专属互动精灵（萌宠、角色或人形皆可），只需按 [互动精灵制作规范](docs/COMPOSER_PET_SPEC.md) 提供 1 张 4×8 或 8×8 透明 PNG/WebP 精灵图（`≤ 128 KiB`）并在 `plugin.json` 声明 `composerPet`，零 JS 即可获得全套细化动效。参考样板：`themes/yuzhiqiang1993/antigravity-studio/`、`themes/yuzhiqiang1993/shiba-on-duty/`。
+9. **可选：输入框互动精灵（`composerPet`）**：想要像官方 Studio 主题一样在输入框上沿拥有随思考/编辑文件/飙速输出/等待确认/多子代理实时联动的专属互动精灵（萌宠、角色或人形皆可），只需按 [互动精灵制作规范](docs/COMPOSER_PET_SPEC.md) 提供 1 张 4×8 / 5×8 / 8×8 / 10×8 透明 PNG/WebP 精灵图（`≤ 512 KiB`）并在 `plugin.json` 声明 `composerPet`，零 JS 即可获得全套细化动效。参考样板：`themes/yuzhiqiang1993/antigravity-studio/`、`themes/yuzhiqiang1993/shiba-on-duty/`。
 
 ---
 
@@ -165,6 +165,9 @@ PR 提交后，CI（`node scripts/build-registry.mjs --check`）会自动运行�
 无需安装任何 npm 依赖（Node 18+ 直接运行）：
 
 ```bash
+# 0. 可选：用脚手架一键生成合法双模式主题骨架（自带通过 CI 的双色板与占位 SVG）
+node scripts/init-theme.mjs <your-github-handle> <theme-slug> [--pet]
+
 # 1. 启动本地交互预览器（实时切换深浅色、壁纸与精灵全状态动画，保存文件自动热刷新）
 node scripts/preview-local.mjs themes/<your-github-handle>/<theme-slug>
 

@@ -119,8 +119,8 @@ Every PR runs `check-pr-guard.mjs` and `node scripts/build-registry.mjs --check`
 4. **No reserved labels**: `label` must not collide with built-in Antigravity presets (`Default`, `Catppuccin`, `Everforest`, `Gruvbox Material`, `One Dark Pro`, `Tokyo Night`, `Solarized Dark`, `Dracula`, `Monokai`, `Nord`, `Vesper`, etc.).
 5. **Wallpaper limits & SVG safety**:
    - Allowed formats: `svg`, `png`, `webp`, `jpg`, `jpeg` (magic bytes must match extension; no `.gif`).
-   - Limits: `<= 512 KiB` per SVG, `<= 4 MiB` per raster, `<= 20 MiB` per archive.
-   - SVGs must not contain `<script>`, `javascript:`, `<foreignObject>`, `<iframe>`, `on*=` attributes, `<!DOCTYPE`, or external `http(s)://` URLs. Pure CSS `@keyframes` with `@media (prefers-reduced-motion: reduce)` is supported.
+   - Limits: `<= 512 KiB` per SVG, `<= 4 MiB` per raster, `<= 8 MiB` and `<= 64` files per archive.
+   - SVGs must not contain `<script>`, `javascript:`, `vbscript:`, `file:`, `data:image/svg+xml`, `data:text/html`, `<foreignObject>`, `<iframe>`/`<object>`/`<embed>`, `on*=` attributes, `<!DOCTYPE`, `<!ENTITY`, CSS `@import`/`image-set(`, or external `http(s)://` / protocol-relative URLs. Pure CSS `@keyframes` with `@media (prefers-reduced-motion: reduce)` is supported.
 6. **WCAG AA contrast floor**:
    - `foreground` on `background` (and opaque `card`): `>= 4.5:1`
    - `primaryForeground` on `primary`: `>= 4.5:1`
@@ -152,6 +152,9 @@ If you are the original author and want to unpublish your own theme, open a Pull
 ## Local Preview, Real App Testing & Validation
 
 ```bash
+# 0. Optional: scaffold a CI-ready dual-mode theme pack (zero dependencies)
+node scripts/init-theme.mjs <your-github-handle> <theme-slug> [--pet]
+
 # 1. Launch the zero-dependency local interactive previewer (Light/Dark, wallpapers, all sprite states, live reload)
 node scripts/preview-local.mjs themes/<your-github-handle>/<theme-slug>
 

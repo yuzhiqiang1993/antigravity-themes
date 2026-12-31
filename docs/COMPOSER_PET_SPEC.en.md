@@ -29,15 +29,17 @@ As long as `assets/pet.png` follows the 4×8 (or combined 8×8) transparent spri
 
 | Option | Fields | Recommended Size (64px cell) | Best For |
 | :--- | :--- | :--- | :--- |
-| **A. Single sheet** | `"sprite": "assets/pet.png"` | `512 × 256` (4 rows × 8 cols) | One sprite shared by both Light & Dark |
-| **B. Split sheets** | `"spriteLight": "assets/pet-light.png"` + `"spriteDark": "assets/pet-dark.png"` | `512 × 256` each (4 rows × 8 cols) | Separate lighting/outfits per mode |
-| **C. Combined dual sheet** | `"sprite": "assets/pet.png"` (optional `"sheetLayout": "dual-8x8"`) | `512 × 512` (8 rows × 8 cols) | Single file: rows 0..3 Light, rows 4..7 Dark (see `themes/yuzhiqiang1993/antigravity-studio/`) |
+| **A. Single sheet** | `"sprite": "assets/pet.png"` | `512 × 256` (4×8) or `512 × 320` (5×8) | One sprite shared by both Light & Dark (`5×8` adds dedicated Row 4 for `waitConfirm`) |
+| **B. Split sheets** | `"spriteLight": "assets/pet-light.png"` + `"spriteDark": "assets/pet-dark.png"` | `512 × 256` (4×8) or `512 × 320` (5×8) each | Separate lighting/outfits per mode |
+| **C. Combined dual sheet** | `"sprite": "assets/pet.png"` (optional `"sheetLayout": "dual-8x8"` / `"dual-10x8"`) | `512 × 512` (8×8) or `512 × 640` (10×8) | Single file: first half Light, second half Dark (see `themes/yuzhiqiang1993/antigravity-studio/`) |
 
 > **Auto layout detection**: When `sheetLayout` is omitted, both Studio and CI infer it from aspect ratio:
 > - `width : height == 2 : 1` (e.g. `512 × 256`) → `single-4x8`
+> - `width : height == 8 : 5` (e.g. `512 × 320`) → `single-5x8`
 > - `width : height == 1 : 1` (e.g. `512 × 512`) → `dual-8x8` (rows 0..3 Light, rows 4..7 Dark)
+> - `width : height == 4 : 5` (e.g. `512 × 640`) → `dual-10x8` (rows 0..4 Light, rows 5..9 Dark)
 
-### 2.2 Grid Animation Map (4 Rows × 8 Columns)
+### 2.2 Grid Animation Map (4 or 5 Rows × 8 Columns)
 
 Every cell must be a **square** (`>= 16px`, recommended `64 × 64 px`; full image `<= 1024 × 1024 px`).
 
@@ -48,11 +50,13 @@ Row 0 Idle  │  f0   │  f1   │  f2   │  f3   │  f4   │  f5   │  f6 
             ├───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
 Row 1 Walk  │  f0   │  f1   │  f2   │  f3   │  f4   │  f5   │  f6   │  f7   │  8-frame loop: patrol / reply / turbo sprint
             ├───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
-Row 2 Tool  │  f0   │  f1   │  f2   │  f3   │  f4   │  f5   │  f6   │  f7   │  8-frame loop: tool call / confirm-needed wave
+Row 2 Tool  │  f0   │  f1   │  f2   │  f3   │  f4   │  f5   │  f6   │  f7   │  8-frame loop: tool call / confirm-needed wave (4×8 fallback)
             ├───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
 Row 3 Mood  │ Sleep │ Error │ Thk 0 │ Thk 1 │ Thk 2 │ Thk 3 │ Thk 4 │ Thk 5 │  col 0 sleep / col 1 error / col 2..7 6-frame thinking
+            ├───────┼───────┼───────┼───────┼───────┼───────┼───────┼───────┤
+Row 4 Wait  │  f0   │  f1   │  f2   │  f3   │  f4   │  f5   │  f6   │  f7   │  Optional (5×8 / 10×8): dedicated stationary waitConfirm loop
             └───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
-(In dual-8x8 mode, Rows 4..7 mirror Rows 0..3 for Dark mode.)
+(In dual-8x8 mode, Rows 4..7 mirror Rows 0..3 for Dark mode; in dual-10x8 mode, Rows 5..9 mirror Rows 0..4 for Dark mode.)
 ```
 
 ### 2.3 Drawing Guidelines (64×64 Cell Reference)
@@ -104,6 +108,10 @@ Row 3 Mood  │ Sleep │ Error │ Thk 0 │ Thk 1 │ Thk 2 │ Thk 3 │ Thk 
 | `narrowSize` | `number` | No | `36` | Narrow composer (`<= 420px`) CSS px (`24..52`; recommended `40..46` for humanoids) |
 | `facing` | `string` | No | `"left"` | `"left"` or `"right"` |
 | `groundOffsetY` | `number` | No | `9` | Vertical offset percentage (`-10..20`) |
+| `paceMode` | `string` | No | `"adaptive"` | Movement cadence: `"adaptive"` (scales with streaming speed) or `"steady"` |
+| `normalSpeed` | `number` | No | `1.0` | Cruise speed multiplier (`0.25..1.5`) |
+| `waitingPose` | `string` | No | `"walk"` | Pose while waiting for first token: `"walk"` or `"idle"` |
+| `poseDebounceMs` | `number` | No | `0` | Pose switch debounce in milliseconds (`0..2000`) |
 | `palette.{light,dark}` | `object` | No | Studio blue | 4 opaque hex colors (`#rgb`/`#rrggbb`): `water`, `glint`, `paper`, `ink` |
 | `effects.ripple` | `boolean` | No | `true` | Ground ripple / soft shadow |
 | `effects.bubbles` | `boolean` | No | `true` | Trailing bubbles while moving (set `false` for land sprites) |
@@ -115,13 +123,13 @@ Row 3 Mood  │ Sleep │ Error │ Thk 0 │ Thk 1 │ Thk 2 │ Thk 3 │ Thk 
 
 ---
 
-## 4. Caption Keys (24 States + `tapCaptions`)
+## 4. Caption Keys (25 States + `tapCaptions`)
 
 Set `sleep` to show a caption while the sprite rests. Omit it to keep the bubble hidden at rest. Error messages take priority. Clicking the sprite triggers a brief spring hop and a 2.4s plain-text bubble (`tapCaptions` pool → `captions.tap` → built-in pool, without stealing composer focus). Switching into a genuinely new blank conversation plays a brief 1.8s `greet` wave (never on reload or history switch). The `typing` greeting appears while the user types and the sprite returns to rest after 1.35 seconds of inactivity or when the input is cleared. Thinking and deep thinking run at `0.4x`, while tool calls run at `1.1x`.
 
 All keys under `captions.<locale>` (e.g. `en`, `zh-CN`, `ja`) are optional. Braces mark placeholders.
 
-- **Rest, greeting, tap, input and execution** · `sleep`, `greet`, `tap`, `typing`, `thinking`, `deepThinking` (`{sec}`), `idea`, `stageUp`, `working`, `toolFallback`, `compacting`
+- **Rest, greeting, tap, input and execution** · `sleep`, `greet`, `tap`, `typing`, `waiting`, `thinking`, `deepThinking` (`{sec}`), `idea`, `stageUp`, `working`, `toolFallback`, `compacting`
 - Streaming & retries: `replying`, `replySpeed` (`{tps}`), `replyTurbo` (`{tps}`), `waitConfirm`, `switching`, `switched`, `retrying`
 - Errors: `errQuota`, `errRate`, `errCtx`, `errAuth`, `errBusy`, `errNet`, `errGeneric`
 

@@ -137,6 +137,10 @@ Row 4 确认* │  f0   │  f1   │  f2   │  f3   │  f4   │  f5   │  f
 | `narrowSize` | `number` | 否 | `36` | 窄窗（输入框 ≤ 420px）下的显示尺寸（CSS px，范围 `24..52`；人形建议 `40~46`） |
 | `facing` | `string` | 否 | `"left"` | 精灵原画面朝方向：`"left"` 或 `"right"` |
 | `groundOffsetY` | `number` | 否 | `9` | 垂直贴边微调（百分比，范围 `-10..20`；越大越贴近底边） |
+| `paceMode` | `string` | 否 | `"adaptive"` | 移动节奏：`"adaptive"`（随吐字速率自适应加速/冲刺）或 `"steady"`（平稳匀速） |
+| `normalSpeed` | `number` | 否 | `1.0` | 常规巡游倍率（数值，范围 `0.25..1.5`） |
+| `waitingPose` | `string` | 否 | `"walk"` | 等待首字响应时的姿态：`"walk"`（慢步巡游）或 `"idle"`（原地待机） |
+| `poseDebounceMs` | `number` | 否 | `0` | 动作状态切换防抖毫秒数（整数，范围 `0..2000`） |
 | `palette.light` / `palette.dark` | `object` | 否 | Studio 默认蓝 | 4 个不透明 Hex 色（`#rgb` 或 `#rrggbb`）：`water`（脚下波纹/光晕/气泡）、`glint`（高亮星芒与子代理小点）、`paper`（气泡底色）、`ink`（气泡文字色） |
 | `effects.ripple` | `boolean` | 否 | `true` | 是否显示脚下波纹/柔和投影（陆地角色可关闭或用低饱和 `water` 色模拟影子） |
 | `effects.bubbles` | `boolean` | 否 | `true` | 巡游/输出时身后是否冒小气泡（非水生角色建议设为 `false`） |
@@ -150,7 +154,7 @@ Row 4 确认* │  f0   │  f1   │  f2   │  f3   │  f4   │  f5   │  f
 
 ---
 
-## 4. 状态机与可自定义台词键（24 项 + 随机点击台词 `tapCaptions`）
+## 4. 状态机与可自定义台词键（25 项 + 随机点击台词 `tapCaptions`）
 
 Studio HUD 会自动根据实时会话状态驱动速度、动作与气泡；作者可按角色人设自由覆写任意台词（未填项自动回退默认文案）：
 
@@ -160,6 +164,7 @@ Studio HUD 会自动根据实时会话状态驱动速度、动作与气泡；作
 | 新会话登场 | 切入真正的新空白会话时播放 1.8 秒简短挥手与招呼气泡（重载或切历史会话不触发） | `greet` | `新会话，随时待命` | `Fresh chat, ready!` | 无 |
 | 轻点击互动 | 点击精灵本体触发轻跃动 + 2.4 秒纯文本气泡（优先从 `tapCaptions` 随机轮换，其次读 `captions.tap`，未配置时回退默认短句池） | `tap` / `tapCaptions` | 默认 3 句轮换 | 默认 3 句轮换 | 无 |
 | 空闲时输入文字 | 原地探头，停打 1.35 秒或清空输入框后恢复休息状态 | `typing` | `准备干点什么大事？` | `Got big plans?` | 无 |
+| 等待首字响应 | 按 `waitingPose` 执行慢步或待机 | `waiting` | `等待响应中…` | `Waiting…` | 无 |
 | 模型思考（0~14s） | `0.4x` 慢走 + Row 3 思考帧 | `thinking` | `思考中…` | `Thinking…` | 无 |
 | 深度思考（≥ 15s） | `0.4x` 慢走 + 每秒更新 | `deepThinking` | `深度思考 · {sec}s` | `Deep thinking · {sec}s` | `{sec}` |
 | 思考结束转入执行 | 恢复执行速度（工具调用 `1.1x`）+ 弹 1.25s `✦` | `idea` | `想到了，开干` | `Got it, on it!` | 无 |

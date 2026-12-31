@@ -1119,12 +1119,30 @@
       display: inline-flex;
       align-items: flex-end;
       gap: 6px;
+      pointer-events: auto;
       animation: petWalk 9s linear infinite alternate;
     }
-    .pet-sprite-box { overflow: hidden; flex-shrink: 0; }
+    .pet-walker.is-still {
+      animation: none;
+      left: 24%;
+    }
+    .pet-walker.is-slow {
+      animation-duration: 18s;
+    }
+    .pet-sprite-box {
+      overflow: hidden;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 140ms var(--ease);
+    }
+    .pet-sprite-box.is-hop { transform: translateY(-5px) scale(1.04); }
     .pet-sprite-flip { width: 100%; height: 100%; animation: petFace 18s steps(1) infinite; }
     .pet-sprite-flip.face-right { animation: petFaceRight 18s steps(1) infinite; }
+    .pet-sprite-flip.is-still { animation: none; transform: none; }
+    .pet-sprite-flip.is-still.face-right { transform: none; }
     .pet-sprite-sheet { display: block; max-width: none; animation: petFrames 0.85s steps(8) infinite; }
+    .pet-sprite-sheet.is-static { animation: none; }
+    .pet-sprite-sheet.is-think { animation: petThinkFrames 1.35s steps(6) infinite; }
     .pet-bubble {
       padding: 3px 8px;
       border-radius: 999px;
@@ -1136,8 +1154,77 @@
     }
     @keyframes petWalk { from { left: 6%; } to { left: 58%; } }
     @keyframes petFrames { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+    @keyframes petThinkFrames { from { transform: translateX(0); } to { transform: translateX(-75%); } }
     @keyframes petFace { 0%, 49.9% { transform: scaleX(-1); } 50%, 100% { transform: scaleX(1); } }
     @keyframes petFaceRight { 0%, 49.9% { transform: scaleX(1); } 50%, 100% { transform: scaleX(-1); } }
+
+    /* Client-side Sprite Workbench Modal */
+    .workbench-dialog {
+      width: min(680px, 94vw);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .wb-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .wb-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .wb-field select, .wb-field input[type="file"] {
+      height: 34px;
+      padding: 0 8px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.8rem;
+    }
+    .wb-canvas-wrap {
+      border: 1px dashed var(--line);
+      border-radius: var(--r-md);
+      background: repeating-conic-gradient(var(--surface-2) 0% 25%, var(--surface) 0% 50%) 50% / 16px 16px;
+      min-height: 200px;
+      max-height: 340px;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .wb-canvas-wrap canvas {
+      max-width: 100%;
+      height: auto;
+      image-rendering: pixelated;
+    }
+    .wb-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .wb-meta strong.is-ok { color: #16a34a; }
+    .wb-meta strong.is-warn { color: #dc2626; }
+    .wb-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    @media (max-width: 640px) {
+      .wb-controls { grid-template-columns: 1fr; }
+    }
 
     /* Interactive sprite stage & locale sub-bar (only visible when theme supports them) */
     .stage-extras {
@@ -1931,6 +2018,10 @@
           </div>
 
           <div class="stage-extras" id="stageExtras" hidden>
+            <div class="stage-extras-group" id="stagePoseWrap" hidden>
+              <span class="stage-extras-label" id="lblSpritePose">Motion</span>
+              <div class="seg" id="poseBar" role="group" aria-label="Sprite motion"></div>
+            </div>
             <div class="stage-extras-group" id="stagePetWrap" hidden>
               <span class="stage-extras-label" id="lblSpriteStage">Sprite state</span>
               <div class="seg" id="stageBar" role="group" aria-label="Sprite stage"></div>
@@ -1973,6 +2064,10 @@
                 <button type="button" id="snipTabAi" aria-pressed="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
                   <span id="snipTabAiLabel">AI prompt</span>
+                </button>
+                <button type="button" id="snipTabStudio" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+                  <span id="snipTabStudioLabel">studioctl</span>
                 </button>
                 <button type="button" id="snipTabCli" aria-pressed="false">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-5-6-5"/><path d="M12 19h8"/></svg>
@@ -2025,6 +2120,9 @@
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <span class="btn-label" id="btnCopyPrPromptLabel">Copy PR prompt</span>
             </button>
+            <button type="button" class="btn" id="btnOpenSpriteWb">
+              <span class="btn-label" id="btnOpenSpriteWbLabel">Sprite Workbench</span>
+            </button>
             <a class="text-link" id="linkContributing" href="https://github.com/yuzhiqiang1993/antigravity-themes/blob/main/CONTRIBUTING.en.md" target="_blank" rel="noopener">
               <span id="linkContributingLabel">Contributing guide</span>
               <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
@@ -2074,6 +2172,59 @@
       </div>
       <p class="auth-error" id="authModalError" hidden></p>
       <p class="auth-dialog-foot" id="authModalFoot">One account per email. Syncs likes and bookmarks across devices.</p>
+    </div>
+  </div>
+
+  <div class="auth-backdrop" id="spriteWbModal" hidden role="dialog" aria-modal="true" aria-labelledby="spriteWbTitle">
+    <div class="auth-dialog workbench-dialog">
+      <div class="auth-dialog-head">
+        <div>
+          <h3 class="auth-dialog-title" id="spriteWbTitle">Sprite Sheet Workbench</h3>
+          <p class="auth-dialog-sub" id="spriteWbSub">Inspect 4×8 / 5×8 / 8×8 / 10×8 grid cells &amp; foot baseline locally, then export a ≤ 512 KiB PNG/WebP.</p>
+        </div>
+        <button type="button" class="auth-close" id="btnCloseSpriteWb" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="wb-controls">
+        <label class="wb-field">
+          <span id="wbLblFile">Source PNG / WebP</span>
+          <input type="file" id="wbFileInput" accept="image/png,image/webp"/>
+        </label>
+        <label class="wb-field">
+          <span id="wbLblLayout">Grid layout</span>
+          <select id="wbLayoutSelect">
+            <option value="single-4x8">single-4x8 (4×8)</option>
+            <option value="single-5x8">single-5x8 (5×8)</option>
+            <option value="dual-8x8">dual-8x8 (8×8)</option>
+            <option value="dual-10x8">dual-10x8 (10×8)</option>
+          </select>
+        </label>
+        <label class="wb-field">
+          <span id="wbLblCell">Target cell size</span>
+          <select id="wbCellSelect">
+            <option value="32">32 px</option>
+            <option value="48">48 px</option>
+            <option value="64" selected>64 px</option>
+            <option value="96">96 px</option>
+            <option value="128">128 px</option>
+          </select>
+        </label>
+      </div>
+      <div class="wb-canvas-wrap">
+        <canvas id="wbCanvas" width="512" height="256"></canvas>
+      </div>
+      <div class="wb-meta">
+        <span id="wbStatus">Select a sprite sheet image to inspect alignment and size.</span>
+        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+          <input type="checkbox" id="wbShowGrid" checked/>
+          <span id="wbLblGuides">Grid &amp; foot baseline</span>
+        </label>
+      </div>
+      <div class="wb-actions">
+        <button type="button" class="btn" id="wbExportPng" disabled>Export PNG</button>
+        <button type="button" class="btn btn-primary" id="wbExportWebp" disabled>Export WebP</button>
+      </div>
     </div>
   </div>
 
@@ -2154,8 +2305,15 @@
         send: 'Send',
         userMsg: 'Check contrast for Light and Dark.',
         assistantLead: 'Checked <code class="inline">light.json</code> &amp; <code class="inline">dark.json</code> (<a class="fake-link" href="#wcag" onclick="return false">WCAG AA</a>).',
-        lblSpriteStage: 'Sprite',
+        lblSpritePose: 'Motion',
+        lblSpriteStage: 'Stage',
         lblPackLocale: 'Pack locale',
+        poseWalk: 'Turbo',
+        poseThink: 'Think',
+        poseTool: 'Tool',
+        poseWait: 'Confirm',
+        poseSleep: 'Sleep',
+        poseErr: 'Error',
         stageBase: 'Lv.1',
         stageErr: 'Error',
         copyInstall: 'Copy Install Prompt',
@@ -2168,6 +2326,7 @@
         share: 'Share',
         source: 'Source',
         tabAi: 'AI prompt',
+        tabStudio: 'studioctl',
         tabCli: 'Terminal',
         tabSha: 'SHA-256',
         copyBtn: 'Copy',
@@ -2186,6 +2345,15 @@
         contributeDesc: 'Put your theme under themes/<github-handle>/<theme-slug>/ and open a PR. CI checks SVG safety and contrast, then publishes automatically on merge.',
         prPrompt: 'Read AGENTS.md in https://github.com/yuzhiqiang1993/antigravity-themes, organize this theme (or my exported .agtheme) under themes/<my-github-handle>/<theme-slug>/, run `node scripts/build-registry.mjs --check`, then fork and open a PR.',
         copyPrPrompt: 'Copy PR prompt',
+        spriteWbBtn: 'Sprite Workbench',
+        spriteWbTitle: 'Sprite Sheet Workbench',
+        spriteWbSub: 'Inspect 4×8 / 5×8 / 8×8 / 10×8 grid cells & foot baseline locally, then export a ≤ 512 KiB PNG/WebP.',
+        wbFile: 'Source PNG / WebP',
+        wbLayout: 'Grid layout',
+        wbCell: 'Target cell size',
+        wbGuides: 'Grid & foot baseline',
+        wbHint: 'Select a sprite sheet image to inspect alignment and size.',
+        copiedStudio: 'Copied studioctl command.',
         readGuide: 'Contributing guide',
         guideHref: 'https://github.com/yuzhiqiang1993/antigravity-themes/blob/main/CONTRIBUTING.en.md',
         footerNote: 'Antigravity Themes · MIT',
@@ -2254,8 +2422,15 @@
         send: '发送',
         userMsg: '检查浅色和暗色两套对比度。',
         assistantLead: '已校验 <code class="inline">light.json</code> 与 <code class="inline">dark.json</code>（<a class="fake-link" href="#wcag" onclick="return false">WCAG AA</a>）。',
-        lblSpriteStage: '精灵状态',
+        lblSpritePose: '动作',
+        lblSpriteStage: '阶段',
         lblPackLocale: '主题语言',
+        poseWalk: '飙速',
+        poseThink: '思考',
+        poseTool: '干活',
+        poseWait: '待确认',
+        poseSleep: '休眠',
+        poseErr: '报错',
         stageBase: 'Lv.1', stageErr: '报错',
         copyInstall: '复制 AI 安装指令',
         download: '下载',
@@ -2267,6 +2442,7 @@
         share: '分享',
         source: '源码',
         tabAi: 'AI 指令',
+        tabStudio: 'studioctl',
         tabCli: '终端命令',
         tabSha: 'SHA-256',
         copyBtn: '复制',
@@ -2283,6 +2459,15 @@
         contributeDesc: '把主题放进 themes/<github-handle>/<theme-slug>/ 提个 PR，CI 会自动检查 SVG 安全和对比度，合并后自动上架。',
         prPrompt: '读一下 https://github.com/yuzhiqiang1993/antigravity-themes 的 AGENTS.md，帮我把这套主题整理到 themes/<我的GitHub用户名>/<主题名>/，跑通 node scripts/build-registry.mjs --check 后直接 Fork 并提 PR。',
         copyPrPrompt: '复制提 PR 指令',
+        spriteWbBtn: '精灵切图压缩工具',
+        spriteWbTitle: '精灵图切格与压缩工坊',
+        spriteWbSub: '纯浏览器本地检视 4×8 / 5×8 / 8×8 / 10×8 网格与脚底基线，一键缩放导出 ≤ 512 KiB PNG/WebP。',
+        wbFile: '选择精灵图 PNG / WebP',
+        wbLayout: '网格规格',
+        wbCell: '导出单格尺寸',
+        wbGuides: '网格与脚底基线',
+        wbHint: '选一张精灵图即可本地核对切格与体积。',
+        copiedStudio: '已复制 studioctl 安装命令。',
         readGuide: '投稿说明',
         guideHref: 'https://github.com/yuzhiqiang1993/antigravity-themes/blob/main/CONTRIBUTING.md',
         footerNote: 'Antigravity Themes · MIT',
@@ -2553,10 +2738,13 @@
       sort: 'featured',
       activeUid: '',
       scene: 'home',
+      petPose: 'walk',
       stageKey: 'base',
       packLocale: '',
       snippetTab: 'ai',
       snippetOpen: false,
+      loadedLocalePacks: new Set(['en', 'zh-CN']),
+      availableLocales: [],
       cloudCountsLoaded: false,
       cloudUpvotes: new Map(),
       cloudBookmarks: new Map(),
@@ -2740,6 +2928,10 @@
       return `Install the "${name}" (${uid}) Antigravity theme from ${GITHUB_REPO_URL} following AGENTS.md: download the .agtheme ZIP from ${cdn} (fallback: ${raw}; if updated, check registry.json for the latest archive and digest), verify SHA-256 matches ${theme.sha256} (abort on mismatch), safely extract into ~/.gemini/config/plugins/${theme.id}/ (${winDir} on Windows), optionally apply matching i18n labels/wallpapers from plugin.json, then tell me how to enable it under Settings → Appearance → Preset.`;
     }
 
+    function buildStudioCtlCommand(theme) {
+      return `studioctl theme install-community ${theme.uid || theme.id} --activate`;
+    }
+
     function buildCliCommand(theme) {
       const { cdn, raw } = resolveArchiveUrls(theme);
       const tmp = `/tmp/${theme.id}.agtheme`;
@@ -2756,16 +2948,22 @@
 
     function getThemeUpvotes(th) {
       if (state.cloudCountsLoaded) {
-        const baseStudioLikes = typeof th.studio_likes === 'number' ? th.studio_likes : Number(th.likes || 0);
-        return baseStudioLikes + Number(state.cloudUpvotes.get(th.uid) || 0);
+        const cloudVal = Number(state.cloudUpvotes.get(th.uid) || 0);
+        if (typeof th.studio_likes === 'number' && Number.isFinite(th.studio_likes)) {
+          return th.studio_likes + cloudVal;
+        }
+        return Math.max(Number(th.likes || 0), cloudVal);
       }
       return Number(th.likes || 0);
     }
 
     function getThemeFavorites(th) {
       if (state.cloudCountsLoaded) {
-        const baseStudioFavs = typeof th.studio_favorites === 'number' ? th.studio_favorites : Number(th.favorites || 0);
-        return baseStudioFavs + Number(state.cloudBookmarks.get(th.uid) || 0);
+        const cloudVal = Number(state.cloudBookmarks.get(th.uid) || 0);
+        if (typeof th.studio_favorites === 'number' && Number.isFinite(th.studio_favorites)) {
+          return th.studio_favorites + cloudVal;
+        }
+        return Math.max(Number(th.favorites || 0), cloudVal);
       }
       return Number(th.favorites || 0);
     }
@@ -3104,6 +3302,7 @@
       $('composerSendChat').textContent = t.send;
       $('sampleUserMsg').textContent = t.userMsg;
       $('sampleAssistantLead').innerHTML = t.assistantLead;
+      $('lblSpritePose').textContent = t.lblSpritePose;
       $('lblSpriteStage').textContent = t.lblSpriteStage;
       $('lblPackLocale').textContent = t.lblPackLocale;
       $('btnCopyPromptLabel').textContent = t.copyInstall;
@@ -3112,6 +3311,7 @@
       $('btnCopyShareLabel').textContent = t.share;
       $('btnSourceLabel').textContent = t.source;
       $('snipTabAiLabel').textContent = t.tabAi;
+      $('snipTabStudioLabel').textContent = t.tabStudio;
       $('snipTabCliLabel').textContent = t.tabCli;
       $('snipTabShaLabel').textContent = t.tabSha;
       $('btnCopySnippetLabel').textContent = t.copyBtn;
@@ -3122,6 +3322,13 @@
       $('contributeDesc').textContent = t.contributeDesc;
       $('prPromptText').textContent = t.prPrompt;
       $('btnCopyPrPromptLabel').textContent = t.copyPrPrompt;
+      $('btnOpenSpriteWbLabel').textContent = t.spriteWbBtn;
+      $('spriteWbTitle').textContent = t.spriteWbTitle;
+      $('spriteWbSub').textContent = t.spriteWbSub;
+      $('wbLblFile').textContent = t.wbFile;
+      $('wbLblLayout').textContent = t.wbLayout;
+      $('wbLblCell').textContent = t.wbCell;
+      $('wbLblGuides').textContent = t.wbGuides;
       $('linkContributingLabel').textContent = t.readGuide;
       $('linkContributing').href = t.guideHref;
       $('footerNote').textContent = t.footerNote;
@@ -3297,13 +3504,39 @@
       });
     }
 
+    async function loadLocalePatch(lang) {
+      if (!lang || state.loadedLocalePacks.has(lang)) return false;
+      if (state.availableLocales.length > 0 && !state.availableLocales.includes(lang)) return false;
+      state.loadedLocalePacks.add(lang);
+      try {
+        const doc = await fetchJsonc(`./i18n/${encodeURIComponent(lang)}.json`);
+        const patchThemes = doc?.themes;
+        if (!patchThemes || typeof patchThemes !== 'object') return false;
+        let applied = false;
+        for (const th of state.themes) {
+          const entry = patchThemes[th.uid];
+          if (!entry || typeof entry !== 'object') continue;
+          if (!th.i18n || typeof th.i18n !== 'object') th.i18n = {};
+          th.i18n[lang] = entry;
+          applied = true;
+        }
+        return applied;
+      } catch {
+        return false;
+      }
+    }
+
     async function loadPackDetails(theme) {
       if (state.packCache.has(theme.uid)) return state.packCache.get(theme.uid);
       const base = `./${theme.source_path}`;
+      const lightVariant = (theme.variants || []).find((v) => v.mode === 'light');
+      const darkVariant = (theme.variants || []).find((v) => v.mode === 'dark');
+      const lightFile = lightVariant?.file || 'light.json';
+      const darkFile = darkVariant?.file || 'dark.json';
       const [manifest, light, dark] = await Promise.all([
         fetchJsonc(`${base}/plugin.json`).catch(() => ({})),
-        fetchJsonc(`${base}/themes/light.json`).catch(() => null),
-        fetchJsonc(`${base}/themes/dark.json`).catch(() => null),
+        fetchJsonc(`${base}/themes/${lightFile}`).catch(() => fetchJsonc(`${base}/themes/light.json`).catch(() => null)),
+        fetchJsonc(`${base}/themes/${darkFile}`).catch(() => fetchJsonc(`${base}/themes/dark.json`).catch(() => null)),
       ]);
       const data = { manifest, light, dark };
       state.packCache.set(theme.uid, data);
@@ -3320,6 +3553,17 @@
       ].join('\n');
     }
 
+    function resolveTapCaption(pet, stageObj, langKey) {
+      const chains = localeFallbackChain(langKey);
+      for (const loc of chains) {
+        const list = stageObj?.tapCaptions?.[loc] || pet?.tapCaptions?.[loc];
+        if (Array.isArray(list) && list.length > 0) {
+          return String(list[Math.floor(Math.random() * list.length)]);
+        }
+      }
+      return resolveLocalizedCaption(pet, stageObj, 'tap', langKey) || (isZhLang(langKey) ? '戳我干嘛，干活呢！' : 'Hey, coding here!');
+    }
+
     function renderPet(stageEl, theme, manifest, mode) {
       const pet = manifest?.composerPet;
       if (!pet || typeof pet !== 'object') {
@@ -3329,59 +3573,92 @@
       }
       const stages = Array.isArray(pet.stages) ? pet.stages : [];
       const activeKey = state.stageKey || 'base';
-      const isErr = activeKey === 'error';
-      const targetStage = isErr ? (stages[stages.length - 1] || null) : stages.find((s) => s.id === activeKey) || null;
+      const targetStage = stages.find((s) => s.id === activeKey) || null;
       const srcObj = targetStage || pet;
+      const stageDefinesSprite = Boolean(targetStage && (targetStage.sprite || targetStage.spriteLight || targetStage.spriteDark));
+      const spriteOwner = stageDefinesSprite ? targetStage : pet;
       const spriteRel = mode === 'light'
-        ? (srcObj.spriteLight || srcObj.sprite || pet.spriteLight || pet.sprite)
-        : (srcObj.spriteDark || srcObj.sprite || pet.spriteDark || pet.sprite);
+        ? (spriteOwner.spriteLight || spriteOwner.sprite || pet.spriteLight || pet.sprite)
+        : (spriteOwner.spriteDark || spriteOwner.sprite || pet.spriteDark || pet.sprite);
       if (!spriteRel) {
         stageEl.hidden = true;
         stageEl.innerHTML = '';
         return;
       }
-      const layout = String(srcObj.sheetLayout || pet.sheetLayout || '').toLowerCase();
-      const isDual = !srcObj.spriteLight && !srcObj.spriteDark && !pet.spriteLight && !pet.spriteDark && (layout === 'dual-8x8' || layout === 'dual-10x8');
+      const usesSplit = Boolean(spriteOwner.spriteLight || spriteOwner.spriteDark);
+      const layout = String(spriteOwner.sheetLayout || pet.sheetLayout || '').toLowerCase();
+      const isDual = !usesSplit && (layout === 'dual-8x8' || layout === 'dual-10x8');
       const rowsPerMode = (layout === 'single-5x8' || layout === 'dual-10x8') ? 5 : 4;
       const size = Number(srcObj.displaySize || pet.displaySize) || 42;
       const cols = 8;
       const rows = isDual ? rowsPerMode * 2 : rowsPerMode;
-      const targetRow = isErr ? 3 : 1;
+      const pose = state.petPose || 'walk';
+      const isErr = pose === 'error';
+      const isSleep = pose === 'sleep';
+      const isThink = pose === 'think';
+      const isWait = pose === 'wait';
+      const isTool = pose === 'tool';
+      const isStill = isErr || isSleep || isWait;
+      const targetRow = isErr || isSleep || isThink ? 3 : isWait ? (rowsPerMode >= 5 ? 4 : 2) : isTool ? 2 : 1;
       const rowIndex = isDual && mode === 'dark' ? rowsPerMode + targetRow : targetRow;
       const sheetW = size * cols;
       const sheetH = size * rows;
       const offsetY = -(rowIndex * size);
-      const offsetX = isErr ? -size : 0;
+      const offsetX = isErr ? -size : isThink ? -(size * 2) : 0;
       const pal = pet.palette?.[mode] || (mode === 'dark'
         ? { paper: '#102944', ink: '#acf4ff' }
         : { paper: '#f4faff', ink: '#1259a4' });
       const langKey = state.packLocale || state.lang;
       const caption = isErr
         ? (resolveLocalizedCaption(pet, targetStage, 'errGeneric', langKey) || (isZhLang(langKey) ? '出错了' : 'Request failed'))
-        : (
-            resolveLocalizedCaption(pet, targetStage, 'replyTurbo', langKey) ||
-            resolveLocalizedCaption(pet, targetStage, 'stageUp', langKey) ||
-            (isZhLang(langKey) ? '飙速输出 · {tps}' : 'Turbo · {tps}')
-          ).replace('{tps}', '128 t/s');
+        : isSleep
+          ? (resolveLocalizedCaption(pet, targetStage, 'sleep', langKey) || (isZhLang(langKey) ? '摸鱼中…' : 'On a break…'))
+          : isThink
+            ? (resolveLocalizedCaption(pet, targetStage, 'thinking', langKey) || (isZhLang(langKey) ? '思考中…' : 'Thinking…'))
+            : isTool
+              ? (resolveLocalizedCaption(pet, targetStage, 'toolFallback', langKey) || (isZhLang(langKey) ? '调用工具' : 'Tool Call'))
+              : isWait
+                ? (resolveLocalizedCaption(pet, targetStage, 'waitConfirm', langKey) || (isZhLang(langKey) ? '等你确认！' : 'Confirm needed!'))
+                : (
+                    resolveLocalizedCaption(pet, targetStage, 'replyTurbo', langKey) ||
+                    resolveLocalizedCaption(pet, targetStage, 'stageUp', langKey) ||
+                    (isZhLang(langKey) ? '飙速输出 · {tps}' : 'Turbo · {tps}')
+                  ).replace('{tps}', '128 t/s');
       const src = `./${theme.source_path}/${String(spriteRel).replace(/^\.?\//, '')}`;
       const pixelStyle = (srcObj.rendering || pet.rendering) === 'auto' ? '' : 'image-rendering:pixelated;';
-      const flipCls = String(pet.facing || 'left').toLowerCase() === 'right' ? 'pet-sprite-flip face-right' : 'pet-sprite-flip';
+      const facing = String(srcObj.facing || pet.facing || 'left').toLowerCase();
+      const flipCls = `pet-sprite-flip${facing === 'right' ? ' face-right' : ''}${isStill ? ' is-still' : ''}`;
+      const walkerCls = `pet-walker${isStill ? ' is-still' : isThink ? ' is-slow' : ''}`;
+      const sheetCls = `pet-sprite-sheet${isErr || isSleep ? ' is-static' : isThink ? ' is-think' : ''}`;
       const bubbleStyle = isErr
         ? 'background:#3b1316;color:#fecaca;border-color:#f87171;'
-        : `background:${escapeHtml(pal.paper)};color:${escapeHtml(pal.ink)};`;
+        : isWait
+          ? 'background:#451a03;color:#fde68a;border-color:#f59e0b;'
+          : `background:${escapeHtml(pal.paper)};color:${escapeHtml(pal.ink)};`;
 
       stageEl.hidden = false;
       stageEl.innerHTML = `
-        <div class="pet-walker" style="${isErr ? 'animation:none;left:28%;' : ''}">
-          <div class="pet-sprite-box" style="width:${size}px;height:${size}px">
-            <div class="${flipCls}" style="${isErr ? 'animation:none;' : ''}">
-              <img class="pet-sprite-sheet" src="${escapeHtml(src)}" alt="${escapeHtml(pet.name || theme.display_name)}"
-                   style="width:${sheetW}px;height:${sheetH}px;margin-left:${offsetX}px;margin-top:${offsetY}px;${isErr ? 'animation:none;' : ''}${pixelStyle}"/>
+        <div class="${walkerCls}">
+          <div class="pet-sprite-box" style="width:${size}px;height:${size}px" title="${isZhLang(langKey) ? '点一下互动' : 'Click to interact'}">
+            <div class="${flipCls}">
+              <img class="${sheetCls}" src="${escapeHtml(src)}" alt="${escapeHtml(pet.name || theme.display_name)}"
+                   style="width:${sheetW}px;height:${sheetH}px;margin-left:${offsetX}px;margin-top:${offsetY}px;${pixelStyle}"/>
             </div>
           </div>
           <span class="pet-bubble" style="${bubbleStyle}">${escapeHtml(caption)}</span>
         </div>
       `;
+
+      const box = stageEl.querySelector('.pet-sprite-box');
+      const bubble = stageEl.querySelector('.pet-bubble');
+      box.addEventListener('click', () => {
+        box.classList.remove('is-hop');
+        void box.offsetWidth;
+        box.classList.add('is-hop');
+        clearTimeout(box._hopTimer);
+        box._hopTimer = setTimeout(() => box.classList.remove('is-hop'), 260);
+        bubble.textContent = resolveTapCaption(pet, targetStage, langKey);
+      });
 
       const img = stageEl.querySelector('.pet-sprite-sheet');
       img.addEventListener('load', () => {
@@ -3390,10 +3667,11 @@
         if (frame <= 0) return;
         const totalRows = Math.round(img.naturalHeight / frame);
         if (![4, 5, 8, 10].includes(totalRows)) return;
-        const detectedDual = !srcObj.spriteLight && !srcObj.spriteDark && !pet.spriteLight && !pet.spriteDark && totalRows >= 8;
+        const detectedDual = !usesSplit && totalRows >= 8;
         const rpm = detectedDual ? totalRows / 2 : totalRows;
+        const resolvedRow = isErr || isSleep || isThink ? 3 : isWait ? (rpm >= 5 ? 4 : 2) : isTool ? 2 : 1;
         img.style.height = `${size * totalRows}px`;
-        img.style.marginTop = `${-(detectedDual && mode === 'dark' ? rpm + targetRow : targetRow) * size}px`;
+        img.style.marginTop = `${-(detectedDual && mode === 'dark' ? rpm + resolvedRow : resolvedRow) * size}px`;
       }, { once: true });
     }
 
@@ -3443,17 +3721,20 @@
       if (!th) return;
       const t = T();
       $('snipTabAi').setAttribute('aria-pressed', String(state.snippetTab === 'ai'));
+      $('snipTabStudio').setAttribute('aria-pressed', String(state.snippetTab === 'studio'));
       $('snipTabCli').setAttribute('aria-pressed', String(state.snippetTab === 'cli'));
       $('snipTabSha').setAttribute('aria-pressed', String(state.snippetTab === 'sha'));
       $('snippetPre').hidden = !state.snippetOpen;
       $('btnCopySnippet').hidden = !state.snippetOpen;
       $('btnToggleSnippet').setAttribute('aria-expanded', String(state.snippetOpen));
       $('btnToggleSnippetLabel').textContent = state.snippetOpen ? t.inspectHide : t.inspectShow;
-      $('snippetPre').textContent = state.snippetTab === 'cli'
-        ? buildCliCommand(th)
-        : state.snippetTab === 'sha'
-          ? buildShaCommand(th)
-          : buildInstallPrompt(th);
+      $('snippetPre').textContent = state.snippetTab === 'studio'
+        ? buildStudioCtlCommand(th)
+        : state.snippetTab === 'cli'
+          ? buildCliCommand(th)
+          : state.snippetTab === 'sha'
+            ? buildShaCommand(th)
+            : buildInstallPrompt(th);
     }
 
     function formatWindowTitle(title, modeLabel) {
@@ -3560,15 +3841,41 @@
 
       $('sampleCode').innerHTML = renderSyntaxSample(syn, seeds.foreground);
 
+      const hasPet = Boolean(pack.manifest?.composerPet && typeof pack.manifest.composerPet === 'object');
+      if (hasPet) {
+        const poses = [
+          { key: 'walk', label: t.poseWalk },
+          { key: 'think', label: t.poseThink },
+          { key: 'tool', label: t.poseTool },
+          { key: 'wait', label: t.poseWait },
+          { key: 'sleep', label: t.poseSleep },
+          { key: 'error', label: t.poseErr },
+        ];
+        if (!poses.some((p) => p.key === state.petPose)) state.petPose = 'walk';
+        $('stagePoseWrap').hidden = false;
+        $('poseBar').innerHTML = poses
+          .map((p) => `<button type="button" data-ppose="${escapeHtml(p.key)}" aria-pressed="${state.petPose === p.key}">${escapeHtml(p.label)}</button>`)
+          .join('');
+        $('poseBar').querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.petPose = btn.dataset.ppose;
+            renderLiveStage();
+          });
+        });
+      } else {
+        state.petPose = 'walk';
+        $('stagePoseWrap').hidden = true;
+        $('poseBar').innerHTML = '';
+      }
+
       const petStages = Array.isArray(pack.manifest?.composerPet?.stages) ? pack.manifest.composerPet.stages : [];
       const hasPetStages = petStages.length > 0;
       if (hasPetStages) {
-        const valid = ['base', ...petStages.map((s) => s.id), 'error'];
+        const valid = ['base', ...petStages.map((s) => s.id)];
         if (!valid.includes(state.stageKey)) state.stageKey = 'base';
         const btns = [
           { key: 'base', label: t.stageBase },
           ...petStages.map((s, i) => ({ key: s.id, label: `Lv.${i + 2}` })),
-          { key: 'error', label: t.stageErr },
         ];
         $('stagePetWrap').hidden = false;
         $('stageBar').innerHTML = btns.map((b) => `<button type="button" data-pstage="${escapeHtml(b.key)}" aria-pressed="${state.stageKey === b.key}">${escapeHtml(b.label)}</button>`).join('');
@@ -3601,7 +3908,7 @@
         $('stageLocaleWrap').hidden = true;
         $('localeBar').innerHTML = '';
       }
-      $('stageExtras').hidden = !hasPetStages && !hasLocaleChoices;
+      $('stageExtras').hidden = !hasPet && !hasPetStages && !hasLocaleChoices;
 
       if (state.scene === 'home') {
         renderPet($('petStageHome'), theme, pack.manifest, effectiveMode);
@@ -3628,6 +3935,7 @@
       const th = findThemeByKey(uid);
       if (!th) return;
       state.activeUid = th.uid;
+      state.petPose = 'walk';
       state.stageKey = 'base';
       state.packLocale = state.lang;
       if (updateUrl) {
@@ -3722,12 +4030,16 @@
           const totalFavs = Math.max(0, Math.round(Number(r?.favorites || 0)));
           th.likes = totalLikes;
           th.favorites = totalFavs;
-          th.studio_likes = r && Object.prototype.hasOwnProperty.call(r, 'studio_likes') && Number.isFinite(Number(r.studio_likes))
-            ? Math.max(0, Math.round(Number(r.studio_likes)))
-            : totalLikes;
-          th.studio_favorites = r && Object.prototype.hasOwnProperty.call(r, 'studio_favorites') && Number.isFinite(Number(r.studio_favorites))
-            ? Math.max(0, Math.round(Number(r.studio_favorites)))
-            : totalFavs;
+          if (r && Object.prototype.hasOwnProperty.call(r, 'studio_likes') && Number.isFinite(Number(r.studio_likes))) {
+            th.studio_likes = Math.max(0, Math.round(Number(r.studio_likes)));
+          } else {
+            delete th.studio_likes;
+          }
+          if (r && Object.prototype.hasOwnProperty.call(r, 'studio_favorites') && Number.isFinite(Number(r.studio_favorites))) {
+            th.studio_favorites = Math.max(0, Math.round(Number(r.studio_favorites)));
+          } else {
+            delete th.studio_favorites;
+          }
         }
       }
 
@@ -3873,11 +4185,12 @@
     });
     $('stageLight').addEventListener('click', () => { state.previewMode = 'light'; renderCatalog(); renderLiveStage(); });
     $('stageDark').addEventListener('click', () => { state.previewMode = 'dark'; renderCatalog(); renderLiveStage(); });
-    $('langSelect').addEventListener('change', (e) => {
+    $('langSelect').addEventListener('change', async (e) => {
       state.lang = e.target.value;
       state.packLocale = state.lang;
       try { localStorage.setItem(LANG_STORAGE_KEY, state.lang); } catch {}
       applyLocaleStatic();
+      await loadLocalePatch(state.lang);
       renderCatalog();
       renderCreators();
       renderLiveStage();
@@ -3947,6 +4260,7 @@
     });
 
     $('snipTabAi').addEventListener('click', () => { state.snippetTab = 'ai'; state.snippetOpen = true; updateSnippetBox(); });
+    $('snipTabStudio').addEventListener('click', () => { state.snippetTab = 'studio'; state.snippetOpen = true; updateSnippetBox(); });
     $('snipTabCli').addEventListener('click', () => { state.snippetTab = 'cli'; state.snippetOpen = true; updateSnippetBox(); });
     $('snipTabSha').addEventListener('click', () => { state.snippetTab = 'sha'; state.snippetOpen = true; updateSnippetBox(); });
     $('btnToggleSnippet').addEventListener('click', () => { state.snippetOpen = !state.snippetOpen; updateSnippetBox(); });
@@ -3954,7 +4268,13 @@
       const th = findThemeByKey(state.activeUid);
       if (!th) return;
       const t = T();
-      const msg = state.snippetTab === 'cli' ? t.copiedCli : state.snippetTab === 'sha' ? t.copiedSha : t.copiedPrompt;
+      const msg = state.snippetTab === 'studio'
+        ? t.copiedStudio
+        : state.snippetTab === 'cli'
+          ? t.copiedCli
+          : state.snippetTab === 'sha'
+            ? t.copiedSha
+            : t.copiedPrompt;
       copyText($('snippetPre').textContent, msg, $('btnCopySnippet'));
     });
 
@@ -3962,12 +4282,129 @@
       copyText(T().prPrompt, T().copiedPrPrompt, $('btnCopyPrPrompt'));
     });
 
+    /* Client-side Sprite Sheet Workbench (grid slicer + foot baseline + <=512 KiB compressor) */
+    let wbSourceImg = null;
+    let wbFileStem = 'pet';
+    const wbRowsForLayout = (layout) => (layout === 'single-5x8' ? 5 : layout === 'dual-8x8' ? 8 : layout === 'dual-10x8' ? 10 : 4);
+
+    function renderSpriteWorkbench() {
+      const canvas = $('wbCanvas');
+      const ctx = canvas.getContext('2d');
+      const layout = $('wbLayoutSelect').value;
+      const cell = Number($('wbCellSelect').value) || 64;
+      const cols = 8;
+      const rows = wbRowsForLayout(layout);
+      const w = cell * cols;
+      const h = cell * rows;
+      canvas.width = w;
+      canvas.height = h;
+      ctx.clearRect(0, 0, w, h);
+      ctx.imageSmoothingEnabled = cell > 64;
+      if (!wbSourceImg) {
+        $('wbStatus').textContent = T().wbHint;
+        $('wbExportPng').disabled = true;
+        $('wbExportWebp').disabled = true;
+        return;
+      }
+      ctx.drawImage(wbSourceImg, 0, 0, w, h);
+      if ($('wbShowGrid').checked) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+        ctx.lineWidth = 1;
+        for (let c = 1; c < cols; c++) {
+          ctx.beginPath(); ctx.moveTo(c * cell + 0.5, 0); ctx.lineTo(c * cell + 0.5, h); ctx.stroke();
+        }
+        for (let r = 1; r < rows; r++) {
+          ctx.beginPath(); ctx.moveTo(0, r * cell + 0.5); ctx.lineTo(w, r * cell + 0.5); ctx.stroke();
+        }
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.72)';
+        ctx.setLineDash([4, 3]);
+        for (let r = 0; r < rows; r++) {
+          const footY = Math.round(r * cell + cell * 0.875) + 0.5;
+          ctx.beginPath(); ctx.moveTo(0, footY); ctx.lineTo(w, footY); ctx.stroke();
+        }
+        ctx.restore();
+      }
+      const off = document.createElement('canvas');
+      off.width = w; off.height = h;
+      const octx = off.getContext('2d');
+      octx.imageSmoothingEnabled = cell > 64;
+      octx.drawImage(wbSourceImg, 0, 0, w, h);
+      off.toBlob((blob) => {
+        const kb = blob ? (blob.size / 1024).toFixed(1) : '?';
+        const ok = blob && blob.size <= 512 * 1024 && w <= 1024 && h <= 1024;
+        $('wbStatus').innerHTML = `${w}×${h}px (${rows}×${cols}) · WebP ≈ <strong class="${ok ? 'is-ok' : 'is-warn'}">${kb} KiB</strong> ${ok ? '✓ ≤ 512 KiB' : '✗ > 512 KiB'}`;
+      }, 'image/webp', 0.9);
+      $('wbExportPng').disabled = false;
+      $('wbExportWebp').disabled = false;
+    }
+
+    function exportSpriteWorkbench(mime, ext) {
+      if (!wbSourceImg) return;
+      const layout = $('wbLayoutSelect').value;
+      const cell = Number($('wbCellSelect').value) || 64;
+      const w = cell * 8;
+      const h = cell * wbRowsForLayout(layout);
+      const off = document.createElement('canvas');
+      off.width = w; off.height = h;
+      const octx = off.getContext('2d');
+      octx.imageSmoothingEnabled = cell > 64;
+      octx.drawImage(wbSourceImg, 0, 0, w, h);
+      off.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${wbFileStem}-${layout}.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }, mime, mime === 'image/webp' ? 0.9 : undefined);
+    }
+
+    $('btnOpenSpriteWb').addEventListener('click', () => {
+      $('spriteWbModal').hidden = false;
+      renderSpriteWorkbench();
+    });
+    $('btnCloseSpriteWb').addEventListener('click', () => { $('spriteWbModal').hidden = true; });
+    $('spriteWbModal').addEventListener('click', (e) => { if (e.target === $('spriteWbModal')) $('spriteWbModal').hidden = true; });
+    $('wbLayoutSelect').addEventListener('change', renderSpriteWorkbench);
+    $('wbCellSelect').addEventListener('change', renderSpriteWorkbench);
+    $('wbShowGrid').addEventListener('change', renderSpriteWorkbench);
+    $('wbExportPng').addEventListener('click', () => exportSpriteWorkbench('image/png', 'png'));
+    $('wbExportWebp').addEventListener('click', () => exportSpriteWorkbench('image/webp', 'webp'));
+    $('wbFileInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      wbFileStem = file.name.replace(/\.[^.]+$/, '').replace(/[^a-z0-9_-]+/gi, '-').toLowerCase() || 'pet';
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          wbSourceImg = img;
+          const ratio = img.naturalHeight / Math.max(1, img.naturalWidth);
+          if (Math.abs(ratio - 1.25) < 0.08) $('wbLayoutSelect').value = 'dual-10x8';
+          else if (Math.abs(ratio - 1.0) < 0.08) $('wbLayoutSelect').value = 'dual-8x8';
+          else if (Math.abs(ratio - 0.625) < 0.08) $('wbLayoutSelect').value = 'single-5x8';
+          else $('wbLayoutSelect').value = 'single-4x8';
+          renderSpriteWorkbench();
+        };
+        img.src = String(reader.result || '');
+      };
+      reader.readAsDataURL(file);
+    });
+
     window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !$('spriteWbModal').hidden) {
+        $('spriteWbModal').hidden = true;
+        return;
+      }
       if (e.key === 'Escape' && !$('authModal').hidden) {
         closeAuthModal(true);
         return;
       }
-      if (!$('authModal').hidden) return;
+      if (!$('authModal').hidden || !$('spriteWbModal').hidden) return;
       if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
       if (e.key === 'ArrowLeft') stepTheme(-1);
       else if (e.key === 'ArrowRight') stepTheme(1);
@@ -4005,8 +4442,10 @@
       loadCloudBridgeIfNeeded();
       const liveStatsPromise = fetchLiveStudioStats();
       const reg = await fetchJsonc('./registry.json');
+      state.availableLocales = Array.isArray(reg.available_locales) ? reg.available_locales : [];
       state.themes = (reg.themes || []).map((th, idx) => ({ ...th, _index: idx }));
       state.contributors = reg.contributors || [];
+      await loadLocalePatch(state.lang);
       if (pre.key) {
         const hit = findThemeByKey(pre.key);
         if (hit) state.activeUid = hit.uid;
