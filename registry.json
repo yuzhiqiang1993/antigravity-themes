@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2027-01-01T14:17:11.209Z",
+  "generated_at": "2027-01-01T23:04:57.912Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -1917,7 +1917,7 @@
       "sha256": "a92905fc6a438a61be1140c0efd0b12b7e39d14a17d573aa6a91876a5bb1d6c4",
       "size_bytes": 635301,
       "downloads": 5,
-      "recent_downloads": 2,
+      "recent_downloads": 1,
       "published_at": "2026-12-24T03:44:58.000Z",
       "updated_at": "2026-12-25T09:24:56.000Z",
       "variants": [
