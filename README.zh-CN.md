@@ -177,8 +177,8 @@ Issue 投稿不触发自动校验与预览卡，且后续升级版本较麻烦�
 <!-- AUTO:HOT_ZH:START -->
 | # | 主题 | 安装 | 点赞 |
 | :---: | :--- | ---: | ---: |
-| 1 | [幽林三花](dist/forest-calico-c9be0801.agtheme) | 21 | 8 |
-| 2 | [小章爱划水](dist/antigravity-studio-4a215d63.agtheme) | 25 | 8 |
+| 1 | [幽林三花](dist/forest-calico-c9be0801.agtheme) | 23 | 8 |
+| 2 | [小章爱划水](dist/antigravity-studio-4a215d63.agtheme) | 26 | 8 |
 | 3 | [码农进化论](dist/dev-evolution-972f8faf.agtheme) | 13 | 4 |
 | 4 | [天阙广寒](dist/celestial-moon-gate-74595d18.agtheme) | 8 | 2 |
 | 5 | [龙宫小青龙](dist/dragon-palace-azure-629003d8.agtheme) | 6 | 3 |
@@ -191,7 +191,7 @@ Issue 投稿不触发自动校验与预览卡，且后续升级版本较麻烦�
 <!-- AUTO:CREATORS_ZH:START -->
 <table>
   <tr>
-    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 548 分</sub></td>
+    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 550 分</sub></td>
     <td align="center" width="150"><a href="https://github.com/dellanio"><img src="https://avatars.githubusercontent.com/dellanio?s=128" width="58" height="58" alt="@dellanio"/><br/><sub><b>@dellanio</b></sub></a><br/><sub>🥈 #2 · 391 分</sub></td>
     <td align="center" width="150"><a href="https://github.com/lyh4123"><img src="https://avatars.githubusercontent.com/lyh4123?s=128" width="58" height="58" alt="@lyh4123"/><br/><sub><b>@lyh4123</b></sub></a><br/><sub>🥉 #3 · 175 分</sub></td>
     <td align="center" width="150"><a href="https://github.com/kkenny0"><img src="https://avatars.githubusercontent.com/kkenny0?s=128" width="58" height="58" alt="@kkenny0"/><br/><sub><b>@kkenny0</b></sub></a><br/><sub>#4 · 131 分</sub></td>
@@ -200,7 +200,7 @@ Issue 投稿不触发自动校验与预览卡，且后续升级版本较麻烦�
 
 | 排名 | 创作者 | 主题 | 安装 | 点赞 | 积分 | 代表作 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| 1 | [@msynannan](https://github.com/msynannan) | 3 | 34 | 10 | 548 | `celestial-moon-gate`, `forest-calico`, `neon-night-city` |
+| 1 | [@msynannan](https://github.com/msynannan) | 3 | 36 | 10 | 550 | `celestial-moon-gate`, `forest-calico`, `neon-night-city` |
 | 2 | [@dellanio](https://github.com/dellanio) | 3 | 13 | 1 | 391 | `jellyfish-blue`, `pink-shoal`, `spacetime` |
 | 3 | [@lyh4123](https://github.com/lyh4123) | 1 | 6 | 3 | 175 | `dragon-palace-azure` |
 | 4 | [@kkenny0](https://github.com/kkenny0) | 1 | 3 | 1 | 131 | `kami-theme` |
