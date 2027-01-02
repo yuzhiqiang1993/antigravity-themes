@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2027-01-01T23:04:57.912Z",
+  "generated_at": "2027-01-02T02:23:19.697Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -187,6 +187,7 @@
       "variants": [
         {
           "id": "antigravity-studio-dark-4a215d63",
+          "file": "dark.json",
           "label": "Octo’s on Break",
           "label_zh": "小章爱划水",
           "mode": "dark",
@@ -201,6 +202,7 @@
         },
         {
           "id": "antigravity-studio-light-4a215d63",
+          "file": "light.json",
           "label": "Octo’s on Break",
           "label_zh": "小章爱划水",
           "mode": "light",
@@ -274,14 +276,15 @@
       "cover_dark_path": "themes/yuzhiqiang1993/sakura-washi/assets/home-dark.svg",
       "cover_dark_background": "#18131c",
       "archive_path": "dist/sakura-washi-ca7795f4.agtheme",
-      "sha256": "3233439de5e8c064ba002e6fc86617ee319b517a58944478e3a1e43b28fe05ed",
-      "size_bytes": 58434,
+      "sha256": "671772430fd0d5e77329c1093494c6634e9fafe11c09aa2add838eee401e5128",
+      "size_bytes": 58466,
       "downloads": 7,
       "published_at": "2026-12-20T08:48:58.000Z",
-      "updated_at": "2026-12-22T05:45:21.000Z",
+      "updated_at": "2027-01-02T02:23:04.000Z",
       "variants": [
         {
           "id": "sakura-washi-dark-ca7795f4",
+          "file": "dark.json",
           "label": "Sakura Washi",
           "label_zh": "樱雪和纸",
           "mode": "dark",
@@ -296,6 +299,7 @@
         },
         {
           "id": "sakura-washi-light-ca7795f4",
+          "file": "light.json",
           "label": "Sakura Washi",
           "label_zh": "樱雪和纸",
           "mode": "light",
@@ -369,14 +373,15 @@
       "cover_dark_path": "themes/yuzhiqiang1993/latte-cloud/assets/home-dark.svg",
       "cover_dark_background": "#181b2a",
       "archive_path": "dist/latte-cloud-4fc6a70a.agtheme",
-      "sha256": "b35c2f024a1e89495d4595f6b42d7c99976936663ef39c9a4a3300533d6c3b2a",
-      "size_bytes": 24491,
+      "sha256": "42dd4035ae5124a41da458f1cea7989cd32d8bdf890c09f73d505c7efbba5233",
+      "size_bytes": 24524,
       "downloads": 5,
       "published_at": "2026-12-20T08:48:58.000Z",
-      "updated_at": "2026-12-22T05:45:21.000Z",
+      "updated_at": "2027-01-02T02:23:04.000Z",
       "variants": [
         {
           "id": "latte-cloud-dark-4fc6a70a",
+          "file": "dark.json",
           "label": "Latte Cloud",
           "label_zh": "拿铁云窗",
           "mode": "dark",
@@ -391,6 +396,7 @@
         },
         {
           "id": "latte-cloud-light-4fc6a70a",
+          "file": "light.json",
           "label": "Latte Cloud",
           "label_zh": "拿铁云窗",
           "mode": "light",
@@ -464,15 +470,16 @@
       "cover_dark_path": "themes/yuzhiqiang1993/matcha-mist/assets/home-dark.svg",
       "cover_dark_background": "#1b221d",
       "archive_path": "dist/matcha-mist-0c0fa1f6.agtheme",
-      "sha256": "0dd4cc7d2b3be88db9683bd29ac2ba83fd3bc8ebd2fe678df4d6335e20b8f5d5",
-      "size_bytes": 64415,
+      "sha256": "05f5cbe335f2279936bdfe0d86f60c4caffbd0051efafb0958c02c23a8355971",
+      "size_bytes": 64447,
       "downloads": 9,
       "recent_downloads": 4,
       "published_at": "2026-12-20T08:48:58.000Z",
-      "updated_at": "2026-12-22T05:45:21.000Z",
+      "updated_at": "2027-01-02T02:23:04.000Z",
       "variants": [
         {
           "id": "matcha-mist-dark-0c0fa1f6",
+          "file": "dark.json",
           "label": "Matcha Mist",
           "label_zh": "抹茶晨雾",
           "mode": "dark",
@@ -487,6 +494,7 @@
         },
         {
           "id": "matcha-mist-light-0c0fa1f6",
+          "file": "light.json",
           "label": "Matcha Mist",
           "label_zh": "抹茶晨雾",
           "mode": "light",
@@ -559,15 +567,16 @@
       "cover_dark_path": "themes/yuzhiqiang1993/nordic-snow/assets/home-dark.svg",
       "cover_dark_background": "#141b26",
       "archive_path": "dist/nordic-snow-1ad724f4.agtheme",
-      "sha256": "80efe79d47d2620075116d7286053b298c90021bcaa63dfa2835e71ce3cca4c0",
-      "size_bytes": 25200,
+      "sha256": "19838fc8139b03088721043c91f996dbb0b496392a4cabd14e5872e07cbff5ef",
+      "size_bytes": 25269,
       "downloads": 7,
       "recent_downloads": 2,
       "published_at": "2026-12-20T08:48:58.000Z",
-      "updated_at": "2026-12-22T05:45:21.000Z",
+      "updated_at": "2027-01-02T02:23:04.000Z",
       "variants": [
         {
           "id": "nordic-snow-dark-1ad724f4",
+          "file": "dark.json",
           "label": "Nordic Snow",
           "label_zh": "初雪极境",
           "mode": "dark",
@@ -582,6 +591,7 @@
         },
         {
           "id": "nordic-snow-light-1ad724f4",
+          "file": "light.json",
           "label": "Nordic Snow",
           "label_zh": "初雪极境",
           "mode": "light",
@@ -661,6 +671,7 @@
       "variants": [
         {
           "id": "floating-greenhouse-starlight-a5df1555",
+          "file": "dark.json",
           "label": "Floating Greenhouse",
           "label_zh": "浮空温室",
           "mode": "dark",
@@ -675,6 +686,7 @@
         },
         {
           "id": "floating-greenhouse-daylight-a5df1555",
+          "file": "light.json",
           "label": "Floating Greenhouse",
           "label_zh": "浮空温室",
           "mode": "light",
@@ -754,6 +766,7 @@
       "variants": [
         {
           "id": "porcelain-ink-dark-ee73972c",
+          "file": "dark.json",
           "label": "Porcelain Ink",
           "label_zh": "青花山岚",
           "mode": "dark",
@@ -768,6 +781,7 @@
         },
         {
           "id": "porcelain-ink-light-ee73972c",
+          "file": "light.json",
           "label": "Porcelain Ink",
           "label_zh": "青花山岚",
           "mode": "light",
@@ -850,6 +864,7 @@
       "variants": [
         {
           "id": "iron-pink-dark-90adab86",
+          "file": "dark.json",
           "label": "Iron Pink",
           "label_zh": "猛男粉",
           "mode": "dark",
@@ -864,6 +879,7 @@
         },
         {
           "id": "iron-pink-light-90adab86",
+          "file": "light.json",
           "label": "Iron Pink",
           "label_zh": "猛男粉",
           "mode": "light",
@@ -945,6 +961,7 @@
       "variants": [
         {
           "id": "kyoto-midnight-rain-dark-0f63387e",
+          "file": "dark.json",
           "label": "Kyoto Midnight Rain",
           "label_zh": "京都夜雨",
           "mode": "dark",
@@ -959,6 +976,7 @@
         },
         {
           "id": "kyoto-midnight-rain-light-0f63387e",
+          "file": "light.json",
           "label": "Kyoto Midnight Rain",
           "label_zh": "京都夜雨",
           "mode": "light",
@@ -1041,6 +1059,7 @@
       "variants": [
         {
           "id": "abyssal-biolume-dark-dc40e06a",
+          "file": "dark.json",
           "label": "Abyssal Biolume",
           "label_zh": "深渊荧光",
           "mode": "dark",
@@ -1055,6 +1074,7 @@
         },
         {
           "id": "abyssal-biolume-light-dc40e06a",
+          "file": "light.json",
           "label": "Abyssal Biolume",
           "label_zh": "深渊荧光",
           "mode": "light",
@@ -1136,6 +1156,7 @@
       "variants": [
         {
           "id": "sunken-dragon-dark-e141d72c",
+          "file": "dark.json",
           "label": "Sunken Dragon",
           "label_zh": "沉渊火龙",
           "mode": "dark",
@@ -1150,6 +1171,7 @@
         },
         {
           "id": "sunken-dragon-light-e141d72c",
+          "file": "light.json",
           "label": "Sunken Dragon",
           "label_zh": "沉渊火龙",
           "mode": "light",
@@ -1231,6 +1253,7 @@
       "variants": [
         {
           "id": "jellyfish-blue-dark-23c16ec4",
+          "file": "dark.json",
           "label": "Jellyfish Blue",
           "label_zh": "蓝色水母 Jellyfish Blue",
           "mode": "dark",
@@ -1245,6 +1268,7 @@
         },
         {
           "id": "jellyfish-blue-light-23c16ec4",
+          "file": "light.json",
           "label": "Jellyfish Blue",
           "label_zh": "蓝色水母 Jellyfish Blue",
           "mode": "light",
@@ -1329,6 +1353,7 @@
       "variants": [
         {
           "id": "pink-shoal-dark-ceb118c7",
+          "file": "dark.json",
           "label": "Pink Shoal",
           "label_zh": "粉色鱼群 Pink Shoal",
           "mode": "dark",
@@ -1343,6 +1368,7 @@
         },
         {
           "id": "pink-shoal-light-ceb118c7",
+          "file": "light.json",
           "label": "Pink Shoal",
           "label_zh": "粉色鱼群 Pink Shoal",
           "mode": "light",
@@ -1424,6 +1450,7 @@
       "variants": [
         {
           "id": "spacetime-dark-d98e96ec",
+          "file": "dark.json",
           "label": "Spacetime",
           "label_zh": "时空 Spacetime",
           "mode": "dark",
@@ -1438,6 +1465,7 @@
         },
         {
           "id": "spacetime-light-d98e96ec",
+          "file": "light.json",
           "label": "Spacetime",
           "label_zh": "时空 Spacetime",
           "mode": "light",
@@ -1521,6 +1549,7 @@
       "variants": [
         {
           "id": "kami-dark-f1469184",
+          "file": "dark.json",
           "label": "Kami · Ink",
           "label_zh": "Kami · 墨",
           "mode": "dark",
@@ -1535,6 +1564,7 @@
         },
         {
           "id": "kami-light-f1469184",
+          "file": "light.json",
           "label": "Kami · Paper",
           "label_zh": "Kami · 紙",
           "mode": "light",
@@ -1623,6 +1653,7 @@
       "variants": [
         {
           "id": "dragon-palace-azure-dark-629003d8",
+          "file": "dark.json",
           "label": "Dragon Palace Azure",
           "label_zh": "龙宫小青龙",
           "mode": "dark",
@@ -1637,6 +1668,7 @@
         },
         {
           "id": "dragon-palace-azure-light-629003d8",
+          "file": "light.json",
           "label": "Dragon Palace Azure",
           "label_zh": "龙宫小青龙",
           "mode": "light",
@@ -1723,6 +1755,7 @@
       "variants": [
         {
           "id": "celestial-moon-gate-dark-74595d18",
+          "file": "dark.json",
           "label": "Celestial Moon Gate",
           "label_zh": "天阙广寒",
           "mode": "dark",
@@ -1737,6 +1770,7 @@
         },
         {
           "id": "celestial-moon-gate-light-74595d18",
+          "file": "light.json",
           "label": "Celestial Moon Gate",
           "label_zh": "天阙广寒",
           "mode": "light",
@@ -1825,6 +1859,7 @@
       "variants": [
         {
           "id": "forest-calico-dark-c9be0801",
+          "file": "dark.json",
           "label": "Forest Calico",
           "label_zh": "幽林三花",
           "mode": "dark",
@@ -1839,6 +1874,7 @@
         },
         {
           "id": "forest-calico-light-c9be0801",
+          "file": "light.json",
           "label": "Forest Calico",
           "label_zh": "幽林三花",
           "mode": "light",
@@ -1923,6 +1959,7 @@
       "variants": [
         {
           "id": "neon-night-city-dark-8b53c14a",
+          "file": "dark.json",
           "label": "Neon Night City",
           "label_zh": "霓虹夜城",
           "mode": "dark",
@@ -1937,6 +1974,7 @@
         },
         {
           "id": "neon-night-city-light-8b53c14a",
+          "file": "light.json",
           "label": "Neon Night City",
           "label_zh": "霓虹夜城",
           "mode": "light",
@@ -2044,6 +2082,7 @@
       "variants": [
         {
           "id": "dev-evolution-dark-972f8faf",
+          "file": "dark.json",
           "label": "Dev Evolution",
           "label_zh": "码农进化论",
           "mode": "dark",
@@ -2058,6 +2097,7 @@
         },
         {
           "id": "dev-evolution-light-972f8faf",
+          "file": "light.json",
           "label": "Dev Evolution",
           "label_zh": "码农进化论",
           "mode": "light",
@@ -2145,6 +2185,7 @@
       "variants": [
         {
           "id": "shiba-on-duty-dark-24370ed5",
+          "file": "dark.json",
           "label": "Shiba on Duty",
           "label_zh": "柴犬值班",
           "mode": "dark",
@@ -2159,6 +2200,7 @@
         },
         {
           "id": "shiba-on-duty-light-24370ed5",
+          "file": "light.json",
           "label": "Shiba on Duty",
           "label_zh": "柴犬值班",
           "mode": "light",
