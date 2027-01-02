@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2027-01-02T02:23:19.697Z",
+  "generated_at": "2027-01-02T04:18:48.484Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -66,10 +66,10 @@
       "url": "https://github.com/dellanio",
       "avatar_url": "https://avatars.githubusercontent.com/dellanio?s=64",
       "theme_count": 3,
-      "downloads": 13,
+      "downloads": 14,
       "likes": 1,
       "favorites": 0,
-      "score": 391,
+      "score": 392,
       "themes": [
         "jellyfish-blue-23c16ec4",
         "pink-shoal-ceb118c7",
@@ -1246,8 +1246,8 @@
       "archive_path": "dist/jellyfish-blue-23c16ec4.agtheme",
       "sha256": "2cefecc129b96745d5134bc80c9586b62ffab0a98097ed2f93fda27859f0c1f8",
       "size_bytes": 349534,
-      "downloads": 4,
-      "recent_downloads": 4,
+      "downloads": 5,
+      "recent_downloads": 5,
       "published_at": "2026-12-25T15:27:03.000Z",
       "updated_at": "2026-12-25T15:27:03.000Z",
       "variants": [
