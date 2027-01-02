@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2027-01-02T04:18:48.484Z",
+  "generated_at": "2027-01-02T12:51:31.240Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -16,10 +16,10 @@
       "url": "https://github.com/yuzhiqiang1993",
       "avatar_url": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64",
       "theme_count": 13,
-      "downloads": 85,
+      "downloads": 86,
       "likes": 14,
       "favorites": 5,
-      "score": 1867,
+      "score": 1868,
       "themes": [
         "antigravity-studio-4a215d63",
         "sakura-washi-ca7795f4",
@@ -473,7 +473,7 @@
       "sha256": "05f5cbe335f2279936bdfe0d86f60c4caffbd0051efafb0958c02c23a8355971",
       "size_bytes": 64447,
       "downloads": 9,
-      "recent_downloads": 4,
+      "recent_downloads": 3,
       "published_at": "2026-12-20T08:48:58.000Z",
       "updated_at": "2027-01-02T02:23:04.000Z",
       "variants": [
@@ -570,7 +570,7 @@
       "sha256": "19838fc8139b03088721043c91f996dbb0b496392a4cabd14e5872e07cbff5ef",
       "size_bytes": 25269,
       "downloads": 7,
-      "recent_downloads": 2,
+      "recent_downloads": 1,
       "published_at": "2026-12-20T08:48:58.000Z",
       "updated_at": "2027-01-02T02:23:04.000Z",
       "variants": [
@@ -858,7 +858,6 @@
       "sha256": "d68fd44a135e418b810e93605786b7e4d6a47b810c2429cd0c035a13544883b1",
       "size_bytes": 11946,
       "downloads": 2,
-      "recent_downloads": 1,
       "published_at": "2026-12-20T11:50:15.000Z",
       "updated_at": "2026-12-22T05:45:21.000Z",
       "variants": [
@@ -1053,7 +1052,6 @@
       "sha256": "90d723ec15205c6ec8b2abbd6eb354b861deb314a95cb15b85353939da92a81c",
       "size_bytes": 6554,
       "downloads": 2,
-      "recent_downloads": 1,
       "published_at": "2026-12-20T08:48:58.000Z",
       "updated_at": "2026-12-22T05:45:21.000Z",
       "variants": [
@@ -1247,7 +1245,7 @@
       "sha256": "2cefecc129b96745d5134bc80c9586b62ffab0a98097ed2f93fda27859f0c1f8",
       "size_bytes": 349534,
       "downloads": 5,
-      "recent_downloads": 5,
+      "recent_downloads": 4,
       "published_at": "2026-12-25T15:27:03.000Z",
       "updated_at": "2026-12-25T15:27:03.000Z",
       "variants": [
@@ -1747,7 +1745,7 @@
       "sha256": "5760693d5d83459832f7aab52166f131f893bf3687e460b498ee4e0776edd292",
       "size_bytes": 1135437,
       "downloads": 8,
-      "recent_downloads": 6,
+      "recent_downloads": 4,
       "likes": 2,
       "studio_likes": 1,
       "published_at": "2026-12-25T09:24:56.000Z",
@@ -1849,7 +1847,7 @@
       "sha256": "ea8034114906237f8cdc4e86de4ec60b1be8d8028e9aa2f4a7ef7cd552c40e4b",
       "size_bytes": 304970,
       "downloads": 23,
-      "recent_downloads": 8,
+      "recent_downloads": 7,
       "likes": 8,
       "studio_likes": 8,
       "favorites": 2,
@@ -2071,8 +2069,8 @@
       "archive_path": "dist/dev-evolution-972f8faf.agtheme",
       "sha256": "0ba2ff0dca52a389d3c9a7a8225281c69f2b93174b6da48ff8b662d987039406",
       "size_bytes": 748757,
-      "downloads": 13,
-      "recent_downloads": 5,
+      "downloads": 14,
+      "recent_downloads": 6,
       "likes": 4,
       "studio_likes": 3,
       "favorites": 2,
