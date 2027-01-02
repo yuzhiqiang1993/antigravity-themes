@@ -151,6 +151,7 @@ const MIME_TYPES = {
   '.jpeg': 'image/jpeg',
   '.ico': 'image/x-icon',
   '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
   '.md': 'text/markdown; charset=utf-8',
   '.agtheme': 'application/octet-stream',
 };
@@ -869,6 +870,14 @@ app.get('/og-cover.png', async (_req, res) => {
   if (!asset) return res.status(404).type('text/plain').send('Not Found');
   return sendProxiedAsset(res, asset);
 });
+
+for (const seoFile of ['robots.txt', 'sitemap.xml', 'llms.txt']) {
+  app.get(`/${seoFile}`, async (_req, res) => {
+    const asset = await fetchAssetWithFallback(seoFile, seoFile, `site/${seoFile}`);
+    if (!asset) return res.status(404).type('text/plain').send('Not Found');
+    return sendProxiedAsset(res, asset);
+  });
+}
 
 app.get('/themes/*', async (req, res) => {
   const subpath = sanitizeRelativeSubpath(req.params[0]);

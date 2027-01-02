@@ -1,0 +1,55 @@
+# Antigravity Themes
+
+> Open-source community theme & zero-JS composer sprite registry for **Google Antigravity** (`agy`) App. Every `.agtheme` pack is pure declarative JSON + sanitized CSS SVG/image assets with CI-verified Light & Dark variants and WCAG AA contrast.
+
+## Canonical Links & Ecosystem
+
+- Live Theme Gallery (GitHub Pages): https://yuzhiqiang1993.github.io/antigravity-themes/
+- Live Theme Gallery (Cloud Run): https://agy-theme-hub.cloud.run/
+- GitHub Repository: https://github.com/yuzhiqiang1993/antigravity-themes
+- Registry Index (JSON v2): https://yuzhiqiang1993.github.io/antigravity-themes/registry.json
+- AI Agent Install & PR Guide: https://github.com/yuzhiqiang1993/antigravity-themes/blob/main/AGENTS.md
+- Composer Sprite Spec: https://github.com/yuzhiqiang1993/antigravity-themes/blob/main/docs/COMPOSER_PET_SPEC.en.md
+- Companion Desktop App (Antigravity Studio): https://github.com/yuzhiqiang1993/antigravity-studio
+- Antigravity Studio Official Site: https://studio.agycockpit.com/
+- Antigravity Studio Manual: https://yuzhiqiang1993.github.io/antigravity-studio/en/
+
+## Install a Theme
+
+1. **With Antigravity Studio (recommended, enables live Composer Sprites)**:
+   - macOS install: `brew install --cask --no-quarantine yuzhiqiang1993/tap/antigravity-studio`
+   - Open **Customize → Themes → Discover** inside Studio and click **Install**.
+2. **Let an AI coding agent install standalone**:
+   - Read `AGENTS.md` in `https://github.com/yuzhiqiang1993/antigravity-themes`, verify SHA-256 against `registry.json`, and extract `dist/<id>.agtheme` to `~/.gemini/config/plugins/<id>/`.
+
+## Published Themes (21)
+
+- [Octo’s on Break (小章爱划水)](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/antigravity-studio) · `v1.2.6` · Light & Dark, Composer Sprite, Animated SVG · by community — I went to check on the build and ended up watching Octo swim three laps. ([Download .agtheme](https://yuzhiqiang1993.github.io/antigravity-themes/dist/antigravity-studio-4a215d63.agtheme))
+- [Sakura Washi (樱雪和纸)](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/sakura-washi) · `v1.1.0` · Light & Dark, Animated SVG · by community — Rosé Pine inspired Light & Dark sakura pair: warm washi paper by day, moonlit ink-plum blossoms by night. ([Download .agtheme](https://yuzhiqiang1993.github.io/antigravity-themes/dist/sakura-washi-ca7795f4.agtheme))
+- [Latte Cloud (拿铁云窗)](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/latte-cloud) · `v1.1.0` · Light & Dark, Animated SVG · by community — Catppuccin-inspired Light & Dark cloud pair: misty sky and cumulus clouds by day, moonlit indigo clouds by night. ([Download .agtheme](https://yuzhiqiang1993.github.io/antigravity-themes/dist/latte-cloud-4fc6a70a.agtheme))
+- [Matcha Mist (抹茶晨雾)](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/matcha-mist) · `v1.1.0` · Light & Dark, Animated SVG · by community — Everforest-inspired Light & Dark bamboo pair: warm cream paper and morning mist by day, forest-green moonlit bamboo by night. ([Download .agtheme](https://yuzhiqiang1993.github.io/antigravity-themes/dist/matcha-mist-0c0fa1f6.agtheme))
+- [Nordic Snow (初雪极境)](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/nordic-snow) · `v1.0.1` · Light & Dark, Animated SVG · by community — Light & Dark pair: pale Nordic snow ridges by day, animated aurora and snowfall by night. ([Download .agtheme](https://yuzhiqiang1993.github.io/antigravity-themes/dist/nordic-snow-1ad724f4.agtheme))
+- [Floating Greenhouse (浮空温室)](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/floating-greenhouse) · `v1.0.0` · Light & Dark, Animated SVG · by community — 16-bit pixel floating greenhouse in Light and Dark: drifting clouds by day, fireflies by night. ([Download .agtheme](https://yuzhiqiang1993.github.io/antigravity-themes/dist/floating-greenhouse-a5df1555.agtheme))
+- [Porcelain Ink (青花山岚)](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/porcelain-ink) · `v1.0.0` · Light & Dark, Animated SVG · by community — Porcelain-blue ink wash in Light and Dark: glazed paper daylight and moonlit ink peaks. ([Download .agtheme](https://yuzhiqiang1993.github.io/antigravity-themes/dist/porcelain-ink-ee73972c.agtheme))
+- [Iron Pink (猛男粉)](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/iron-pink) · `v1.0.1` · Light & Dark, Animated SVG · by community — High-contrast tactical pink in Light and Dark: obsidian & cool porcelain shells paired with electric hot pink, icy cyan accents, and an animated mecha prism wallpaper. ([Download .agtheme](https://yuzhiqiang1993.github.io/antigravity-themes/dist/iron-pink-90adab86.agtheme))
+- [Kyoto Midnight Rain (京都夜雨)](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/kyoto-midnight-rain) · `v1.1.0` · Light & Dark, Animated SVG · by community — Kyoto shrine rain in Light and Dark: misty crimson torii and sakura by day, glowing amber lanterns by night. ([Download .agtheme](https://yuzhiqiang1993.github.io/antigravity-themes/dist/kyoto-midnight-rain-0f63387e.agtheme))
+- [Abyssal Biolume (深渊荧光)](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/abyssal-biolume) · `v1.1.0` · Light & Dark, Animated SVG · by community — Ocean jellyfish in Light and Dark: sunlit shallow caustics by day, glowing deep-sea bioluminescence by night. ([Download .agtheme](https://yuzhiqiang1993.github.io/antigravity-themes/dist/abyssal-biolume-dc40e06a.agtheme))
+- [Sunken Dragon (沉渊火龙)](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/sunken-dragon) · `v1.1.0` · Light & Dark, Animated SVG · by community — Monokai-inspired citadel and dragon in Light and Dark: warm parchment sunset by day, charcoal lava fire by night. ([Download .agtheme](https://yuzhiqiang1993.github.io/antigravity-themes/dist/sunken-dragon-e141d72c.agtheme))
+- [Jellyfish Blue (蓝色水母 Jellyfish Blue)](https://yuzhiqiang1993.github.io/antigravity-themes/#dellanio/jellyfish-blue) · `v1.0.0` · Light & Dark, Animated SVG · by community — Dark animated deep-sea theme: glowing blue jellyfish that pulse, drift and trail their tentacles under moving shafts of light, as animated SVG wallpapers, with reduced-motion support. ([Download .agtheme](https://yuzhiqiang1993.github.io/antigravity-themes/dist/jellyfish-blue-23c16ec4.agtheme))
+- [Pink Shoal (粉色鱼群 Pink Shoal)](https://yuzhiqiang1993.github.io/antigravity-themes/#dellanio/pink-shoal) · `v1.0.0` · Light & Dark, Animated SVG · by community — Dark animated ocean theme: a living pink shoal of about 1,500 fish that swims in dense blocks under a bright magenta sun, as animated SVG wallpapers, with reduced-motion support. ([Download .agtheme](https://yuzhiqiang1993.github.io/antigravity-themes/dist/pink-shoal-ceb118c7.agtheme))
+- [Spacetime (时空 Spacetime)](https://yuzhiqiang1993.github.io/antigravity-themes/#dellanio/spacetime) · `v1.0.0` · Light & Dark, Animated SVG · by community — Dark animated cosmic theme: curved cyan-to-violet spacetime funnel, vortices, glowing particles and drifting asteroids as animated SVG wallpapers, with reduced-motion support. ([Download .agtheme](https://yuzhiqiang1993.github.io/antigravity-themes/dist/spacetime-d98e96ec.agtheme))
+- [Kami (Kami · 紙与墨)](https://yuzhiqiang1993.github.io/antigravity-themes/#kkenny0/kami-theme) · `v1.2.0` · Light & Dark · by community — Warm paper and charcoal palettes with a bilingual quotation, a vermilion seal and subtle paper grain on the home screen. ([Download .agtheme](https://yuzhiqiang1993.github.io/antigravity-themes/dist/kami-theme-f1469184.agtheme))
+- [Dragon Palace Azure (龙宫小青龙)](https://yuzhiqiang1993.github.io/antigravity-themes/#lyh4123/dragon-palace-azure) · `v1.1.0` · Light & Dark, Composer Sprite, Animated SVG · by community — Sunlit jade eaves and moonlit abyss frame a serene undersea dragon palace while a chubby chibi azure dragon evolves through three stages—from hatchling to royal dragon lord—as your conversation grows. ([Download .agtheme](https://yuzhiqiang1993.github.io/antigravity-themes/dist/dragon-palace-azure-629003d8.agtheme))
+- [Celestial Moon Gate (天阙广寒)](https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/celestial-moon-gate) · `v1.0.0` · Light & Dark, Composer Sprite, Animated SVG · by community — Sunlit Southern Heavenly Gate by day and starry Guanghan Moon Palace with drifting golden osmanthus by night, featuring dual 3-stage evolving celestial sprites (Heavenly Soldier → King Zengzhang → Pagoda King Li Jing; Moon Bunny → Jade Rabbit → Goddess Chang'e). ([Download .agtheme](https://yuzhiqiang1993.github.io/antigravity-themes/dist/celestial-moon-gate-74595d18.agtheme))
+- [Forest Calico (幽林三花)](https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/forest-calico) · `v1.1.2` · Light & Dark, Composer Sprite, Animated SVG · by community — Morning sun and moonlight drift across a mossy bridge with a 3-stage pixel calico—evolving from a sprout-topped kitten to a chubby belly-rolling cat and a cloaked lantern elder who leads kitten subagents and resets after compacting. ([Download .agtheme](https://yuzhiqiang1993.github.io/antigravity-themes/dist/forest-calico-c9be0801.agtheme))
+- [Neon Night City (霓虹夜城)](https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/neon-night-city) · `v1.0.1` · Light & Dark, Composer Sprite, Animated SVG · by community — Unofficial cyberpunk tribute: rainy neon rooftops, lunar cliffs, and a 3-stage pixel crew—gunner, netrunner & sprinter. ([Download .agtheme](https://yuzhiqiang1993.github.io/antigravity-themes/dist/neon-night-city-8b53c14a.agtheme))
+- [Dev Evolution (码农进化论)](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution) · `v1.0.11` · Light & Dark, Composer Sprite, Animated SVG · by community — The PM changes the specs on your left. QA files bugs on your right. From rookie to pro, you gain skills and lose hair. ([Download .agtheme](https://yuzhiqiang1993.github.io/antigravity-themes/dist/dev-evolution-972f8faf.agtheme))
+- [Shiba on Duty (柴犬值班)](https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/shiba-on-duty) · `v1.1.2` · Light & Dark, Composer Sprite, Animated SVG · by community — Warm sunlit porch by day, lantern-lit night yard after dark—with a lively Shiba Inu trotting, scratching, and napping along your composer bar. ([Download .agtheme](https://yuzhiqiang1993.github.io/antigravity-themes/dist/shiba-on-duty-24370ed5.agtheme))
+
+## Community Creators
+
+- [@yuzhiqiang1993](https://github.com/yuzhiqiang1993): 13 theme(s)
+- [@msynannan](https://github.com/msynannan): 3 theme(s)
+- [@Dellanio](https://github.com/dellanio): 3 theme(s)
+- [@YoungRhine](https://github.com/lyh4123): 1 theme(s)
+- [@KKenny0](https://github.com/kkenny0): 1 theme(s)

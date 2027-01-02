@@ -12,6 +12,7 @@ import {
   updateReadmeSections,
   writePrReportFile,
 } from './readme-renderer.mjs';
+import { updateSiteSeoArtifacts } from './seo-renderer.mjs';
 
 function readArgValue(flag) {
   const idx = process.argv.indexOf(flag);
@@ -28,6 +29,7 @@ const THEMES_ROOT = path.join(REPO_ROOT, 'themes');
 const DIST_ROOT = path.join(REPO_ROOT, 'dist');
 const I18N_ROOT = path.join(REPO_ROOT, 'i18n');
 const REGISTRY_PATH = path.join(REPO_ROOT, 'registry.json');
+const SITE_DIR = path.join(REPO_ROOT, 'site');
 const README_PATH = path.join(REPO_ROOT, 'README.md');
 const README_ZH_PATH = path.join(REPO_ROOT, 'README.zh-CN.md');
 // 标准多语言白名单（BCP 47 规范标签）：en 始终为基准语言；其余语种按需贡献并按回退链解析。
@@ -1977,6 +1979,17 @@ async function main() {
       if (updatedFiles.length > 0) {
         console.log(`Updated ${updatedFiles.join(', ')} creator wall, hot rankings, and gallery.`);
       }
+    }
+
+    const updatedSiteFiles = updateSiteSeoArtifacts(SITE_DIR, {
+      themes,
+      contributors,
+      repoUrl: REPO_URL,
+      siteUrl: SITE_URL,
+      generatedAt: registry.generated_at,
+    });
+    if (updatedSiteFiles.length > 0) {
+      console.log(`Updated site SEO/GEO artifacts: ${updatedSiteFiles.join(', ')}.`);
     }
   } else {
     console.log(`\nValidated ${themes.length} themes and ${contributors.length} contributors (check-only mode).`);
